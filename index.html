@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전기차 충전관리</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f9d6b"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f8f7;--card:#fff;--tx:#14201b;--mu:#6a7a72;--ac:#0f9d6b;--ln:#e1e8e4;--ex:#e0801f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101614;--card:#18211e;--tx:#e8f0ec;--mu:#8fa398;--ac:#2fd093;--ln:#26332e;--ex:#f0a050}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101614;--card:#18211e;--tx:#e8f0ec;--mu:#8fa398;--ac:#2fd093;--ln:#26332e;--ex:#f0a050}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 14px}h2{font-size:15px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{color:var(--mu);font-size:12px}.v{font-size:20px;font-weight:700}.v small{font-size:12px;font-weight:400;color:var(--mu)}
+label{display:block;font-size:12px;color:var(--mu)}
+input,select{width:100%;padding:9px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+button{padding:11px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:700;width:100%;margin-top:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--ln)}
+.row:first-of-type{border-top:0}.l{min-width:0}.l b{display:block}.l span{color:var(--mu);font-size:12px}
+.r{text-align:right;white-space:nowrap}
+.tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--ac);color:#fff;margin-right:5px}.tag.e{background:var(--ex)}
+.x{background:none;color:var(--mu);width:auto;margin:0;padding:4px 8px;font-weight:400}
+#ch{overflow-x:auto}
+</style></head><body><main>
+<h1>⚡ 전기차 충전관리</h1><div id="al"></div>
+<div class="grid" id="sum"></div>
+<div class="card" style="margin-top:12px"><h2>월별 충전요금 (원)</h2><div id="ch"></div></div>
+<div class="card"><h2>전비 추이 (km/kWh)</h2><div id="ef"></div><div class="k" id="se"></div></div>
+<div class="card"><h2>사업소별 비교</h2><div id="bs"></div></div>
+<div class="card"><h2>월 전기요금 계산 (집밥)</h2><select id="bm" onchange="draw()"></select><div id="bl"></div><div class="k">계약 7kW·한전 계시별 요금 기준 예상치예요. 실제 고지서와 다를 수 있어요.</div></div>
+<div class="card"><h2>충전 기록 추가</h2>
+<div class="grid">
+<div><label>날짜</label><input id="d" type="date"></div>
+<div><label>구분</label><select id="t"><option value="H">집밥</option><option value="E">외부충전</option></select></div>
+<div><label>단가(원/kWh)</label><input id="p" type="number" step="0.1" value="289.8"></div>
+<div><label>충전량(kWh)</label><input id="w" type="number" step="0.01"></div>
+<div><label>충전 전 SOC(%)</label><input id="b" type="number"></div>
+<div><label>충전 후 SOC(%)</label><input id="a" type="number" value="100"></div>
+<div><label>주행거리(km)</label><input id="km" type="number"></div>
+<div><label>충전장소</label><input id="pl" value="우리집"></div><div><label>충전사업소</label><input id="br" list="brl" value="파워큐브"></div><datalist id="brl"></datalist><div><label>부하종류</label><select id="l"><option>경</option><option>중</option><option>최</option></select></div><div><label>50% 할인(봄·가을 주말 11~14시)</label><select id="ds"><option value="0">없음</option><option value="1">적용</option></select></div></div>
+<div class="k" id="pv" style="margin-top:8px"></div>
+<button id="add">기록 추가</button></div>
+<div class="card"><h2>충전 내역</h2><div id="ls"></div></div>
+<div class="card"><h2>설정 · 백업</h2><label>미충전 알림 (며칠 이상 지나면 안내)</label><input id="nd" type="number" min="1" value="5"><textarea id="cv" rows="4" placeholder="CSV" style="width:100%;margin-top:10px;padding:9px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);color:var(--tx);font:12px monospace"></textarea><button id="ex">CSV 내보내기(복사)</button><button id="im" style="background:var(--ex)">붙여넣은 CSV로 가져오기</button><div class="k" id="ms"></div></div>
+</main>
+<script>
+const CAP=0.4992; // kWh per SOC%p (derived from your sheet)
+const iso=s=>new Date(Date.UTC(1899,11,30)+s*864e5).toISOString().slice(0,10);
+// [날짜, 구분, 단가, kWh, 장소, 주행km, 전SOC, 후SOC, 직전후SOC]
+const D=[[46235,'H',295,32.8,'우리집',215,33,100,100],[46241,'H',289.8,34.51,'우리집',211,30,97,100],[46246,'H',289.8,34.51,'우리집',218,30,97,97],[46248,'H',289.8,14.66,'우리집',56,84,100,100],[46252,'E',307.8,36.65,'경북교육청해양수련원',250,27,100,100],[46252,'H',289.8,33.97,'우리집',218,32,100,100],[46255,'H',296.22,22.71,'우리집',117,55,100,100],[46256,'E',391,16.25,'외동휴게소',207,40,73,100],[46256,'H',289.8,27.33,'우리집',77,45,100,73],[46260,'H',289.8,24.85,'우리집',156,53,100,100],[46263,'H',289.8,23.22,'우리집',142,57,100,100],[46264,'E',347,34.6,'충주휴게소',280,24,90,100],[46264,'E',347,32.81,'안동휴게소',248,16,100,90],[46264,'H',289.8,34.51,'우리집',203,25,91,100],[46270,'H',289.8,40.48,'우리집',209,27,98,91],[46277,'H',289.8,31.055,'우리집',189,45,99,98],[46284,'H',289.8,20.7,'우리집',154,56,92,99],[46286,'H',289.8,41.41,'우리집',243,21,99,92],[46289,'H',270,22.22,'우리집',187,48,86,99],[46291,'H',289.8,20.69,'우리집',101,55,93,86],[46295,'H',289.8,20.7,'우리집',120,59,98,100],[46297,'H',319,5.52,'우리집',73,79,88,98],[46298,'H',289.8,6.43,'우리집',72,68,79,88],[46302,'H',289.8,31.08,'우리집',149,38,97,79],[46304,'H',289.8,24.15,'우리집',178,53,97,97],[46305,'H',289.8,8.18,'우리집',43,84,100,97],[46306,'H',289.8,33.07,'우리집',230,41,100,100],[46312,'H',289.8,29.73,'우리집',186,47,100,100],[46315,'H',289.8,10.35,'우리집',88,75,94,100],[46319,'H',289.8,31.06,'우리집',164,42,100,94],[46325,'H',289.8,31.06,'우리집',174,45,100,100],[46332,'H',289.8,34.5,'우리집',206,37,100,100],[46336,'H',289.8,24.15,'우리집',170,49,100,100],[46339,'H',289.8,21.3,'우리집',118,62,100,100],[46345,'H',289.8,44.62,'우리집',252,18,100,100],[46352,'H',289.8,31.06,'우리집',204,40,99,100],[46357,'H',289.8,31.06,'우리집',215,38,97,99],[46361,'H',295,33.17,'우리집',190,40,100,97]];
+let R=null;try{R=JSON.parse(localStorage.getItem('ev2'))}catch(e){}
+const MID=[46255,46297,46336,46339,46345,46352,46357];
+const BR=a=>a[0]==46235||a[0]==46361?'볼트업':a[1]=='H'?'파워큐브':a[0]==46252?'TS':a[0]==46256?'한전':'워터';
+if(!R)R=D.map(a=>({d:iso(a[0]),t:a[1],p:a[2],w:a[3],pl:a[4],km:a[5],b:a[6],a:a[7],pa:a[8],l:MID.includes(a[0])?'중':'경',ds:0,br:BR(a)}));
+R.forEach(r=>{if(r.br==null){const m=D.find(a=>iso(a[0])==r.d&&a[1]==r.t&&a[5]==r.km);r.br=m?BR(m):''}});
+const save=()=>{try{localStorage.setItem('ev2',JSON.stringify(R))}catch(e){}};
+const $=i=>document.getElementById(i),n=(x,d=0)=>x.toLocaleString('ko-KR',{maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cost=r=>r.w*r.p,use=r=>r.pa-r.b,eff=r=>use(r)>0&&r.km?r.km/(use(r)*CAP):null;
+function draw(){
+ R.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
+ const C=R.reduce((s,r)=>s+cost(r),0),W=R.reduce((s,r)=>s+r.w,0),H=R.filter(r=>r.t=='H').reduce((s,r)=>s+r.w,0);
+ const V=R.filter(r=>eff(r)),km=V.reduce((s,r)=>s+r.km,0),ek=V.reduce((s,r)=>s+use(r)*CAP,0);
+ const cards=[['총 충전요금',n(C),'원'],['총 충전량',n(W,1),'kWh'],['평균 단가',n(C/W,1),'원/kWh'],['평균 전비',n(km/ek,2),'km/kWh'],['km당 비용',n(C/(R.reduce((s,r)=>s+(r.km||0),0)||1),0),'원/km'],['집밥 비율',n(H/W*100,0),'%']];
+ $('sum').innerHTML=cards.map(c=>`<div class="card" style="margin:0"><div class="k">${c[0]}</div><div class="v">${c[1]} <small>${c[2]}</small></div></div>`).join('');
+ const M={};R.forEach(r=>{const m=r.d.slice(0,7);M[m]=(M[m]||0)+cost(r)});
+ const ks=Object.keys(M),mx=Math.max(...ks.map(k=>M[k]),1),bw=56;
+ $('ch').innerHTML=`<svg width="${Math.max(ks.length*bw,300)}" height="170" role="img" aria-label="월별 충전요금">`+ks.map((k,i)=>{const h=M[k]/mx*100;return `<rect x="${i*bw+10}" y="${130-h}" width="36" height="${h}" rx="5" fill="var(--ac)"/><text x="${i*bw+28}" y="${124-h}" text-anchor="middle" font-size="10" fill="var(--tx)">${n(M[k]/1000,0)}천</text><text x="${i*bw+28}" y="150" text-anchor="middle" font-size="11" fill="var(--mu)">${k.slice(2).replace('-','.')}</text>`}).join('')+`</svg>`;
+ $('ls').innerHTML=R.map((r,i)=>[r,i]).reverse().map(([r,i])=>{const e=eff(r);return `<div class="row"><div class="l"><b><span class="tag ${r.t=='E'?'e':''}">${r.t=='E'?'외부':'집밥'}</span>${r.d.slice(5).replace('-','/')} · ${esc(r.pl)}${r.br?' · '+esc(r.br):''}</b><span>${n(r.w,2)}kWh × ${n(r.p,1)}원 · SOC ${r.b}→${r.a}%${e?' · 전비 '+n(e,2):''}</span></div><div class="r"><b>${n(cost(r))}원</b><button class="x" data-i="${i}" aria-label="삭제">✕</button></div></div>`}).join('');
+ document.querySelectorAll('.x').forEach(b=>b.onclick=()=>{if(b.dataset.c){R.splice(+b.dataset.i,1);save();draw()}else{b.dataset.c=1;b.textContent='삭제?';setTimeout(()=>{b.dataset.c='';b.textContent='✕'},2500)}});
+ const last=R[R.length-1];if(last&&!$('b').value)$('b').placeholder='직전 후 SOC '+last.a;
+}
+function pv(){const w=+$('w').value,p=+$('p').value;$('pv').textContent=w&&p?`예상 충전요금: ${n(w*p)}원`:''}
+['w','p'].forEach(i=>$(i).oninput=pv);
+$('d').value=new Date().toISOString().slice(0,10);
+$('t').onchange=()=>{$('pl').value=$('t').value=='H'?'우리집':'';};
+$('add').onclick=()=>{
+ const r={d:$('d').value,t:$('t').value,p:+$('p').value,w:+$('w').value,pl:$('pl').value||'-',km:+$('km').value||0,b:+$('b').value,a:+$('a').value};
+ if(!r.d||!r.w||!r.p){$('pv').textContent='날짜, 단가, 충전량을 입력해 주세요.';return}
+ const prev=R.filter(x=>x.d<=r.d).pop();r.pa=prev?prev.a:100;
+ R.push(r);save();['w','b','km'].forEach(i=>$(i).value='');pv();draw();
+};
+draw();
+let EI=null;const RT={s:[84.3,172,259.2],m:[85.4,97.2,102.1],w:[107.4,154.9,217.5]};
+const sea=m=>m>=6&&m<=8?'s':[3,4,5,9,10].includes(m)?'m':'w',SN={s:'여름',m:'봄·가을',w:'겨울'};
+try{$('nd').value=localStorage.getItem('ev2n')||5}catch(e){}
+$('nd').oninput=()=>{try{localStorage.setItem('ev2n',$('nd').value)}catch(e){}draw()};
+const _d=draw;draw=function(){_d();extra()};
+function extra(){
+ const last=R[R.length-1],nd=+$('nd').value||5,dy=last?Math.floor((Date.now()-new Date(last.d))/864e5):0;
+ $('al').innerHTML=last&&dy>=nd?`<div class="card" style="border-color:var(--ex)">🔔 마지막 충전 후 ${dy}일 지났어요 (충전 후 SOC ${last.a}%)</div>`:'';
+ const E=R.map(r=>[r,eff(r)]).filter(x=>x[1]);
+ if(E.length>1){const v=E.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),W=320,H=110,X=i=>10+i*(W-20)/(v.length-1),Y=y=>H-10-(y-lo)/(hi-lo||1)*(H-24);
+  $('ef').innerHTML=`<svg viewBox="0 0 ${W} ${H+14}" width="100%" role="img" aria-label="전비 추이"><polyline fill="none" stroke="var(--ac)" stroke-width="2" points="${v.map((y,i)=>X(i)+','+Y(y)).join(' ')}"/>`+v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="2.5" fill="var(--ac)"/>`).join('')+`<text x="2" y="${H+10}" font-size="10" fill="var(--mu)">최저 ${n(lo,2)} · 최고 ${n(hi,2)}</text></svg>`}
+ const S={};E.forEach(([r])=>{const k=sea(+r.d.slice(5,7));S[k]=S[k]||[0,0,0];S[k][0]+=r.km;S[k][1]+=use(r)*CAP;S[k][2]++});
+ $('se').textContent='계절별 평균 전비: '+Object.keys(S).map(k=>`${SN[k]} ${n(S[k][0]/S[k][1],2)} (${S[k][2]}건)`).join(' · ');
+ const ms=[...new Set(R.map(r=>r.d.slice(0,7)))],sel=$('bm'),cur=sel.value||ms[ms.length-1];
+ sel.innerHTML=ms.map(m=>`<option ${m==cur?'selected':''}>${m}</option>`).join('');
+ const rs=R.filter(r=>r.d.slice(0,7)==cur&&r.t=='H'),rt=RT[sea(+cur.slice(5))];
+ const kw=rs.reduce((s,r)=>s+r.w,0),en=rs.reduce((s,r)=>s+r.w*rt['경중최'.indexOf(r.l||'경')]*(r.ds==1?.5:1),0),base=7*2390,sub=base+en,vat=sub*.1,fd=sub*.037,tot=sub+vat+fd,mine=rs.reduce((s,r)=>s+cost(r),0);
+ $('bl').innerHTML=[['집밥 충전량',n(kw,1)+' kWh'],['기본요금 (7kW×2,390)',n(base)+'원'],['전력량요금',n(en)+'원'],['부가세 10%',n(vat)+'원'],['전력기금 3.7%',n(fd)+'원'],['예상 청구액',n(tot)+'원'],['기록 단가 기준 합계',n(mine)+'원']].map(x=>`<div class="row"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ document.querySelectorAll('.x').forEach(b=>{if(b.dataset.i==null)return;const e=document.createElement('button');e.className='x';e.textContent='✎';e.setAttribute('aria-label','수정');e.onclick=()=>{const i=+b.dataset.i,r=R[i];EI=i;['d','t','p','w','b','a','km','pl'].forEach(k=>$(k).value=r[k]);$('l').value=r.l||'경';$('ds').value=r.ds||0;$('br').value=r.br||'';$('add').textContent='수정 저장';$('d').scrollIntoView({behavior:'smooth',block:'center'})};b.parentNode.insertBefore(e,b)});
+}
+$('add').onclick=()=>{
+ const r={d:$('d').value,t:$('t').value,p:+$('p').value,w:+$('w').value,pl:$('pl').value||'-',km:+$('km').value||0,b:+$('b').value,a:+$('a').value,l:$('l').value,ds:+$('ds').value,br:$('br').value.trim()};
+ if(!r.d||!r.w||!r.p){$('pv').textContent='날짜, 단가, 충전량을 입력해 주세요.';return}
+ if(EI!=null){r.pa=R[EI].pa;R[EI]=r;EI=null;$('add').textContent='기록 추가'}else{const prev=R.filter(x=>x.d<=r.d).pop();r.pa=prev?prev.a:100;R.push(r)}
+ save();['w','b','km'].forEach(i=>$(i).value='');pv();draw()};
+const H0='날짜,구분,부하,단가,충전량,장소,주행km,전SOC,후SOC,직전후SOC,할인,사업소';
+$('ex').onclick=async()=>{const t=[H0,...R.map(r=>[r.d,r.t,r.l||'경',r.p,r.w,String(r.pl).replace(/,/g,' '),r.km,r.b,r.a,r.pa,r.ds||0,String(r.br||'').replace(/,/g,' ')].join(','))].join('\n');$('cv').value=t;$('cv').select();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}$('ms').textContent=ok?'복사했어요. 메모나 엑셀에 붙여넣어 보관하세요.':'아래 텍스트를 길게 눌러 직접 복사하세요.'};
+$('im').onclick=()=>{const b=$('im'),T='붙여넣은 CSV로 가져오기';if(!b.dataset.c){b.dataset.c=1;b.textContent='현재 기록을 덮어씁니다. 한 번 더 누르세요';setTimeout(()=>{b.dataset.c='';b.textContent=T},3000);return}
+ b.dataset.c='';b.textContent=T;
+ const rows=$('cv').value.trim().split(/\r?\n/).slice(1).map(l=>l.split(',')).filter(c=>c.length>=10&&!isNaN(+c[4])).map(c=>({d:c[0],t:c[1],l:c[2],p:+c[3],w:+c[4],pl:c[5],km:+c[6],b:+c[7],a:+c[8],pa:+c[9],ds:+c[10]||0,br:c[11]||''}));
+ if(!rows.length){$('ms').textContent='가져올 행을 찾지 못했어요.';return}R=rows;save();draw();$('ms').textContent=rows.length+'건 가져왔어요.'};
+draw();
+$('t').onchange=()=>{const h=$('t').value=='H';$('pl').value=h?'우리집':'';$('br').value=h?'파워큐브':''};
+function brs(){const B={};R.forEach(r=>{const k=r.br||'미입력';B[k]=B[k]||{c:0,w:0,m:0};B[k].c++;B[k].w+=r.w;B[k].m+=cost(r)});
+ $('bs').innerHTML=Object.entries(B).sort((x,y)=>y[1].w-x[1].w).map(([k,v])=>`<div class="row"><span>${esc(k)} · ${v.c}건 · ${n(v.w,1)}kWh</span><b>${n(v.m/v.w,1)}원/kWh</b></div>`).join('');
+ $('brl').innerHTML=[...new Set(['볼트업','파워큐브','TS','한전','워터',...R.map(r=>r.br).filter(Boolean)])].map(x=>`<option value="${esc(x)}">`).join('')}
+const _e=draw;draw=function(){_e();brs()};
+draw();
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
