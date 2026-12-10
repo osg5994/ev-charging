@@ -151,7 +151,7 @@ function rBill(){const ms=[...new Set(R.filter(r=>r.c=='집').map(r=>r.d.slice(0
 $('bm').onchange=rBill;
 const pv=(a,f,x)=>$(a).value=x==null||isNaN(x)||!isFinite(x)?'':Math.round(x*f)/f;
 const num=i=>{const v=parseFloat(String($(i).value).replace(/,/g,''));return isNaN(v)?0:v};
-let MD='A',DS=0,CC='집',RC=0,WAUTO=0,AAUTO=0;
+let MD='A',DS=0,CC='집',RC=0,WAUTO=0,AAUTO=0,MG=null;
 function hint(){const fd=$('fd').value||TD(),pr=R.filter(r=>r.id!=EID&&r.od!=null&&r.d<=fd).pop(),o=num('fo'),w=num('fw');
  let t=pr?'지난 기록 '+n(pr.od)+' km':'';if(pr&&o>pr.od){const s=o-pr.od;t+=' → 구간 '+n(s)+'km'+(w?' · '+n(s/w,1)+'km/kWh':'')}
  $('fh').textContent=t;$('s2').textContent=o?n(o)+' km':(pr?'지난 '+n(pr.od)+' km':'넣기')}
@@ -186,24 +186,26 @@ function openSh(id){const r=id?R.find(x=>x.id==id):null;EID=r?r.id:null;const L=
  $('fs1').value=r&&r.b?r.b:'';$('fs2').value=r&&r.a?r.a:'';$('fl2').value=r?r.l||'경':(L?L.l||'경':'경');
  DS=r?r.ds:0;$('cd').classList.toggle('on',!!DS);['r1','r2','r3','r4','r5','pe'].forEach(i=>$(i).hidden=true);WAUTO=0;AAUTO=0;$('ft0').value=r&&r.t0?r.t0:'';$('ft1').value=r&&r.t1?r.t1:'';$('aia').innerHTML='';$('ai').value='';
  setMD('A');setC(r?r.c:(L?L.c:ST.dc));aiChips();$('sh').hidden=false;$('sh').scrollTop=0}
-const closeSh=()=>$('sh').hidden=true;
+const closeSh=()=>{$('sh').hidden=true;MG=null};
 $('sx').onclick=closeSh;$('fab').onclick=()=>openSh();$('ff').onclick=()=>{closeSh();show('map')};
 $('sd').onclick=()=>{if(!$('sd').dataset.c){$('sd').dataset.c=1;$('sd').textContent='정말 삭제?';setTimeout(()=>{$('sd').dataset.c='';$('sd').textContent='삭제'},2500);return}
  $('sd').dataset.c='';$('sd').textContent='삭제';R=R.filter(x=>x.id!=EID);save();closeSh();render()};
 $('fsv').onclick=()=>{let a=num('fa');const w=num('fw'),p=num('fp'),o=num('fo'),d=$('fd').value;if(!a&&w&&p)a=Math.round(w*p);if(!a||!d){toast('금액(또는 충전량과 단가)과 날짜를 입력해 주세요.');return}
  const r={id:EID||uid(),d,c:CC,pl:$('fl').value.trim(),br:$('fb').value.trim(),l:$('fl2').value,ds:DS,b:num('fs1')||null,a:num('fs2')||null,amt:a};
  if(w)r.w=w;if(p)r.p=Math.round(p*10)/10;else if(w)r.p=Math.round(a/w*10)/10;if(o)r.od=o;if($('ft0').value)r.t0=$('ft0').value;if($('ft1').value)r.t1=$('ft1').value;
- if(EID)R=R.map(x=>x.id==EID?r:x);else R.push(r);save();closeSh();render();toast('기록했어요.')};
+ if(EID)R=R.map(x=>x.id==EID?r:x);else R.push(r);if(MG)R=R.filter(x=>x.id!=MG);save();closeSh();render();toast('기록했어요.')};
 let TT=null;function toast(m,undo){$('tm').textContent=m;$('tu').hidden=!undo;$('tu').onclick=()=>{undo&&undo();$('tw').hidden=true};$('tw').hidden=false;clearTimeout(TT);TT=setTimeout(()=>$('tw').hidden=true,7000)}
 function parsePay(t){const o={};t=t.replace(/\s+/g,' ');
  const am=[...t.matchAll(/([\d,]{3,})\s?원/g)].filter(m=>!/(누적|잔액|잔여|한도|포인트)\s*$/.test(t.slice(Math.max(0,m.index-6),m.index)));if(am[0])o.amt=+am[0][1].replace(/,/g,'');
- const m=t.match(/(\d{1,2})\/(\d{1,2})\s+\d{1,2}:\d{2}/)||t.match(/(\d{1,2})월\s?(\d{1,2})일/),now=new Date();let y=now.getFullYear();
- if(m){const mo=+m[1],da=+m[2];if(new Date(y,mo-1,da)>new Date(now.getTime()+864e5*31))y--;o.d=y+'-'+pad(mo)+'-'+pad(da)}else o.d=TD();
- const mm=t.match(/\d{1,2}:\d{2}\s+(.+?)(?:\s+(?:누적|잔액|잔여|한도|총)|\s*\d[\d,]*원|$)/);o.pl=mm?mm[1].replace(/^(일시불|\d+개월)\s*/,'').trim():'';
+ const m=t.match(/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})/)||t.match(/(\d{1,2})월\s?(\d{1,2})일/),now=new Date();let y=now.getFullYear();
+ if(m){const mo=+m[1],da=+m[2];if(new Date(y,mo-1,da)>new Date(now.getTime()+864e5*31))y--;o.d=y+'-'+pad(mo)+'-'+pad(da);if(m[4])o.tm=pad(+m[3])+':'+m[4]}else o.d=TD();
+ let mm=t.match(/(?:일시불|\d+개월)\)?\s*(?!고객명|승인시각|승인일시|누적|잔여|잔액|한도|\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2}|[가-힣]\*[가-힣]*님)(.+?)(?=\s*(?:고객명|승인시각|승인일시|누적|잔여|잔액|한도|총|\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2}|[가-힣]\*[가-힣]*님)|$)/);
+ if(!mm||!mm[1].trim())mm=t.match(/\d{1,2}:\d{2}\s+(?!누적|잔여|잔액|한도)(.+?)(?=\s+(?:누적|잔여|잔액|한도|총)|\s*\d[\d,]*원|$)/);
+ o.pl=mm?mm[1].replace(/^(일시불|\d+개월)\s*/,'').replace(/(주식회사|\(주\)|㈜)\s*/g,'').replace(/[\d,]+\s*원.*$/,'').trim():'';
  const K=[...new Set(['파워큐브','볼트업','TS','한전','워터','에버온','환경부','SK일렉링크','채비','차지비','에바','대영채비',...R.map(r=>r.br).filter(Boolean)])];o.br=K.find(k=>t.toLowerCase().includes(k.toLowerCase()))||'';return o}
 function autoPay(t){const o=parsePay(t);if(!o.amt){toast('금액을 찾지 못했어요. 문자 내용을 확인해 주세요.');return false}
  if(R.some(r=>r.d==o.d&&r.amt==o.amt)){toast('이미 같은 날짜·금액의 기록이 있어요.');return false}
- const pr=[...R].reverse().find(r=>r.p&&o.br&&r.br==o.br),r={id:uid(),d:o.d,c:pr?pr.c:'급속',pl:o.pl,br:o.br,l:'경',ds:0,amt:o.amt};
+ const pr=[...R].reverse().find(r=>r.p&&o.br&&r.br==o.br),r={id:uid(),d:o.d,c:pr?pr.c:'급속',pl:(pr&&pr.pl)||o.pl,br:o.br,l:'경',ds:0,amt:o.amt,pay:o.tm||''};
  if(pr){r.p=pr.p;r.w=Math.round(o.amt/pr.p*100)/100}
  R.push(r);save();YM=o.d.slice(0,7);SEL=null;render();show('rec');toast(o.d.slice(5).replace('-','/')+' '+n(o.amt)+'원 자동 기록됨'+(r.w?' (약 '+n(r.w,1)+'kWh)':''),()=>{R=R.filter(x=>x.id!=r.id);save();render()});return true}
 $('sp').onclick=()=>{if($('sm').value.trim()&&autoPay($('sm').value))$('sm').value=''};
@@ -247,7 +249,7 @@ $('im').onclick=()=>doImport($('cv').value);$('imfb').onclick=()=>$('imf').click
 $('imf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{doImport(await f.text())}catch(x){msg('파일을 읽지 못했어요.')}e.target.value=''};
 const mo=o=>$('ov').hidden=!o;$('mb').onclick=()=>mo(1);$('mx').onclick=()=>mo(0);$('ov').onclick=e=>{if(e.target==$('ov'))mo(0)};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{mo(0);show(b.dataset.v)});
-const VER='2.1.0',FB='';
+const VER='2.3.1',FB='';
 $('vr').textContent='v'+VER;$('hn').value=HOME;
 $('hn').onchange=()=>{const nv=$('hn').value.trim(),old=HOME;HOME=nv;try{localStorage.setItem('ev4home',nv)}catch(e){}R.forEach(r=>{if(nv&&(r.pl=='우리집'||(old&&r.pl==old)))r.pl=nv});save();render()};
 function modal(t,b,btn,fn){$('ut').textContent=t;$('ub').textContent=b;$('uo').textContent=btn||'확인';$('uo').onclick=()=>{$('um').hidden=true;fn&&fn()};$('um').hidden=false}
@@ -322,13 +324,15 @@ $('scn').value=ST.cn;$('scp').value=ST.cap;$('scn').onchange=()=>{ST.cn=$('scn')
 let SS=null;try{SS=JSON.parse(localStorage.getItem('ev4sess')||'null')}catch(e){}
 const saveSS=()=>{try{if(SS)localStorage.setItem('ev4sess',JSON.stringify(SS));else localStorage.removeItem('ev4sess')}catch(e){}};
 const hm=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())},dstr=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())},dur=m=>m>=60?Math.floor(m/60)+'시간 '+(m%60)+'분':m+'분',gv=id=>{const e=$(id);return e&&e.value?+e.value:null};
-const tms=t=>{if(!t||!/^\d{1,2}:\d{2}$/.test(t))return Date.now();const[h,m]=t.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);return d.getTime()};
+const tmn=t=>{const[h,m]=String(t).split(':').map(Number);return h*60+m},tms=t=>{const f=String(t||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})$/);if(f)return new Date(+f[1],+f[2]-1,+f[3],+f[4],+f[5]).getTime();if(!t||!/^\d{1,2}:\d{2}$/.test(t))return Date.now();const[h,m]=t.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);return d.getTime()};
 function csCard(){return SS?'<div class="card cs"><b>🔋 충전 중</b><div class="k" style="margin:4px 0 10px">시작 '+hm(SS.t)+' · 경과 <span id="cse">'+dur(Math.max(0,Math.round((Date.now()-SS.t)/6e4)))+'</span>'+(SS.b?' · 충전 전 '+SS.b+'%':'')+'</div><div class="fr" style="border:0;padding:0"><label>충전 후 잔량<input id="csa" inputmode="numeric" placeholder="모름">%</label></div><button class="btn" data-q="stop">■ 충전 종료</button><button class="lnk" data-q="cancel">취소</button></div>'
  :'<div class="card cs"><b>⚡ 충전 시작·종료</b><div class="k" style="margin:4px 0 10px">시작 시각과 충전 전·후 배터리로 충전량을 계산해 드려요.</div><div class="fr" style="border:0;padding:0"><label>충전 전 잔량<input id="csb" inputmode="numeric" placeholder="모름">%</label></div><button class="btn" data-q="start">▶ 충전 시작</button></div>'}
 function startCharge(o){if(SS&&!o.force){toast('이미 충전 중이에요 (시작 '+hm(SS.t)+')');return}
  SS={t:tms(o.t),b:o.b||null,pl:o.pl||'',br:o.br||'',c:o.c||''};saveSS();rCar();toast('충전 시작 '+hm(SS.t)+(SS.b?' · 충전 전 '+SS.b+'%':''))}
 function stopCharge(o){if(!SS){toast('진행 중인 충전이 없어요. 먼저 충전 시작을 눌러 주세요.');return}
  const t0=SS.t;let t1=tms(o.t);if(t1<t0)t1+=864e5;const d={d:dstr(t0),t0:hm(t0),t1:hm(t1),b:SS.b,a:o.a||null,od:o.od||0,amt:o.amt||0,w:o.w||0,pl:o.pl||SS.pl,br:o.br||SS.br,c:o.c||SS.c};
+ const pm=R.find(r=>r.pay&&!r.t0&&r.d==d.d&&Math.abs(tmn(r.pay)-tmn(d.t0))<=180);
+ if(pm){d.merge=pm.id;d.amt=d.amt||pm.amt;d.br=d.br||pm.br;d.pl=d.pl||pm.pl;d.c=d.c||pm.c;if(pm.p&&!d.p)d.p=pm.p;if(pm.w&&!d.w&&!(d.b&&d.a))d.w=pm.w}
  SS=null;saveSS();rCar();commit(mkDraft(d),o.auto)}
 function mkDraft(o){const d={...o},L=[...R].reverse().find(x=>(o.br&&x.br==o.br)||(o.pl&&x.pl==o.pl)||(!o.br&&!o.pl&&(x.pl||x.br)));
  d.pl=d.pl||(L?L.pl:'');d.br=d.br||(L?L.br:'');d.c=d.c||(L?L.c:ST.dc);d.p=d.p||(L&&L.p?L.p:0);
@@ -337,20 +341,21 @@ function mkDraft(o){const d={...o},L=[...R].reverse().find(x=>(o.br&&x.br==o.br)
 function commit(d,auto){
  if(auto&&d.amt){if(R.some(r=>r.d==d.d&&(r.t0||'')==(d.t0||'')&&r.amt==d.amt)){toast('이미 같은 기록이 있어요.');return}
   const r={id:uid(),d:d.d,c:d.c||ST.dc,pl:d.pl||'',br:d.br||'',l:'경',ds:0,b:d.b||null,a:d.a||null,amt:d.amt};if(d.w)r.w=d.w;if(d.p)r.p=Math.round(d.p*10)/10;if(d.od)r.od=d.od;if(d.t0)r.t0=d.t0;if(d.t1)r.t1=d.t1;
-  R.push(r);save();YM=d.d.slice(0,7);SEL=null;render();show('car');toast('충전 기록 저장 · '+n(d.amt)+'원'+(d.w?' · '+n(d.w,1)+'kWh':''),()=>{R=R.filter(x=>x.id!=r.id);save();render()});return}
- show('car');openSh();aiFill(d);toast(d.w?'충전량을 계산했어요. 금액과 내용을 확인하고 기록하기를 눌러 주세요.':'내용을 확인하고 기록하기를 눌러 주세요.')}
+  R.push(r);if(d.merge)R=R.filter(x=>x.id!=d.merge);save();YM=d.d.slice(0,7);SEL=null;render();show('car');toast('충전 기록 저장 · '+n(d.amt)+'원'+(d.w?' · '+n(d.w,1)+'kWh':''),()=>{R=R.filter(x=>x.id!=r.id);save();render()});return}
+ show('car');openSh();aiFill(d);MG=d.merge||null;toast(d.merge?'결제 내역 '+n(d.amt)+'원과 합쳐서 채웠어요. 확인 후 기록하기를 눌러 주세요.':d.w?'충전량을 계산했어요. 금액과 내용을 확인하고 기록하기를 눌러 주세요.':'내용을 확인하고 기록하기를 눌러 주세요.')}
 setInterval(()=>{const e=$('cse');if(e&&SS)e.textContent=dur(Math.max(0,Math.round((Date.now()-SS.t)/6e4)))},30000);
 $('slo').value=ST.lo;$('slo').onchange=()=>{ST.lo=Math.min(30,Math.max(0,+$('slo').value||0));saveST()};
 render();show('car');chkUp();
-const QP=new URLSearchParams(location.search),G=k=>QP.get(k),INC=['title','text','sms'].map(G).filter(Boolean).join(' '),ACT=G('act')||(INC?'pay':'');
+const QP=new URLSearchParams(location.search),G=k=>QP.get(k),INC0=['title','text','sms'].map(G).filter(Boolean).join(' '),MSG=G('msg')||(/충전\s*(시작|완료|중지|종료)/.test(INC0)&&!/원/.test(INC0)?INC0:''),INC=MSG?'':INC0,MT=MSG.match(/(\d{4})-(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})/),ACT=G('act')||(MSG?(/충전\s*시작/.test(MSG)?'start':/충전\s*(완료|중지|종료)/.test(MSG)?'stop':''):(INC?'pay':''));
 if([...QP.keys()].length)history.replaceState(null,'',location.pathname);
 const nz=k=>{const v=parseFloat(String(G(k)||'').replace(/,/g,''));return isNaN(v)?0:v};
-const PR={pl:G('pl')||'',br:G('br')||'',c:G('c')||'',t:G('t')||'',od:nz('od'),amt:nz('amt'),w:nz('w'),auto:G('auto')=='1'};
+const PR={pl:G('pl')||'',br:G('br')||'',c:G('c')||'',t:MT?MT[0]:(G('t')||''),od:nz('od'),amt:nz('amt'),w:nz('w'),auto:G('auto')=='1'};
 if(ACT=='start')startCharge({b:nz('soc')||nz('b')||null,pl:PR.pl,br:PR.br,c:PR.c,t:PR.t,force:G('force')=='1'});
 else if(ACT=='stop')stopCharge({...PR,a:nz('soc')||nz('a')||null});
 else if(ACT=='rec')commit(mkDraft({d:G('d')||TD(),t0:G('t0')||'',t1:G('t1')||PR.t,b:nz('b')||null,a:nz('a')||nz('soc')||null,od:PR.od,amt:PR.amt,w:PR.w,pl:PR.pl,br:PR.br,c:PR.c}),PR.auto);
 else if(ACT=='pay'&&INC)autoPay(INC);
 else if(ACT=='ai'&&G('q')){show('car');openSh();$('ai').value=G('q');aiRun(G('q'))}
+else if(QP.has('msg'))toast(MSG?'알림 내용을 알아보지 못했어요: '+MSG.slice(0,60):'알림 내용이 비어 있어요. 매크로의 변수 설정을 확인해 주세요.');
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body></html>
