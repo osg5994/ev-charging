@@ -77,7 +77,8 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 <div class="card"><h2>충전 기록</h2><div class="k">집(아파트) 충전소 이름 - 새 기록에 자동 입력돼요</div><input id="hn" class="in" placeholder="예: ○○아파트 101동"><div class="k" style="margin-top:10px">새 기록의 기본 충전 종류</div><select id="sdc" class="in"><option value="집">집 충전</option><option value="급속">급속</option><option value="완속">완속</option></select><div class="k" style="margin-top:10px">미충전 알림 (며칠 이상 지나면 안내)</div><input id="nd" type="number" min="1" value="5" class="in"></div>
 <div class="card"><h2>전기요금 계산</h2><div class="g2"><div><div class="k">계약전력 (kW)</div><input id="skw" type="number" step="0.5" class="in"></div><div><div class="k">기본요금 (원/kW)</div><input id="sbr" type="number" class="in"></div></div></div>
 <div class="card"><h2>지도</h2><div class="k">충전소 기본 검색 반경</div><select id="sra" class="in"><option value="1">1km</option><option value="3">3km</option><option value="5">5km</option></select></div>
-<div class="card"><h2>앱 정보</h2><div class="row"><span>버전</span><b id="vr"></b></div><button class="btn" id="cku" style="background:var(--ch);color:var(--tx)">업데이트 확인</button><div class="k" id="vm" style="margin-top:6px"></div></div></section>
+<div class="card"><h2>앱 정보</h2><div class="row"><span>버전</span><b id="vr"></b></div><button class="btn" id="cku" style="background:var(--ch);color:var(--tx)">업데이트 확인</button><div class="k" id="vm" style="margin-top:6px"></div></div>
+<div class="card"><h2>알림 연동</h2><div class="k">BYD 앱 알림을 MacroDroid로 넘겨받은 기록이에요. 알림이 왔는데 여기에 기록이 없으면 매크로가 실행되지 않은 것이고, 「앱 열림(명령 없음)」만 찍혀 있으면 주소의 명령이 앱까지 전달되지 않은 것이에요.</div><div class="k" id="acl" style="margin-top:8px;white-space:pre-wrap;color:var(--tx);line-height:1.7"></div><button class="btn" id="aclcl" style="background:var(--ch);color:var(--tx)">기록 지우기</button></div></section>
 <section id="v-bak" hidden><div class="card"><h2>내보내기</h2><div class="k">기록 전체를 CSV 파일로 저장하거나 공유해요. 엑셀에서도 열려요.</div><button class="btn" id="exf">CSV 파일로 저장</button><button class="btn" id="exs" style="background:var(--ch);color:var(--tx)">공유하기 (카톡·드라이브)</button><button class="btn" id="ex" style="background:var(--ch);color:var(--tx)">텍스트로 복사</button></div>
 <div class="card"><h2>가져오기</h2><div class="k">CSV 파일을 고르거나, 복사한 텍스트를 붙여넣으세요. 현재 기록은 가져온 내용으로 바뀌어요.</div><input type="file" id="imf" accept=".csv,.txt,text/csv,text/plain" hidden><button class="btn" id="imfb" style="background:var(--ex)">CSV 파일 선택</button><textarea id="cv" rows="5" class="in" style="margin-top:10px;font:12px monospace" placeholder="또는 여기에 CSV 텍스트 붙여넣기"></textarea><button class="btn" id="im" style="background:var(--ex)">붙여넣은 내용 가져오기</button><div class="k" id="ms2" style="margin-top:6px"></div></div></section>
 </main>
@@ -112,7 +113,7 @@ let HOME='';try{HOME=localStorage.getItem('ev4home')||''}catch(e){}let _c=0;if(H
 function calc(){R.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:(x.od||0)-(y.od||0));let pv=null;R.forEach(r=>{r.seg=null;r.eff=null;if(r.od!=null){if(pv!=null&&r.od>pv){r.seg=r.od-pv;if(r.w>0)r.eff=r.seg/r.w}pv=r.od}})}
 let V='rec',YM=TD().slice(0,7),SEL=null,EID=null;
 const VT={car:'전기차 충전관리',rec:'기록',rep:'리포트',map:'가까운 충전소',bill:'월 전기요금',card:'카드 결제 가져오기',set:'설정',bak:'백업 · 복원'};
-function show(v){V=v;Object.keys(VT).forEach(k=>$('v-'+k).hidden=k!=v);$('tt').textContent=VT[v];document.querySelectorAll('#bn [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));scrollTo(0,0);if(v=='map'&&MP)setTimeout(()=>MP.invalidateSize(),50)}
+function show(v){V=v;Object.keys(VT).forEach(k=>$('v-'+k).hidden=k!=v);$('tt').textContent=VT[v];document.querySelectorAll('#bn [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));scrollTo(0,0);if(v=='map'&&MP)setTimeout(()=>MP.invalidateSize(),50);if(v=='set')renderLog()}
 function render(){calc();rCar();rRec();rRep();rBill();$('brl').innerHTML=[...new Set(['볼트업','파워큐브','TS','한전','워터',...R.map(r=>r.br).filter(Boolean)])].map(x=>'<option value="'+esc(x)+'">').join('')}
 function rRec(){
  const[Y,M]=YM.split('-').map(Number),rs=R.filter(r=>r.d.slice(0,7)==YM),tot=rs.reduce((s,r)=>s+cost(r),0),days=new Set(rs.map(r=>r.d)).size;
@@ -252,7 +253,7 @@ $('im').onclick=()=>doImport($('cv').value);$('imfb').onclick=()=>$('imf').click
 $('imf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{doImport(await f.text())}catch(x){msg('파일을 읽지 못했어요.')}e.target.value=''};
 const mo=o=>$('ov').hidden=!o;$('mb').onclick=()=>mo(1);$('mx').onclick=()=>mo(0);$('ov').onclick=e=>{if(e.target==$('ov'))mo(0)};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{mo(0);show(b.dataset.v)});
-const VER='2.3.4',FB='https://open.kakao.com/o/s6w7M40i';
+const VER='2.3.5',FB='https://open.kakao.com/o/s6w7M40i';
 $('vr').textContent='v'+VER;$('hn').value=HOME;
 $('hn').onchange=()=>{const nv=$('hn').value.trim(),old=HOME;HOME=nv;try{localStorage.setItem('ev4home',nv)}catch(e){}R.forEach(r=>{if(nv&&(r.pl=='우리집'||(old&&r.pl==old)))r.pl=nv});save();render()};
 function modal(t,b,btn,fn){$('ut').textContent=t;$('ub').textContent=b;$('uo').textContent=btn||'확인';$('uo').onclick=()=>{$('um').hidden=true;fn&&fn()};$('um').hidden=false}
@@ -332,7 +333,7 @@ function csCard(){return SS?'<div class="card cs"><b>🔋 충전 중</b><div cla
  :'<div class="card cs"><b>⚡ 충전 시작·종료</b><div class="k" style="margin:4px 0 10px">시작 시각과 충전 전·후 배터리로 충전량을 계산해 드려요.</div><div class="fr" style="border:0;padding:0"><label>충전 전 잔량<input id="csb" inputmode="numeric" placeholder="모름">%</label></div><button class="btn" data-q="start">▶ 충전 시작</button></div>'}
 function startCharge(o){if(SS&&!o.force){toast('이미 충전 중이에요 (시작 '+hm(SS.t)+')');return}
  SS={t:tms(o.t),b:o.b||null,pl:o.pl||'',br:o.br||'',c:o.c||''};saveSS();rCar();toast('충전 시작 '+hm(SS.t)+(SS.b?' · 충전 전 '+SS.b+'%':''))}
-function stopCharge(o){if(!SS){toast('진행 중인 충전이 없어요. 먼저 충전 시작을 눌러 주세요.');return}
+function stopCharge(o){if(!SS){const t1=tms(o.t);commit(mkDraft({d:dstr(t1),t0:'',t1:hm(t1),a:o.a||null,amt:o.amt||0,w:o.w||0,pl:o.pl||'',br:o.br||'',c:o.c||''}),false);toast('진행 중인 충전 기록이 없어 종료 시각만 채웠어요. 시작 시각과 충전량을 확인해 주세요.');return}
  const t0=SS.t;let t1=tms(o.t);if(t1<t0)t1+=864e5;const d={d:dstr(t0),t0:hm(t0),t1:hm(t1),b:SS.b,a:o.a||null,od:o.od||0,amt:o.amt||0,w:o.w||0,pl:o.pl||SS.pl,br:o.br||SS.br,c:o.c||SS.c};
  const pm=R.find(r=>r.pay&&!r.t0&&r.d==d.d&&Math.abs(tmn(r.pay)-tmn(d.t0))<=180);
  if(pm){d.merge=pm.id;d.amt=d.amt||pm.amt;d.br=d.br||pm.br;d.pl=d.pl||pm.pl;d.c=d.c||pm.c;if(pm.p&&!d.p)d.p=pm.p;if(pm.w&&!d.w&&!(d.b&&d.a))d.w=pm.w}
@@ -349,16 +350,36 @@ function commit(d,auto){
 setInterval(()=>{const e=$('cse');if(e&&SS)e.textContent=dur(Math.max(0,Math.round((Date.now()-SS.t)/6e4)))},30000);
 $('slo').value=ST.lo;$('slo').onchange=()=>{ST.lo=Math.min(30,Math.max(0,+$('slo').value||0));saveST()};
 render();show('car');chkUp();
-const QP=new URLSearchParams(location.search),G=k=>QP.get(k),INC0=['title','text','sms'].map(G).filter(Boolean).join(' '),MSG=G('msg')||(/충전\s*(시작|완료|중지|종료)/.test(INC0)&&!/원/.test(INC0)?INC0:''),INC=MSG?'':INC0,MT=MSG.match(/(\d{4})-(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})/),ACT=G('act')||(MSG?(/충전\s*시작/.test(MSG)?'start':/충전\s*(완료|중지|종료)/.test(MSG)?'stop':''):(INC?'pay':''));
-if([...QP.keys()].length)history.replaceState(null,'',location.pathname);
-const nz=k=>{const v=parseFloat(String(G(k)||'').replace(/,/g,''));return isNaN(v)?0:v};
-const PR={pl:G('pl')||'',br:G('br')||'',c:G('c')||'',t:MT?MT[0]:(G('t')||''),od:nz('od'),amt:nz('amt'),w:nz('w'),auto:G('auto')=='1'};
-if(ACT=='start')startCharge({b:nz('soc')||nz('b')||null,pl:PR.pl,br:PR.br,c:PR.c,t:PR.t,force:G('force')=='1'});
-else if(ACT=='stop')stopCharge({...PR,a:nz('soc')||nz('a')||null});
-else if(ACT=='rec')commit(mkDraft({d:G('d')||TD(),t0:G('t0')||'',t1:G('t1')||PR.t,b:nz('b')||null,a:nz('a')||nz('soc')||null,od:PR.od,amt:PR.amt,w:PR.w,pl:PR.pl,br:PR.br,c:PR.c}),PR.auto);
-else if(ACT=='pay'&&INC)autoPay(INC);
-else if(ACT=='ai'&&G('q')){show('car');openSh();$('ai').value=G('q');aiRun(G('q'))}
-else if(QP.has('msg'))toast(MSG?'알림 내용을 알아보지 못했어요: '+MSG.slice(0,60):'알림 내용이 비어 있어요. 매크로의 변수 설정을 확인해 주세요.');
+/* ── 자동 연동: BYD 앱 알림 → MacroDroid → 이 앱 URL ─────────────────────
+   ?act=start|stop|rec|pay|ai&...  또는  #act=...  (물음표·샵 둘 다 인식)
+   act 없이 알림 문구만 넘어오면(title/text/sms/msg/body) 그 문구에서 판독 */
+const NOSPC=s=>String(s||'').replace(/[\u200b-\u200d\ufeff]/g,''),R_START=/충전(?:이|가|은|는|도|을|를|의)?[^.!?\n]{0,6}?(?:시작|개시)/,R_STOP=/충전(?:이|가|은|는|도|을|를|의)?[^.!?\n]{0,6}?(?:완료|종료|중지|정지|끝|마감)/,R_ESTART=/charg\w*[^.!?]{0,24}?(?:start|begin)|start(?:ed|ing)?[^.!?]{0,16}?charg/i,R_ESTOP=/charg\w*[^.!?]{0,24}?(?:complet|finish|stop|end|terminat|done|full)|(?:complet|finish|stop|end)(?:ed|ing)?[^.!?]{0,16}?charg|batter\w*[^.!?]{0,16}?(?:full|complet)/i;
+function kindOf(t){const s=NOSPC(t);if(!s)return '';const a=s.search(R_START),b=s.search(R_STOP),c=s.search(R_ESTART),d=s.search(R_ESTOP),ka=a>=0||c>=0,kb=b>=0||d>=0;
+ if(!ka&&!kb)return '';if(ka&&!kb)return 'start';if(kb&&!ka)return 'stop';return Math.max(b,d,0)>Math.max(a,c,0)?'stop':'start'}
+const cmdQ=()=>{const s=location.search.replace(/^\?/,''),h=location.hash.replace(/^#/,'');return s||(/[=&]/.test(h)?h:'')},KLOG='ev4log',ACTN={start:'충전 시작',stop:'충전 종료',rec:'기록 추가',pay:'카드결제 기록',ai:'AI 질문'};
+const nzQ=(Q,k)=>{const v=parseFloat(String(Q.get(k)||'').replace(/,/g,''));return isNaN(v)?0:v};
+const pushLog=r=>{let a=[];try{a=JSON.parse(localStorage.getItem(KLOG)||'[]')}catch(e){}a.unshift(r);try{localStorage.setItem(KLOG,JSON.stringify(a.slice(0,8)))}catch(e){}};
+function renderLog(){const el=$('acl');if(!el)return;let a=[];try{a=JSON.parse(localStorage.getItem(KLOG)||'[]')}catch(e){}
+ if(!a.length){el.textContent='아직 들어온 자동 명령이 없어요.';return}
+ el.textContent=a.map(o=>{const d=new Date(o.t);return (d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())+' · '+o.act+(o.q?' · '+o.q.slice(0,70):'')}).join('\n')}
+function runCmd(now){const qs=cmdQ(),Q=new URLSearchParams(qs),G=k=>Q.get(k);
+ if(!qs){pushLog({t:now,act:'앱 열림(명령 없음)',q:''});renderLog();return}
+ const raw=['title','text','sms','msg','body','content'].map(G).filter(Boolean).join(' '),msg=G('msg')||G('body')||raw;
+ const act=(G('act')||'').toLowerCase().trim()||kindOf(msg)||(raw&&/원/.test(raw)?'pay':'');
+ const mt=msg.match(/(\d{4})[-./년]\s*(\d{1,2})[-./월]\s*(\d{1,2})일?\s*(\d{1,2}):(\d{2})/);
+ const PR={pl:G('pl')||'',br:G('br')||'',c:G('c')||'',t:mt?mt[1]+'-'+pad(+mt[2])+'-'+pad(+mt[3])+' '+pad(+mt[4])+':'+mt[5]:(G('t')||''),od:nzQ(Q,'od'),amt:nzQ(Q,'amt'),w:nzQ(Q,'w'),auto:G('auto')=='1'};
+ pushLog({t:now,act:ACTN[act]||(raw?'판독 실패: '+msg.slice(0,40):'알 수 없는 명령'),q:qs.slice(0,90)});
+ if(act=='start')startCharge({b:nzQ(Q,'soc')||nzQ(Q,'b')||null,pl:PR.pl,br:PR.br,c:PR.c,t:PR.t,force:G('force')=='1'});
+ else if(act=='stop')stopCharge({...PR,a:nzQ(Q,'soc')||nzQ(Q,'a')||null});
+ else if(act=='rec')commit(mkDraft({d:G('d')||TD(),t0:G('t0')||'',t1:G('t1')||PR.t,b:nzQ(Q,'b')||null,a:nzQ(Q,'a')||nzQ(Q,'soc')||null,od:PR.od,amt:PR.amt,w:PR.w,pl:PR.pl,br:PR.br,c:PR.c}),PR.auto);
+ else if(act=='pay'&&raw)autoPay(raw);
+ else if(act=='ai'&&G('q')){show('car');openSh();$('ai').value=G('q');aiRun(G('q'))}
+ else toast('알림을 알아보지 못했어요: '+msg.slice(0,70)+' — 매크로가 보낸 문구를 「설정 › 알림 연동」에서 확인해 주세요.');
+ try{history.replaceState(null,'',location.pathname)}catch(e){}
+ renderLog()}
+runCmd(Date.now());
+window.addEventListener('hashchange',()=>runCmd(Date.now()));
+$('aclcl').onclick=()=>{try{localStorage.removeItem(KLOG)}catch(e){}renderLog()};
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body></html>
