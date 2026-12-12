@@ -252,7 +252,7 @@ $('im').onclick=()=>doImport($('cv').value);$('imfb').onclick=()=>$('imf').click
 $('imf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{doImport(await f.text())}catch(x){msg('파일을 읽지 못했어요.')}e.target.value=''};
 const mo=o=>$('ov').hidden=!o;$('mb').onclick=()=>mo(1);$('mx').onclick=()=>mo(0);$('ov').onclick=e=>{if(e.target==$('ov'))mo(0)};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{mo(0);show(b.dataset.v)});
-const VER='2.3.3',FB='https://docs.google.com/forms/d/e/1FAIpQLSc9slPpnP0N_9VGS8W6J3Aubzq4ufFdz5y4vsgClPRqFN5U9Q/viewform';
+const VER='2.3.4',FB='https://open.kakao.com/o/s6w7M40i';
 $('vr').textContent='v'+VER;$('hn').value=HOME;
 $('hn').onchange=()=>{const nv=$('hn').value.trim(),old=HOME;HOME=nv;try{localStorage.setItem('ev4home',nv)}catch(e){}R.forEach(r=>{if(nv&&(r.pl=='우리집'||(old&&r.pl==old)))r.pl=nv});save();render()};
 function modal(t,b,btn,fn){$('ut').textContent=t;$('ub').textContent=b;$('uo').textContent=btn||'확인';$('uo').onclick=()=>{$('um').hidden=true;fn&&fn()};$('um').hidden=false}
