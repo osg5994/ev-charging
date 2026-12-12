@@ -357,7 +357,7 @@ const NOSPC=s=>String(s||'').replace(/[\u200b-\u200d\ufeff]/g,''),R_START=/충�
 function kindOf(t){const s=NOSPC(t);if(!s)return '';const a=s.search(R_START),b=s.search(R_STOP),c=s.search(R_ESTART),d=s.search(R_ESTOP),ka=a>=0||c>=0,kb=b>=0||d>=0;
  if(!ka&&!kb)return '';if(ka&&!kb)return 'start';if(kb&&!ka)return 'stop';return Math.max(b,d,0)>Math.max(a,c,0)?'stop':'start'}
 const cmdQ=()=>{const s=location.search.replace(/^\?/,''),h=location.hash.replace(/^#/,'');return s||(/[=&]/.test(h)?h:'')},KLOG='ev4log',ACTN={start:'충전 시작',stop:'충전 종료',rec:'기록 추가',pay:'카드결제 기록',ai:'AI 질문'};
-const nzQ=(Q,k)=>{const v=parseFloat(String(Q.get(k)||'').replace(/,/g,''));return isNaN(v)?0:v};
+const nzQ=(Q,k)=>{const v=parseFloat(String(Q.get(k)||'').replace(/,/g,''));return isNaN(v)?0:v},dq=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
 const pushLog=r=>{let a=[];try{a=JSON.parse(localStorage.getItem(KLOG)||'[]')}catch(e){}a.unshift(r);try{localStorage.setItem(KLOG,JSON.stringify(a.slice(0,8)))}catch(e){}};
 function renderLog(){const el=$('acl');if(!el)return;let a=[];try{a=JSON.parse(localStorage.getItem(KLOG)||'[]')}catch(e){}
  if(!a.length){el.textContent='아직 들어온 자동 명령이 없어요.';return}
@@ -368,7 +368,7 @@ function runCmd(now){const qs=cmdQ(),Q=new URLSearchParams(qs),G=k=>Q.get(k);
  const act=(G('act')||'').toLowerCase().trim()||kindOf(msg)||(raw&&/원/.test(raw)?'pay':'');
  const mt=msg.match(/(\d{4})[-./년]\s*(\d{1,2})[-./월]\s*(\d{1,2})일?\s*(\d{1,2}):(\d{2})/);
  const PR={pl:G('pl')||'',br:G('br')||'',c:G('c')||'',t:mt?mt[1]+'-'+pad(+mt[2])+'-'+pad(+mt[3])+' '+pad(+mt[4])+':'+mt[5]:(G('t')||''),od:nzQ(Q,'od'),amt:nzQ(Q,'amt'),w:nzQ(Q,'w'),auto:G('auto')=='1'};
- pushLog({t:now,act:ACTN[act]||(raw?'판독 실패: '+msg.slice(0,40):'알 수 없는 명령'),q:qs.slice(0,90)});
+ pushLog({t:now,act:ACTN[act]||(raw?'판독 실패: '+msg.slice(0,40):'알 수 없는 명령'),q:dq(qs).slice(0,90)});
  if(act=='start')startCharge({b:nzQ(Q,'soc')||nzQ(Q,'b')||null,pl:PR.pl,br:PR.br,c:PR.c,t:PR.t,force:G('force')=='1'});
  else if(act=='stop')stopCharge({...PR,a:nzQ(Q,'soc')||nzQ(Q,'a')||null});
  else if(act=='rec')commit(mkDraft({d:G('d')||TD(),t0:G('t0')||'',t1:G('t1')||PR.t,b:nzQ(Q,'b')||null,a:nzQ(Q,'a')||nzQ(Q,'soc')||null,od:PR.od,amt:PR.amt,w:PR.w,pl:PR.pl,br:PR.br,c:PR.c}),PR.auto);
