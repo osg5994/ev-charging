@@ -45,6 +45,7 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}.chips button{padding:9px 16px;border-radius:99px;background:var(--ch);font-weight:600;font-size:14px}.chips .on{background:var(--ac);color:#fff}
 .bx{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:4px 16px}.fr{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--ln)}.fr:first-child{border-top:0}.fr label{display:flex;align-items:center;gap:8px;flex:1;white-space:nowrap;color:var(--mu);font-size:14px}.fr input,.fr select{text-align:right;font-size:16px;min-width:0}
 .hn{font-size:12px;color:var(--ac);padding:0 0 8px}
+.los{font-size:13px;margin:4px 0 2px;color:var(--mu)}.los b{color:var(--ac);font-size:14px}.los.warn{color:var(--ex)}.los.warn b{color:var(--ex)}
 #fsv{display:block;width:100%;background:var(--tx);color:var(--bg);padding:16px;border-radius:18px;font-weight:800;font-size:16px;margin:12px 0}
 #tw{position:fixed;left:14px;right:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:12px 14px;border-radius:12px;z-index:70;display:flex;justify-content:space-between;gap:10px;font-size:14px}#tw button{font-weight:800;color:var(--ac)}
 #map{height:300px;background:var(--ln);border-radius:12px;margin-top:10px}.lk{display:block;text-align:center;padding:10px;border:1px solid var(--ln);border-radius:10px;font-size:13px;color:var(--tx);text-decoration:none}
@@ -73,7 +74,7 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 <section id="v-card" hidden><div class="card"><h2>카드 결제 문자로 기록</h2><div class="k">카드 승인 문자를 붙여넣거나, 문자 앱에서 이 앱으로 공유하면 자동으로 기록돼요. 사업소를 이전에 이용했다면 단가와 충전량도 자동 계산돼요.</div><textarea id="sm" rows="4" class="in" style="margin-top:10px" placeholder="[Web발신] ○○카드 승인 12,340원 일시불 12/07 14:22 파워큐브"></textarea><button class="btn" id="sp">기록 추가</button></div></section>
 <section id="v-set" hidden>
 <div class="card"><h2>화면</h2><div class="row"><span>테마</span><select id="sth" class="in" style="width:auto"><option value="auto">자동</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div>
-<div class="card"><h2>내 차</h2><div class="k">차 이름</div><input id="scn" class="in" placeholder="예: DOLPHIN"><div class="k" style="margin-top:10px">배터리 용량 (kWh) - 주행 가능 거리 계산에 써요</div><input id="scp" type="number" step="0.1" class="in"><div class="k" style="margin-top:10px">충전 손실 보정 (%) - 배터리 잔량으로 계산한 충전량에 더해요. 예: 10</div><input id="slo" type="number" min="0" max="30" class="in"></div>
+<div class="card"><h2>내 차</h2><div class="k">차 이름</div><input id="scn" class="in" placeholder="예: DOLPHIN"><div class="k" style="margin-top:10px">배터리 용량 (kWh) - 주행 가능 거리와 충전 손실 계산에 써요</div><input id="scp" type="number" step="0.1" class="in"><div class="k" style="margin-top:10px">충전 손실은 기록마다 자동으로 계산해요. 충전량(공급) − 배터리 저장량(용량×잔량 증가분)</div></div>
 <div class="card"><h2>충전 기록</h2><div class="k">집(아파트) 충전소 이름 - 새 기록에 자동 입력돼요</div><input id="hn" class="in" placeholder="예: ○○아파트 101동"><div class="k" style="margin-top:10px">새 기록의 기본 충전 종류</div><select id="sdc" class="in"><option value="집">집 충전</option><option value="급속">급속</option><option value="완속">완속</option></select><div class="k" style="margin-top:10px">미충전 알림 (며칠 이상 지나면 안내)</div><input id="nd" type="number" min="1" value="5" class="in"></div>
 <div class="card"><h2>전기요금 계산</h2><div class="g2"><div><div class="k">계약전력 (kW)</div><input id="skw" type="number" step="0.5" class="in"></div><div><div class="k">기본요금 (원/kW)</div><input id="sbr" type="number" class="in"></div></div></div>
 <div class="card"><h2>지도</h2><div class="k">충전소 기본 검색 반경</div><select id="sra" class="in"><option value="1">1km</option><option value="3">3km</option><option value="5">5km</option></select></div>
@@ -90,7 +91,7 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 <div class="ped" id="pe" hidden><div class="fr"><label>장소<input id="fl" placeholder="이름"></label><button id="ff" style="color:var(--ac);font-weight:700">🔍 찾기</button></div><div class="fr"><label>사업소<input id="fb" list="brl" placeholder="선택"></label><label>단가<input id="fp" inputmode="decimal" placeholder="원/kWh"></label></div><div class="chips" id="fc"><button data-c="집">🏠 집 충전</button><button data-c="급속">⚡ 급속</button><button data-c="완속">🔌 완속</button></div><div class="fr" id="fld"><label>부하종류<select id="fl2"><option>경</option><option>중</option><option>최</option></select></label></div></div></div>
 <div class="card"><div class="seg"><button id="mdK">kWh로</button><button id="mdA" class="on">금액으로</button></div><div class="q" id="qq">얼마 충전했나요?</div>
 <div class="am" id="wa"><input id="fa" inputmode="numeric" placeholder="0"><span>원</span></div><div class="am" id="wk" hidden><input id="fw" inputmode="decimal" placeholder="0"><span>kWh</span></div>
-<div class="k ctr" id="sub"></div><div class="chips" id="cq"></div></div>
+<div class="k ctr" id="sub"></div><div class="los ctr" id="los" hidden></div><div class="chips" id="cq"></div></div>
 <div class="card"><div class="rw" data-r="r1"><span>충전 전·후</span><b id="s1">넣기</b><i>›</i></div><div class="rb" id="r1" hidden><div class="fr"><label>충전 전<input id="fs1" inputmode="numeric" placeholder="모름">%</label><label>충전 후<input id="fs2" inputmode="numeric" placeholder="모름">%</label></div></div>
 <div class="rw" data-r="r2"><span>주행거리</span><b id="s2">넣기</b><i>›</i></div><div class="rb" id="r2" hidden><div class="fr"><label>총주행거리<input id="fo" inputmode="numeric" placeholder="km">km</label></div><div class="hn" id="fh"></div></div>
 <div class="rw" data-r="r3"><span>할인</span><b id="s3">없음</b><i>›</i></div><div class="rb" id="r3" hidden><div class="chips" style="justify-content:flex-start"><button id="cd">50% 할인 적용 (봄·가을 주말 11~14시)</button></div></div>
@@ -110,7 +111,9 @@ let R=null;try{R=JSON.parse(localStorage.getItem('ev4'))}catch(e){}
 if(!R){let O=null;try{O=JSON.parse(localStorage.getItem('ev2'))}catch(e){}R=O&&O.length?mig(O):[]}
 const save=()=>{try{localStorage.setItem('ev4',JSON.stringify(R))}catch(e){}},cost=r=>r.amt!=null?r.amt:Math.round((r.w||0)*(r.p||0));
 let HOME='';try{HOME=localStorage.getItem('ev4home')||''}catch(e){}let _c=0;if(HOME)R.forEach(r=>{if(r.pl=='우리집'){r.pl=HOME;_c=1}});if(_c)save();
-function calc(){R.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:(x.od||0)-(y.od||0));let pv=null;R.forEach(r=>{r.seg=null;r.eff=null;if(r.od!=null){if(pv!=null&&r.od>pv){r.seg=r.od-pv;if(r.w>0)r.eff=r.seg/r.w}pv=r.od}})}
+function lossOf(w,b,a){const W=+w||0,B=+b||0,A=+a||0;if(!(W>0)||!(ST.cap>0)||!(B>0)||!(A>B))return null;const st=Math.round(ST.cap*(A-B)/100*100)/100,lk=Math.round((W-st)*100)/100;return{st,lk,lr:lk/W*100}}
+const lossTag=r=>r.lk>0.04&&r.w?' · 손실 '+n(r.lk,2)+'kWh('+n(r.lr,1)+'%)':'';
+function calc(){R.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:(x.od||0)-(y.od||0));let pv=null;R.forEach(r=>{r.seg=null;r.eff=null;r.st=null;r.lk=null;r.lr=null;if(r.od!=null){if(pv!=null&&r.od>pv){r.seg=r.od-pv;if(r.w>0)r.eff=r.seg/r.w}pv=r.od}const L=lossOf(r.w,r.b,r.a);if(L){r.st=L.st;r.lk=L.lk;r.lr=L.lr}})}
 let V='rec',YM=TD().slice(0,7),SEL=null,EID=null;
 const VT={car:'전기차 충전관리',rec:'기록',rep:'리포트',map:'가까운 충전소',bill:'월 전기요금',card:'카드 결제 가져오기',set:'설정',bak:'백업 · 복원'};
 function show(v){V=v;Object.keys(VT).forEach(k=>$('v-'+k).hidden=k!=v);$('tt').textContent=VT[v];document.querySelectorAll('#bn [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));scrollTo(0,0);if(v=='map'&&MP)setTimeout(()=>MP.invalidateSize(),50);if(v=='set')renderLog()}
@@ -119,7 +122,8 @@ function rRec(){
  const[Y,M]=YM.split('-').map(Number),rs=R.filter(r=>r.d.slice(0,7)==YM),tot=rs.reduce((s,r)=>s+cost(r),0),days=new Set(rs.map(r=>r.d)).size;
  const sg=rs.filter(r=>r.seg),km=sg.reduce((s,r)=>s+r.seg,0),E=sg.filter(r=>r.eff),ek=E.reduce((s,r)=>s+r.w,0),es=E.reduce((s,r)=>s+r.seg,0),kw=rs.reduce((s,r)=>s+(r.w||0),0);
  $('mh').innerHTML='<button id="pm">‹</button><b>'+Y+'년 '+M+'월</b><button id="nm">›</button><span>'+days+'일 기록 · '+n(tot)+'원</span>';
- $('ms').textContent='충전 '+n(kw,1)+'kWh · '+n(km)+'km 주행'+(ek?' · '+n(es/ek,2)+'km/kWh':'');
+ const LL=rs.filter(r=>r.lk>0.04),lkW=LL.reduce((s,r)=>s+r.w,0),lkK=LL.reduce((s,r)=>s+r.lk,0);
+ $('ms').textContent='충전 '+n(kw,1)+'kWh · '+n(km)+'km 주행'+(ek?' · '+n(es/ek,2)+'km/kWh':'')+(lkW?' · 손실 '+n(lkK,1)+'kWh('+n(lkK/lkW*100,1)+'%)':'');
  const f=new Date(Y,M-1,1).getDay(),dim=new Date(Y,M,0).getDate(),by={};rs.forEach(r=>by[r.d]=(by[r.d]||0)+cost(r));
  let h='<div class="cg">'+['일','월','화','수','목','금','토'].map((x,i)=>'<i class="w'+i+'">'+x+'</i>').join('');
  for(let i=0;i<f;i++)h+='<i></i>';
@@ -127,7 +131,7 @@ function rRec(){
  $('cal').innerHTML=h+'</div><div class="lg"><i></i>충전</div>';
  const L=(SEL?rs.filter(r=>r.d==SEL):rs).slice().reverse();
  $('lh').innerHTML='<div>'+M+'월 · '+L.length+'건'+(SEL?' ('+SEL.slice(5).replace('-','/')+')':'')+'</div><span>'+n(L.reduce((s,r)=>s+cost(r),0))+'원</span>';
- $('ls').innerHTML=L.map(r=>'<div class="it" data-id="'+r.id+'"><div class="ic">⚡</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':'충전량 입력 필요')+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+n(cost(r))+'원</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>').join('')||'<div class="k">기록이 없어요</div>';
+ $('ls').innerHTML=L.map(r=>'<div class="it" data-id="'+r.id+'"><div class="ic">⚡</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':'충전량 입력 필요')+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+lossTag(r)+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+n(cost(r))+'원</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>').join('')||'<div class="k">기록이 없어요</div>';
  const last=[...R].reverse().find(r=>r.w),nd=+$('nd').value||5,dy=last?Math.floor((Date.now()-new Date(last.d))/864e5):0;
  $('al').innerHTML=last&&dy>=nd?'<div class="card" style="border:1px solid var(--ex)">🔔 마지막 충전 후 '+dy+'일 지났어요</div>':'';
 }
@@ -138,7 +142,8 @@ $('ls').onclick=e=>{const i=e.target.closest('.it');if(i)openSh(i.dataset.id)};
 const sea=m=>m>=6&&m<=8?'s':[3,4,5,9,10].includes(m)?'m':'w',SN={s:'여름',m:'봄·가을',w:'겨울'},RT={s:[84.3,172,259.2],m:[85.4,97.2,102.1],w:[107.4,154.9,217.5]};
 function rRep(){
  const W=R.reduce((s,r)=>s+(r.w||0),0),C=R.reduce((s,r)=>s+cost(r),0),CW=R.filter(r=>r.w).reduce((s,r)=>s+cost(r),0),E=R.filter(r=>r.eff),ek=E.reduce((s,r)=>s+r.w,0),es=E.reduce((s,r)=>s+r.seg,0),SG=R.filter(r=>r.seg),sk=SG.reduce((s,r)=>s+r.seg,0),sc=SG.reduce((s,r)=>s+cost(r),0),H=R.filter(r=>r.c=='집').reduce((s,r)=>s+(r.w||0),0);
- $('rs').innerHTML=[['총 충전요금',n(C),'원'],['총 충전량',n(W,1),'kWh'],['평균 단가',W?n(CW/W,1):'-','원/kWh'],['평균 전비',ek?n(es/ek,2):'-','km/kWh'],['km당 비용',sk?n(sc/sk):'-','원/km'],['집 충전 비율',W?n(H/W*100):'-','%']].map(c=>'<div class="card" style="margin:0"><div class="k">'+c[0]+'</div><div class="v">'+c[1]+' <small>'+c[2]+'</small></div></div>').join('');
+ const LL=R.filter(r=>r.lk>0.04),lkW=LL.reduce((s,r)=>s+r.w,0),lkK=LL.reduce((s,r)=>s+r.lk,0);
+ $('rs').innerHTML=[['총 충전요금',n(C),'원'],['총 충전량',n(W,1),'kWh'],['평균 단가',W?n(CW/W,1):'-','원/kWh'],['평균 전비',ek?n(es/ek,2):'-','km/kWh'],['km당 비용',sk?n(sc/sk):'-','원/km'],['집 충전 비율',W?n(H/W*100):'-','%'],['충전 손실',lkW?n(lkK,1):'-',lkW?'kWh · '+n(lkK/lkW*100,1)+'%':'kWh']].map(c=>'<div class="card" style="margin:0"><div class="k">'+c[0]+'</div><div class="v">'+c[1]+' <small>'+c[2]+'</small></div></div>').join('');
  const M={};R.forEach(r=>{const m=r.d.slice(0,7);M[m]=(M[m]||0)+cost(r)});const ks=Object.keys(M),mx=Math.max(...ks.map(k=>M[k]),1);
  $('rb').innerHTML='<svg width="'+Math.max(ks.length*56,300)+'" height="170" role="img" aria-label="월별 충전요금">'+ks.map((k,i)=>{const h=M[k]/mx*100;return '<rect x="'+(i*56+10)+'" y="'+(130-h)+'" width="36" height="'+h+'" rx="5" fill="var(--ac)"/><text x="'+(i*56+28)+'" y="'+(124-h)+'" text-anchor="middle" font-size="10" fill="var(--tx)">'+n(M[k]/1000)+'천</text><text x="'+(i*56+28)+'" y="150" text-anchor="middle" font-size="11" fill="var(--mu)">'+k.slice(2).replace('-','.')+'</text>'}).join('')+'</svg>';
  if(E.length>1){const v=E.map(r=>r.eff),lo=Math.min(...v),hi=Math.max(...v),w=320,h=110,X=i=>10+i*(w-20)/(v.length-1),Y=y=>h-10-(y-lo)/(hi-lo||1)*(h-24);
@@ -163,13 +168,15 @@ function upd(){const a=num('fa'),w=num('fw'),p=num('fp'),pt=p?' · 단가 '+n(p,
  $('sub').textContent=(MD=='A'?(w?'≈ '+n(w,2)+'kWh':''):(a?'≈ '+n(a)+'원':''))+pt;
  $('pn').textContent=$('fl').value.trim()||'장소를 입력하세요';$('pk').textContent=RC?'최근 간 곳':($('fb').value.trim()||CC);
  $('pp').textContent=p?n(p,1)+'원/kWh · '+CC:'단가를 입력하세요';
- const b=num('fs1'),c=num('fs2');const est=b&&c&&c>b?Math.round((c-b)/100*ST.cap/(1-ST.lo/100)*10)/10:0;$('s1').textContent=b||c?(b||'?')+'% → '+(c||'?')+'%'+(est?' · ≈'+est+'kWh':''):'넣기';$('s3').textContent=DS?'50% 할인':'없음';
+ const b=num('fs1'),c=num('fs2');const est=b&&c&&c>b?Math.round((c-b)/100*ST.cap*10)/10:0;$('s1').textContent=b||c?(b||'?')+'% → '+(c||'?')+'%'+(est?' · '+est+'kWh':''):'넣기';$('s3').textContent=DS?'50% 할인':'없음';
+ const LS=lossOf(w,b,c);let lh='',lwo=0;if(LS&&LS.lk>=0.05)lh='손실 <b>'+n(LS.lk,2)+'kWh</b> ('+n(LS.lr,1)+'%) · 저장량 '+n(LS.st,1)+'kWh';else if(LS&&LS.lk<-0.1){lh='충전량이 저장량('+n(LS.st,1)+'kWh)보다 적어 손실을 계산하지 않았어요';lwo=1}
+ const le=$('los');if(le){le.innerHTML=lh;le.hidden=!lh;le.classList.toggle('warn',!!lwo)}
  const d=$('fd').value;$('s4').textContent=d==TD()?'오늘':d.slice(5).replace('-','/');const t0=$('ft0').value,t1=$('ft1').value,tn=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};$('s5').textContent=t0||t1?(t0||'?')+' ~ '+(t1||'?')+(t0&&t1?' ('+dur((tn(t1)-tn(t0)+1440)%1440)+')':''):'넣기';hint()}
 const onA=()=>{AAUTO=0;WAUTO=0;const a=num('fa'),p=num('fp'),w=num('fw');if(p)pv('fw',100,a/p);else if(a&&w)pv('fp',10,a/w);upd()};
 const onW=()=>{WAUTO=0;AAUTO=num('fp')?1:0;const a=num('fa'),p=num('fp'),w=num('fw');if(p)pv('fa',1,w*p);else if(a&&w)pv('fp',10,a/w);upd()};
 const onP=()=>{const a=num('fa'),p=num('fp'),w=num('fw');if(p){if(MD=='A'){if(a)pv('fw',100,a/p)}else if(w)pv('fa',1,w*p)}upd()};
 function socw(){const b=num('fs1'),a=num('fs2');if(!(b&&a&&a>b)){upd();return}
- const w=Math.round((a-b)/100*ST.cap/(1-ST.lo/100)*100)/100,p=num('fp');if((num('fa')&&!AAUTO)||($('fw').value&&!WAUTO)){upd();return}
+ const w=Math.round((a-b)/100*ST.cap*100)/100,p=num('fp');if((num('fa')&&!AAUTO)||($('fw').value&&!WAUTO)){upd();return}
  $('fw').value=w;WAUTO=1;if(p){pv('fa',1,w*p);AAUTO=1}upd()}
 function setMD(m){MD=m;$('mdA').classList.toggle('on',m=='A');$('mdK').classList.toggle('on',m=='K');$('wa').hidden=m!='A';$('wk').hidden=m!='K';$('qq').textContent=m=='A'?'얼마 충전했나요?':'몇 kWh 충전했나요?';
  $('cq').innerHTML=(m=='A'?[['+1만',1e4],['+5만',5e4],['+10만',1e5]]:[['+5kWh',5],['+10kWh',10],['+20kWh',20]]).map(x=>'<button data-v="'+x[1]+'">'+x[0]+'</button>').join('');upd()}
@@ -253,7 +260,7 @@ $('im').onclick=()=>doImport($('cv').value);$('imfb').onclick=()=>$('imf').click
 $('imf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{doImport(await f.text())}catch(x){msg('파일을 읽지 못했어요.')}e.target.value=''};
 const mo=o=>$('ov').hidden=!o;$('mb').onclick=()=>mo(1);$('mx').onclick=()=>mo(0);$('ov').onclick=e=>{if(e.target==$('ov'))mo(0)};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{mo(0);show(b.dataset.v)});
-const VER='2.3.5',FB='https://open.kakao.com/o/s6w7M40i';
+const VER='2.3.6',FB='https://open.kakao.com/o/s6w7M40i';
 $('vr').textContent='v'+VER;$('hn').value=HOME;
 $('hn').onchange=()=>{const nv=$('hn').value.trim(),old=HOME;HOME=nv;try{localStorage.setItem('ev4home',nv)}catch(e){}R.forEach(r=>{if(nv&&(r.pl=='우리집'||(old&&r.pl==old)))r.pl=nv});save();render()};
 function modal(t,b,btn,fn){$('ut').textContent=t;$('ub').textContent=b;$('uo').textContent=btn||'확인';$('uo').onclick=()=>{$('um').hidden=true;fn&&fn()};$('um').hidden=false}
@@ -271,7 +278,7 @@ $('sth').onchange=()=>{ST.th=$('sth').value;applyTh();saveST()};$('sdc').onchang
 $('skw').onchange=()=>{ST.kw=+$('skw').value||7;saveST();rBill()};$('sbr').onchange=()=>{ST.br=+$('sbr').value||2390;saveST();rBill()};
 $('sra').onchange=()=>{ST.ra=$('sra').value;$('mrad').value=ST.ra;saveST()};
 const pmo=ym=>{const[y,m]=ym.split('-').map(Number),d=new Date(y,m-2,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)},sumC=a=>a.reduce((s,r)=>s+cost(r),0),sumW=a=>a.reduce((s,r)=>s+(r.w||0),0);
-const itm=r=>'<div class="it" data-id="'+r.id+'"><div class="ic">⚡</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':'충전량 입력 필요')+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+n(cost(r))+'원</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>';
+const itm=r=>'<div class="it" data-id="'+r.id+'"><div class="ic">⚡</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':'충전량 입력 필요')+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+lossTag(r)+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+n(cost(r))+'원</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>';
 function rCar(){const T=TD(),ym=T.slice(0,7),cur=R.filter(r=>r.d.slice(0,7)==ym),p0=R.filter(r=>r.d.slice(0,7)==pmo(ym)),a=sumC(cur),b=sumC(p0),pct=b?Math.round((a-b)/b*1000)/10:null;
  const E=R.filter(r=>r.eff),ek=E.reduce((s,r)=>s+r.w,0),ef=ek?E.reduce((s,r)=>s+r.seg,0)/ek:0,rv=[...R].reverse(),last=rv.find(r=>r.w||r.amt!=null),lo=rv.find(r=>r.od!=null),la=rv.find(r=>r.a&&r.od!=null);
  const odo=Math.max(ST.odo||0,lo?lo.od:0)||null;let soc=null,rng=0;
@@ -305,6 +312,7 @@ function aiFill(o){if(o.pl)$('fl').value=o.pl;if(o.br){$('fb').value=o.br;if(!o.
 function askAns(q){const T=TD(),ym=T.slice(0,7),dd=+T.slice(8),mon=m=>R.filter(r=>r.d.slice(0,7)==m),cur=mon(ym),p0=mon(pmo(ym)),W=a=>n(sumW(a),1)+'kWh';
  if(/이맘때|같은 기간|더 썼|덜 썼|비교|지난달보다/.test(q)){const pp=p0.filter(r=>+r.d.slice(8)<=dd),a=sumC(cur),b=sumC(pp);if(!b)return '지난달 같은 기간(1~'+dd+'일) 기록이 없어요. 이번 달은 '+n(a)+'원이에요.';const p=Math.round((a-b)/b*1000)/10;return '지난달 1~'+dd+'일은 '+n(b)+'원, 이번 달은 '+n(a)+'원으로 '+Math.abs(p)+'% '+(p>0?'더':p<0?'덜':'비슷하게')+' 썼어요.'}
  if(/싼|싸게|저렴|비싼|비싸/.test(q)){const B={};R.filter(r=>r.w).forEach(r=>{const k=r.br||r.pl||'미입력';B[k]=B[k]||[0,0,0];B[k][0]+=cost(r);B[k][1]+=r.w;B[k][2]++});const L=Object.entries(B).map(([k,v])=>[k,v[0]/v[1],v[2]]).sort((x,y)=>x[1]-y[1]);if(!L.length)return '단가를 비교할 기록이 아직 없어요.';const lo=L[0],hi=L[L.length-1];return '가장 저렴한 곳은 '+lo[0]+' (평균 '+n(lo[1],1)+'원/kWh, '+lo[2]+'회), 가장 비싼 곳은 '+hi[0]+' ('+n(hi[1],1)+'원/kWh)예요.'}
+ if(/손실|충전\s*효율/.test(q)){const X=R.filter(r=>r.lk>0.04),k=X.reduce((s,r)=>s+r.w,0),l=X.reduce((s,r)=>s+r.lk,0);return k?'충전 손실은 모두 '+n(l,1)+'kWh, 평균 '+n(l/k*100,1)+'% (효율 '+n(100-l/k*100,1)+'%)예요. 잔량과 충전량을 함께 넣은 '+X.length+'건 기준이에요.':'손실을 계산할 기록이 아직 없어요. 충전 전·후 잔량과 충전량을 함께 넣어 주세요.'}
  if(/전비|효율/.test(q)){const f=a=>{const x=a.filter(r=>r.eff),k=x.reduce((s,r)=>s+r.w,0);return k?x.reduce((s,r)=>s+r.seg,0)/k:0},a=f(R),b=f(cur);return a?'전체 평균 전비는 '+n(a,2)+'km/kWh'+(b?', 이번 달은 '+n(b,2)+'km/kWh':'')+'예요.':'전비를 계산하려면 총주행거리가 입력된 기록이 2건 이상 필요해요.'}
  if(/마지막|최근|언제/.test(q)){const r=[...R].reverse().find(x=>x.w||x.amt!=null);if(!r)return '아직 기록이 없어요.';const d=Math.floor((new Date(T)-new Date(r.d))/864e5);return '마지막 충전은 '+r.d.slice(5).replace('-','/')+'('+(d==0?'오늘':d+'일 전')+') '+(r.pl||r.br||'')+'에서 '+n(cost(r))+'원'+(r.w?' ('+n(r.w,1)+'kWh)':'')+'이에요.'}
  if(/몇 번|몇 회|횟수/.test(q))return '이번 달 충전은 '+cur.length+'회예요. (지난달 '+p0.length+'회)';
@@ -340,7 +348,7 @@ function stopCharge(o){if(!SS){const t1=tms(o.t);commit(mkDraft({d:dstr(t1),t0:'
  SS=null;saveSS();rCar();commit(mkDraft(d),o.auto)}
 function mkDraft(o){const d={...o},L=[...R].reverse().find(x=>(o.br&&x.br==o.br)||(o.pl&&x.pl==o.pl)||(!o.br&&!o.pl&&(x.pl||x.br)));
  d.pl=d.pl||(L?L.pl:'');d.br=d.br||(L?L.br:'');d.c=d.c||(L?L.c:ST.dc);d.p=d.p||(L&&L.p?L.p:0);
- if(!d.w&&d.b&&d.a&&d.a>d.b)d.w=Math.round((d.a-d.b)/100*ST.cap/(1-ST.lo/100)*100)/100;
+ if(!d.w&&d.b&&d.a&&d.a>d.b)d.w=Math.round((d.a-d.b)/100*ST.cap*100)/100;
  if(!d.amt&&d.w&&d.p)d.amt=Math.round(d.w*d.p);return d}
 function commit(d,auto){
  if(auto&&d.amt){if(R.some(r=>r.d==d.d&&(r.t0||'')==(d.t0||'')&&r.amt==d.amt)){toast('이미 같은 기록이 있어요.');return}
@@ -348,7 +356,6 @@ function commit(d,auto){
   R.push(r);if(d.merge)R=R.filter(x=>x.id!=d.merge);save();YM=d.d.slice(0,7);SEL=null;render();show('car');toast('충전 기록 저장 · '+n(d.amt)+'원'+(d.w?' · '+n(d.w,1)+'kWh':''),()=>{R=R.filter(x=>x.id!=r.id);save();render()});return}
  show('car');openSh();aiFill(d);MG=d.merge||null;toast(d.merge?'결제 내역 '+n(d.amt)+'원과 합쳐서 채웠어요. 확인 후 기록하기를 눌러 주세요.':d.w?'충전량을 계산했어요. 금액과 내용을 확인하고 기록하기를 눌러 주세요.':'내용을 확인하고 기록하기를 눌러 주세요.')}
 setInterval(()=>{const e=$('cse');if(e&&SS)e.textContent=dur(Math.max(0,Math.round((Date.now()-SS.t)/6e4)))},30000);
-$('slo').value=ST.lo;$('slo').onchange=()=>{ST.lo=Math.min(30,Math.max(0,+$('slo').value||0));saveST()};
 render();show('car');chkUp();
 /* ── 자동 연동: BYD 앱 알림 → MacroDroid → 이 앱 URL ─────────────────────
    ?act=start|stop|rec|pay|ai&...  또는  #act=...  (물음표·샵 둘 다 인식)
