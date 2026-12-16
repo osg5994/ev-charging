@@ -279,12 +279,13 @@ async function searchPlace(){const q=$('mq').value.trim();if(!q){toast('찾을 �
  try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=ko&limit=10&q='+encodeURIComponent(q));
   if(!r.ok)throw new Error('http '+r.status);
   const J=await r.json();
-  if(!Array.isArray(J)||!J.length){st.textContent='「'+q+'」로 찾은 장소가 없어요. 다른 이름으로 찾아보세요.';return}
+  if(!Array.isArray(J)||!J.length){st.textContent='「'+q+'」로 찾은 장소가 없어요. 다른 이름으로 찾아보거나, 충전소는 「내 주변 찾기」로 반경 안에서 찾아보세요.';return}
   initMap(+J[0].lat,+J[0].lon,14);ML.clearLayers();
   if(MLOC)L.circleMarker([MLOC.la,MLOC.lo],{radius:8,color:'#fff',weight:2,fillColor:'#2563eb',fillOpacity:1}).addTo(ML).bindPopup('내 위치');
-  MRES=J.map(o=>{const y=+o.lat,x=+o.lon,dn=String(o.display_name||''),parts=dn.split(',').map(s=>s.trim()),n0=o.name||parts[0]||q,sb=parts.slice(1,3).join(', '),d=MLOC?hv(MLOC.la,MLOC.lo,y,x):null;
+  MRES=J.map(o=>{const y=+o.lat,x=+o.lon,dn=String(o.display_name||''),parts=dn.split(',').map(s=>s.trim()),n0=o.name||parts[0]||q;
+   const ad=parts.slice(1).find(p=>/(동|읍|면)$/.test(p))||parts.find(p=>/구$/.test(p))||parts[1]||'',gu=parts.find(p=>/구$/.test(p))||'',sb=[ad,gu].filter((p,i,a)=>p&&a.indexOf(p)==i).join(' '),d=MLOC?hv(MLOC.la,MLOC.lo,y,x):null;
    const m=L.circleMarker([y,x],{radius:8,color:'#fff',weight:2,fillColor:'#7c5cff',fillOpacity:1}).addTo(ML).bindPopup('<b>'+esc(n0)+'</b>'+(sb?'<br>'+esc(sb):''));
-   return{y:y,x:x,n:n0,sb:sb,op:'',addr:parts[1]||'',d:d,m:m}});
+   return{y:y,x:x,n:n0,sb:sb,op:'',addr:ad,d:d,m:m}});
   drawRes();MP.setView([MRES[0].y,MRES[0].x],14);
   st.textContent='「'+q+'」 검색 결과 '+MRES.length+'곳이에요. 「이 장소 선택」을 누르면 입력창에 채워져요.'}
  catch(e){st.textContent='장소 검색을 불러오지 못했어요. 인터넷 연결을 확인하거나 「내 주변 찾기」를 써 보세요.'}}
