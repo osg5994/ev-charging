@@ -132,7 +132,7 @@ const pushOv=(t,f)=>{pushH(V,t);openLayer(t,f)};
 addEventListener('popstate',e=>{const s=e.state||{},nd=s.hd||0;
  while(OPEN.length&&OPEN[OPEN.length-1].d>nd){const L=OPEN.pop();try{L.close()}catch(x){}}
  HD=nd;const tv=s.v||'car';
- if(MAPRET&&$('sh').hidden){mapToSheet();return}
+ if(MAPRET&&$('sh').hidden){mapToSheet(1);return}
  if(tv!==V)show(tv,{silent:1})});
 function show(v,o){o=o||{};const pv=V;V=v;if(v!=='map'&&!o.silent)MAPRET=0;Object.keys(VT).forEach(k=>$('v-'+k).hidden=k!=v);$('tt').textContent=VT[v];document.querySelectorAll('#bn [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));scrollTo(0,0);if(v=='map'){if(MP)setTimeout(()=>MP.invalidateSize(),50);updMapBar()}if(v=='set')renderLog();
  if(o.silent)return;
@@ -222,7 +222,9 @@ function openSh(id){const r=id?R.find(x=>x.id==id):null;EID=r?r.id:null;const L=
 const shutSheet=()=>{$('sh').hidden=true;SL=0;MG=null;$('stn').hidden=true};
 function closeSh(){if($('sh').hidden){SL=0;dropL('sheet');return}dropL('sheet');shutSheet();goBack()}
 function goMap(){if($('sh').hidden){show('map');return}MAPRET=1;SHV=V;$('sh').hidden=true;SL=0;MG=null;dropL('sheet');show('map',{replace:1})}
-function mapToSheet(){const v=SHV||'car';show(v,{silent:1});replaceH(v,'sheet');$('sh').hidden=false;SL=1;MAPRET=0;openLayer('sheet',shutSheet);upd()}
+function mapToSheet(push){const v=SHV||'car';show(v,{silent:1});
+ if(push)pushH(v,'sheet');else replaceH(v,'sheet');
+ $('sh').hidden=false;SL=1;MAPRET=0;openLayer('sheet',shutSheet);upd()}
 function updMapBar(){const b=$('mback');if(b)b.textContent=MAPRET?'← 입력창으로 돌아가기':'✏️ 충전 기록 입력하기'}
 $('mback').onclick=()=>{MAPRET?mapToSheet():openSh()};
 $('sx').onclick=closeSh;$('fab').onclick=()=>openSh();$('ff').onclick=()=>goMap();
