@@ -131,8 +131,10 @@ const goBack=()=>{if(HD>0)history.back()};
 const pushOv=(t,f)=>{pushH(V,t);openLayer(t,f)};
 addEventListener('popstate',e=>{const s=e.state||{},nd=s.hd||0;
  while(OPEN.length&&OPEN[OPEN.length-1].d>nd){const L=OPEN.pop();try{L.close()}catch(x){}}
- HD=nd;const tv=s.v||'car';if(tv!==V)show(tv,{silent:1})});
-function show(v,o){o=o||{};const pv=V;V=v;Object.keys(VT).forEach(k=>$('v-'+k).hidden=k!=v);$('tt').textContent=VT[v];document.querySelectorAll('#bn [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));scrollTo(0,0);if(v=='map'){if(MP)setTimeout(()=>MP.invalidateSize(),50);updMapBar()}if(v=='set')renderLog();
+ HD=nd;const tv=s.v||'car';
+ if(MAPRET&&$('sh').hidden){mapToSheet();return}
+ if(tv!==V)show(tv,{silent:1})});
+function show(v,o){o=o||{};const pv=V;V=v;if(v!=='map'&&!o.silent)MAPRET=0;Object.keys(VT).forEach(k=>$('v-'+k).hidden=k!=v);$('tt').textContent=VT[v];document.querySelectorAll('#bn [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));scrollTo(0,0);if(v=='map'){if(MP)setTimeout(()=>MP.invalidateSize(),50);updMapBar()}if(v=='set')renderLog();
  if(o.silent)return;
  if(o.replace)replaceH(v);else if(v!==pv)pushH(v)}
 function render(){calc();rCar();rRec();rRep();rBill();$('brl').innerHTML=[...new Set(['볼트업','파워큐브','TS','한전','워터',...R.map(r=>r.br).filter(Boolean)])].map(x=>'<option value="'+esc(x)+'">').join('')}
