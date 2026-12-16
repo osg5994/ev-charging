@@ -49,6 +49,11 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 #fsv{display:block;width:100%;background:var(--tx);color:var(--bg);padding:16px;border-radius:18px;font-weight:800;font-size:16px;margin:12px 0}
 #tw{position:fixed;left:14px;right:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:12px 14px;border-radius:12px;z-index:70;display:flex;justify-content:space-between;gap:10px;font-size:14px}#tw button{font-weight:800;color:var(--ac)}
 #map{height:300px;background:var(--ln);border-radius:12px;margin-top:10px}.lk{display:block;text-align:center;padding:10px;border:1px solid var(--ln);border-radius:10px;font-size:13px;color:var(--tx);text-decoration:none}
+.mbk{display:block;width:100%;text-align:center;padding:11px;border-radius:12px;background:var(--ch);color:var(--ac);font-weight:700;font-size:14px;margin-bottom:10px}
+.mqs{display:flex;gap:8px;align-items:center;padding:2px 0 10px}.mqs input{flex:1;min-width:0;border:1px solid var(--ln);border-radius:99px;padding:10px 14px;text-align:left}.mqs button{color:var(--ac);font-weight:700;white-space:nowrap;padding:6px 4px}
+.pick{color:var(--ac);font-weight:700;font-size:12px;white-space:nowrap;padding:7px 9px;border-radius:9px;background:var(--ch);flex:none}
+.tpb{font-style:normal;background:rgba(224,128,31,.18);color:var(--ex);border-radius:99px;padding:1px 7px;font-size:11px;font-weight:700;margin-right:4px}
+#stn{font-size:12px;color:var(--ex);background:rgba(224,128,31,.12);border-radius:10px;padding:8px 10px;margin:0 0 10px;line-height:1.5}
 .hero .cn{font-size:22px}.hr2{display:flex;justify-content:space-between;align-items:center;margin:14px 0}.big{font-size:38px;font-weight:800;line-height:1.1}.big small{font-size:16px;font-weight:600;margin-left:3px}
 .bd{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:13px}.bd.up{background:rgba(224,128,31,.2);color:var(--ex)}.bd.dn{background:rgba(15,157,107,.2);color:var(--ac)}
 .gz{text-align:center;position:relative}.gz b{position:absolute;left:0;right:0;top:34px;font-size:22px}.gz .k{display:block;margin-top:-2px}
@@ -69,7 +74,7 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 <section id="v-car"><div id="cb"></div></section>
 <section id="v-rec"><div id="al"></div><div class="card"><div id="mh"></div><div id="ms"></div><div id="cal"></div></div><div id="lh"></div><div class="card" id="ls"></div></section>
 <section id="v-rep" hidden><div class="g2" id="rs"></div><div class="card" style="margin-top:12px"><h2>월별 충전요금 (원)</h2><div id="rb" style="overflow-x:auto"></div></div><div class="card"><h2>전비 추이 (km/kWh)</h2><div id="re"></div><div class="k" id="rse"></div></div><div class="card"><h2>사업소별 비교</h2><div id="rbr"></div></div></section>
-<section id="v-map" hidden><div class="card"><div class="g2"><select id="mrad" class="in"><option value="1">반경 1km</option><option value="3" selected>반경 3km</option><option value="5">반경 5km</option></select><button class="btn" id="mgo" style="margin:0">내 주변 찾기</button></div><div id="map"></div><div class="k" id="mst" style="margin-top:8px"></div><div id="mls"></div><div class="g2" style="margin-top:8px"><a class="lk" href="https://map.kakao.com/link/search/전기차충전소" target="_blank" rel="noopener">카카오맵에서 보기</a><a class="lk" href="https://m.map.naver.com/search2/search.naver?query=전기차충전소" target="_blank" rel="noopener">네이버지도에서 보기</a></div><div class="k" style="margin-top:8px">충전소 정보는 OpenStreetMap 기준이라 일부 빠졌을 수 있어요. 실시간 사용 가능 여부는 지도앱에서 확인하세요.</div></div></section>
+<section id="v-map" hidden><div class="card"><button class="mbk" id="mback">← 입력창으로 돌아가기</button><div class="mqs"><input id="mq" placeholder="장소·충전소 이름으로 찾기"><button id="mqs" aria-label="장소 검색">🔍 찾기</button></div><div class="g2"><select id="mrad" class="in"><option value="1">반경 1km</option><option value="3" selected>반경 3km</option><option value="5">반경 5km</option></select><button class="btn" id="mgo" style="margin:0">내 주변 찾기</button></div><div id="map"></div><div class="k" id="mst" style="margin-top:8px"></div><div id="mls"></div><div class="g2" style="margin-top:8px"><a class="lk" href="https://map.kakao.com/link/search/전기차충전소" target="_blank" rel="noopener">카카오맵에서 보기</a><a class="lk" href="https://m.map.naver.com/search2/search.naver?query=전기차충전소" target="_blank" rel="noopener">네이버지도에서 보기</a></div><div class="k" style="margin-top:8px">충전소 정보는 OpenStreetMap 기준이라 일부 빠졌을 수 있어요. 실시간 사용 가능 여부는 지도앱에서 확인하세요.</div></div></section>
 <section id="v-bill" hidden><div class="card"><h2>월 전기요금 계산 (집 충전)</h2><select id="bm" class="in"></select><div id="bl"></div><div class="k">설정의 계약전력·한전 계시별 요금 기준 예상치예요. 실제 고지서와 다를 수 있어요.</div></div></section>
 <section id="v-card" hidden><div class="card"><h2>카드 결제 문자로 기록</h2><div class="k">카드 승인 문자를 붙여넣거나, 문자 앱에서 이 앱으로 공유하면 자동으로 기록돼요. 사업소를 이전에 이용했다면 단가와 충전량도 자동 계산돼요.</div><textarea id="sm" rows="4" class="in" style="margin-top:10px" placeholder="[Web발신] ○○카드 승인 12,340원 일시불 12/07 14:22 파워큐브"></textarea><button class="btn" id="sp">기록 추가</button></div></section>
 <section id="v-set" hidden>
@@ -86,6 +91,7 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 <nav id="bn"><button data-v="car"><b>🚗</b>내 차</button><button data-v="rep"><b>📊</b>리포트</button><button id="fab" aria-label="AI 기록"><b>✨</b>AI 기록</button><button data-v="map"><b>📍</b>충전소</button><button data-v="rec"><b>🧾</b>기록</button></nav>
 <div id="ov" hidden><nav id="dr"><div class="mt"><span>메뉴</span><button class="ib" id="mx" aria-label="닫기">✕</button></div><div class="mi" data-v="car">내 차 (홈)</div><div class="mi" data-v="rec">기록 (달력·목록)</div><div class="mi" data-v="rep">리포트 · 전비 통계</div><div class="mi" data-v="map">가까운 충전소</div><div class="mi" data-v="bill">월 전기요금 계산</div><div class="mi" data-v="card">카드 결제 가져오기</div><div class="mi" data-v="set">설정</div><div class="mi" data-v="bak">백업 · 복원</div></nav></div>
 <div id="sh" hidden><div class="sb"><button id="sx" aria-label="닫기">✕</button><span id="st">기록</span><button id="sd" hidden>삭제</button></div>
+<div id="stn" hidden></div>
 <div class="card" id="pc"><div class="pl" id="plr"><span style="font-size:26px">📍</span><div class="pm"><b id="pn"></b><span id="pk"></span></div><span class="cv">›</span></div>
 <div class="pu"><span class="k">단가</span><b id="pp"></b><button id="pch">바꾸기</button></div>
 <div class="ped" id="pe" hidden><div class="fr"><label>장소<input id="fl" placeholder="이름"></label><button id="ff" style="color:var(--ac);font-weight:700">🔍 찾기</button></div><div class="fr"><label>사업소<input id="fb" list="brl" placeholder="선택"></label><label>단가<input id="fp" inputmode="decimal" placeholder="원/kWh"></label></div><div class="chips" id="fc"><button data-c="집">🏠 집 충전</button><button data-c="급속">⚡ 급속</button><button data-c="완속">🔌 완속</button></div><div class="fr" id="fld"><label>부하종류<select id="fl2"><option>경</option><option>중</option><option>최</option></select></label></div></div></div>
@@ -114,9 +120,21 @@ let HOME='';try{HOME=localStorage.getItem('ev4home')||''}catch(e){}let _c=0;if(H
 function lossOf(w,b,a){const W=+w||0,B=+b||0,A=+a||0;if(!(W>0)||!(ST.cap>0)||!(B>0)||!(A>B))return null;const st=Math.round(ST.cap*(A-B)/100*100)/100,lk=Math.round((W-st)*100)/100;return{st,lk,lr:lk/W*100}}
 const lossTag=r=>r.lk>0.04&&r.w?' · 손실 '+n(r.lk,2)+'kWh('+n(r.lr,1)+'%)':'';
 function calc(){R.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:(x.od||0)-(y.od||0));let pv=null;R.forEach(r=>{r.seg=null;r.eff=null;r.st=null;r.lk=null;r.lr=null;if(r.od!=null){if(pv!=null&&r.od>pv){r.seg=r.od-pv;if(r.w>0)r.eff=r.seg/r.w}pv=r.od}const L=lossOf(r.w,r.b,r.a);if(L){r.st=L.st;r.lk=L.lk;r.lr=L.lr}})}
-let V='rec',YM=TD().slice(0,7),SEL=null,EID=null;
+let V='rec',YM=TD().slice(0,7),SEL=null,EID=null,HD=0,OPEN=[],SL=0,MAPRET=0,SHV='car',UOF=null;
 const VT={car:'전기차 충전관리',rec:'기록',rep:'리포트',map:'가까운 충전소',bill:'월 전기요금',card:'카드 결제 가져오기',set:'설정',bak:'백업 · 복원'};
-function show(v){V=v;Object.keys(VT).forEach(k=>$('v-'+k).hidden=k!=v);$('tt').textContent=VT[v];document.querySelectorAll('#bn [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));scrollTo(0,0);if(v=='map'&&MP)setTimeout(()=>MP.invalidateSize(),50);if(v=='set')renderLog()}
+/* ── 뒤로가기(좌우 스와이프) 관리: 앱 종료 대신 시트·모달을 닫고 이전 화면으로 복귀 ── */
+const pushH=(v,l)=>{HD++;try{history.pushState({hd:HD,v:v||V,l:l||''},'')}catch(e){HD--}};
+const replaceH=(v,l)=>{try{history.replaceState({hd:HD,v:v||V,l:l||''},'')}catch(e){}};
+const openLayer=(t,f)=>OPEN.push({t:t,d:HD,close:f});
+const dropL=t=>{for(let i=OPEN.length-1;i>=0;i--)if(OPEN[i].t==t){OPEN.splice(i,1);break}};
+const goBack=()=>{if(HD>0)history.back()};
+const pushOv=(t,f)=>{pushH(V,t);openLayer(t,f)};
+addEventListener('popstate',e=>{const s=e.state||{},nd=s.hd||0;
+ while(OPEN.length&&OPEN[OPEN.length-1].d>nd){const L=OPEN.pop();try{L.close()}catch(x){}}
+ HD=nd;const tv=s.v||'car';if(tv!==V)show(tv,{silent:1})});
+function show(v,o){o=o||{};const pv=V;V=v;Object.keys(VT).forEach(k=>$('v-'+k).hidden=k!=v);$('tt').textContent=VT[v];document.querySelectorAll('#bn [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));scrollTo(0,0);if(v=='map'){if(MP)setTimeout(()=>MP.invalidateSize(),50);updMapBar()}if(v=='set')renderLog();
+ if(o.silent)return;
+ if(o.replace)replaceH(v);else if(v!==pv)pushH(v)}
 function render(){calc();rCar();rRec();rRep();rBill();$('brl').innerHTML=[...new Set(['볼트업','파워큐브','TS','한전','워터',...R.map(r=>r.br).filter(Boolean)])].map(x=>'<option value="'+esc(x)+'">').join('')}
 function rRec(){
  const[Y,M]=YM.split('-').map(Number),rs=R.filter(r=>r.d.slice(0,7)==YM),tot=rs.reduce((s,r)=>s+cost(r),0),days=new Set(rs.map(r=>r.d)).size;
@@ -131,7 +149,7 @@ function rRec(){
  $('cal').innerHTML=h+'</div><div class="lg"><i></i>충전</div>';
  const L=(SEL?rs.filter(r=>r.d==SEL):rs).slice().reverse();
  $('lh').innerHTML='<div>'+M+'월 · '+L.length+'건'+(SEL?' ('+SEL.slice(5).replace('-','/')+')':'')+'</div><span>'+n(L.reduce((s,r)=>s+cost(r),0))+'원</span>';
- $('ls').innerHTML=L.map(r=>'<div class="it" data-id="'+r.id+'"><div class="ic">⚡</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':'충전량 입력 필요')+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+lossTag(r)+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+n(cost(r))+'원</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>').join('')||'<div class="k">기록이 없어요</div>';
+ $('ls').innerHTML=L.map(r=>'<div class="it" data-id="'+r.id+'"><div class="ic">⚡</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+(r.tmp?'<i class="tpb">임시저장</i>':'')+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':'충전량 입력 필요')+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+lossTag(r)+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+n(cost(r))+'원</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>').join('')||'<div class="k">기록이 없어요</div>';
  const last=[...R].reverse().find(r=>r.w),nd=+$('nd').value||5,dy=last?Math.floor((Date.now()-new Date(last.d))/864e5):0;
  $('al').innerHTML=last&&dy>=nd?'<div class="card" style="border:1px solid var(--ex)">🔔 마지막 충전 후 '+dy+'일 지났어요</div>':'';
 }
@@ -191,14 +209,21 @@ $('fb').onchange=()=>{if(!num('fp')&&$('fb').value){const r=[...R].reverse().fin
 $('plr').onclick=$('pch').onclick=()=>$('pe').hidden=!$('pe').hidden;
 $('sh').onclick=e=>{const w=e.target.closest('.rw');if(w){const b=$(w.dataset.r);b.hidden=!b.hidden}};
 function openSh(id){const r=id?R.find(x=>x.id==id):null;EID=r?r.id:null;const L=!r&&[...R].reverse().find(x=>x.pl||x.br);
- $('st').textContent=r?'기록 수정':'기록';$('sd').hidden=!r;$('aic').hidden=!!r;RC=L?1:0;
+ $('st').textContent=r?(r.tmp?'충전 완료 확인':'기록 수정'):'기록';$('sd').hidden=!r;$('aic').hidden=!!r;RC=L?1:0;
+ const sne=$('stn');if(sne){if(r&&r.tmp){sne.textContent='충전이 끝나 임시저장해 두었어요. 금액·단가를 확인하고 「기록하기」를 누르면 정식 기록이 돼요. 그냥 닫아도 기록은 남아 있어요.';sne.hidden=false}else{sne.hidden=true;sne.textContent=''}}
  $('fa').value=r&&r.amt!=null?r.amt:'';$('fw').value=r&&r.w?r.w:'';const pp=r?r.p:((L&&L.p)||(([...R].reverse().find(x=>x.p)||{}).p)||0);$('fp').value=pp?Math.round(pp*10)/10:'';
  $('fo').value=r&&r.od!=null?r.od:'';$('fl').value=r?r.pl:(L?L.pl:'');$('fb').value=r?r.br:(L?L.br:'');$('fd').value=r?r.d:TD();
  $('fs1').value=r&&r.b?r.b:'';$('fs2').value=r&&r.a?r.a:'';$('fl2').value=r?r.l||'경':(L?L.l||'경':'경');
  DS=r?r.ds:0;$('cd').classList.toggle('on',!!DS);['r1','r2','r3','r4','r5','pe'].forEach(i=>$(i).hidden=true);WAUTO=0;AAUTO=0;$('ft0').value=r&&r.t0?r.t0:'';$('ft1').value=r&&r.t1?r.t1:'';$('aia').innerHTML='';$('ai').value='';
- setMD('A');setC(r?r.c:(L?L.c:ST.dc));aiChips();$('sh').hidden=false;$('sh').scrollTop=0}
-const closeSh=()=>{$('sh').hidden=true;MG=null};
-$('sx').onclick=closeSh;$('fab').onclick=()=>openSh();$('ff').onclick=()=>{closeSh();show('map')};
+ setMD('A');setC(r?r.c:(L?L.c:ST.dc));aiChips();MAPRET=0;$('sh').hidden=false;$('sh').scrollTop=0;
+ if(!SL){SL=1;SHV=V;pushH(V,'sheet');openLayer('sheet',shutSheet)}}
+const shutSheet=()=>{$('sh').hidden=true;SL=0;MG=null;$('stn').hidden=true};
+function closeSh(){if($('sh').hidden){SL=0;dropL('sheet');return}dropL('sheet');shutSheet();goBack()}
+function goMap(){if($('sh').hidden){show('map');return}MAPRET=1;SHV=V;$('sh').hidden=true;SL=0;MG=null;dropL('sheet');show('map',{replace:1})}
+function mapToSheet(){const v=SHV||'car';show(v,{silent:1});replaceH(v,'sheet');$('sh').hidden=false;SL=1;MAPRET=0;openLayer('sheet',shutSheet);upd()}
+function updMapBar(){const b=$('mback');if(b)b.textContent=MAPRET?'← 입력창으로 돌아가기':'✏️ 충전 기록 입력하기'}
+$('mback').onclick=()=>{MAPRET?mapToSheet():openSh()};
+$('sx').onclick=closeSh;$('fab').onclick=()=>openSh();$('ff').onclick=()=>goMap();
 $('sd').onclick=()=>{if(!$('sd').dataset.c){$('sd').dataset.c=1;$('sd').textContent='정말 삭제?';setTimeout(()=>{$('sd').dataset.c='';$('sd').textContent='삭제'},2500);return}
  $('sd').dataset.c='';$('sd').textContent='삭제';R=R.filter(x=>x.id!=EID);save();closeSh();render()};
 $('fsv').onclick=()=>{let a=num('fa');const w=num('fw'),p=num('fp'),o=num('fo'),d=$('fd').value;if(!a&&w&&p)a=Math.round(w*p);if(!a||!d){toast('금액(또는 충전량과 단가)과 날짜를 입력해 주세요.');return}
@@ -220,23 +245,46 @@ function autoPay(t){const o=parsePay(t);if(!o.amt){toast('금액을 찾지 못�
  if(pr){r.p=pr.p;r.w=Math.round(o.amt/pr.p*100)/100}
  R.push(r);save();YM=o.d.slice(0,7);SEL=null;render();show('rec');toast(o.d.slice(5).replace('-','/')+' '+n(o.amt)+'원 자동 기록됨'+(r.w?' (약 '+n(r.w,1)+'kWh)':''),()=>{R=R.filter(x=>x.id!=r.id);save();render()});return true}
 $('sp').onclick=()=>{if($('sm').value.trim()&&autoPay($('sm').value))$('sm').value=''};
-let MP=null,ML=null;const hv=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+let MP=null,ML=null,MRES=[],MLOC=null;const hv=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
 const myAvg=t=>{const q=t.toLowerCase(),m=R.filter(r=>r.p&&r.br&&r.br.length>1&&q.includes(r.br.toLowerCase()));return m.length?[m.reduce((s,r)=>s+r.p,0)/m.length,m.length]:null};
+function initMap(la,lo,z){if(!MP){MP=L.map('map').setView([la,lo],z||14);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MP);ML=L.layerGroup().addTo(MP)}return MP}
+function drawRes(){$('mls').innerHTML=MRES.slice(0,10).map((o,i)=>'<div class="row" data-k="'+i+'" style="cursor:pointer"><div style="min-width:0;flex:1"><b>'+esc(o.n)+'</b><div class="k">'+esc(o.sb||'')+(o.d!=null?' · '+n(o.d,1)+'km':'')+'</div></div><button class="pick" data-p="'+i+'">이 장소 선택</button></div>').join('')}
+$('mls').onclick=e=>{const b=e.target.closest('.pick');if(b){pickPlace(+b.dataset.p);return}
+ const r=e.target.closest('.row');if(r){const o=MRES[+r.dataset.k];if(o&&o.m&&MP){MP.setView([o.y,o.x],16);try{o.m.openPopup()}catch(x){}$('map').scrollIntoView({behavior:'smooth',block:'center'})}}};
+function pickPlace(i){const o=MRES[i];if(!o)return;
+ if(MAPRET)mapToSheet();else openSh();
+ const val=o.addr&&String(o.n).indexOf(o.addr)<0?o.n+' ('+o.addr+')':o.n;
+ $('fl').value=val;RC=0;if(o.op&&!$('fb').value.trim())$('fb').value=o.op;upd();toast('입력창에 채웠어요 · '+val)}
 async function findCs(){const st=$('mst');if(typeof L=='undefined'){st.textContent='지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';return}
  st.textContent='내 위치를 확인하는 중...';let pos;try{pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:true,timeout:15000}))}catch(e){st.textContent='위치 권한을 허용해 주세요. 브라우저 설정에서 이 사이트의 위치를 허용하면 돼요.';return}
- const la=pos.coords.latitude,lo=pos.coords.longitude,rad=+$('mrad').value*1000;
- if(!MP){MP=L.map('map').setView([la,lo],14);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MP);ML=L.layerGroup().addTo(MP)}
- ML.clearLayers();MP.setView([la,lo],rad>3000?13:14);L.circleMarker([la,lo],{radius:8,color:'#fff',weight:2,fillColor:'#2563eb',fillOpacity:1}).addTo(ML).bindPopup('내 위치');
+ const la=pos.coords.latitude,lo=pos.coords.longitude,rad=+$('mrad').value*1000;MLOC={la:la,lo:lo};
+ initMap(la,lo,14);ML.clearLayers();MP.setView([la,lo],rad>3000?13:14);L.circleMarker([la,lo],{radius:8,color:'#fff',weight:2,fillColor:'#2563eb',fillOpacity:1}).addTo(ML).bindPopup('내 위치');
  st.textContent='주변 충전소를 찾는 중...';const q='[out:json][timeout:20];nwr["amenity"="charging_station"](around:'+rad+','+la+','+lo+');out center 80;';let J=null;
  for(const u of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){try{const r=await fetch(u+'?data='+encodeURIComponent(q));if(r.ok){J=await r.json();break}}catch(e){}}
  if(!J){st.textContent='충전소 정보를 불러오지 못했어요. 잠시 뒤 다시 시도하거나 아래 지도앱 버튼을 이용하세요.';return}
- const S=J.elements.map(e=>{const t=e.tags||{},y=e.lat!=null?e.lat:e.center&&e.center.lat,x=e.lon!=null?e.lon:e.center&&e.center.lon;return y!=null&&x!=null?{y,x,t,d:hv(la,lo,y,x)}:null}).filter(Boolean).sort((a,b)=>a.d-b.d).slice(0,60),nm=s=>s.t.name||s.t.operator||s.t.network||'충전소';
- const out=S.map(s=>{const t=s.t,a=myAvg((t.operator||'')+(t.network||'')+(t.brand||'')+(t.name||'')),m=L.circleMarker([s.y,s.x],{radius:7,color:'#fff',weight:2,fillColor:a?'#facc15':'#0f9d6b',fillOpacity:1}).addTo(ML);
-  m.bindPopup('<b>'+esc(nm(s))+'</b><br>'+esc(t.operator||t.network||'')+(t.capacity?' · '+esc(t.capacity)+'대':'')+'<br>'+n(s.d,1)+'km'+(a?'<br>내 평균 '+n(a[0],1)+'원/kWh ('+a[1]+'회)':''));return{s,m,a}});
- $('mls').innerHTML=out.slice(0,8).map((o,i)=>'<div class="row" data-k="'+i+'" style="cursor:pointer"><div><b>'+esc(nm(o.s))+'</b><div class="k">'+esc(o.s.t.operator||o.s.t.network||'')+(o.a?' · 내 평균 '+n(o.a[0],1)+'원/kWh':'')+'</div></div><b>'+n(o.s.d,1)+'km</b></div>').join('');
- document.querySelectorAll('#mls .row').forEach(r=>r.onclick=()=>{const o=out[+r.dataset.k];MP.setView([o.s.y,o.s.x],16);o.m.openPopup();$('map').scrollIntoView({behavior:'smooth',block:'center'})});
- st.textContent=S.length?'반경 '+rad/1000+'km 안에 '+S.length+'곳을 찾았어요. 노란 점은 내가 이용한 적 있는 사업소예요.':'이 반경에서는 등록된 충전소가 없어요. 반경을 넓혀 보세요.'}
+ const nm=s=>s.t.name||s.t.operator||s.t.network||'충전소';
+ const S=J.elements.map(e=>{const t=e.tags||{},y=e.lat!=null?e.lat:e.center&&e.center.lat,x=e.lon!=null?e.lon:e.center&&e.center.lon;return y!=null&&x!=null?{y:y,x:x,t:t,d:hv(la,lo,y,x)}:null}).filter(Boolean).sort((a,b)=>a.d-b.d).slice(0,60);
+ MRES=S.map(s=>{const t=s.t,a=myAvg((t.operator||'')+(t.network||'')+(t.brand||'')+(t.name||'')),m=L.circleMarker([s.y,s.x],{radius:7,color:'#fff',weight:2,fillColor:a?'#facc15':'#0f9d6b',fillOpacity:1}).addTo(ML);
+  m.bindPopup('<b>'+esc(nm(s))+'</b><br>'+esc(t.operator||t.network||'')+(t.capacity?' · '+esc(t.capacity)+'대':'')+'<br>'+n(s.d,1)+'km'+(a?'<br>내 평균 '+n(a[0],1)+'원/kWh ('+a[1]+'회)':''));
+  return{y:s.y,x:s.x,n:nm(s),sb:(t.operator||t.network||'')+(a?' · 내 평균 '+n(a[0],1)+'원/kWh':''),op:(t.operator||t.network||''),addr:(t['addr:street']||t['addr:district']||t['addr:city']||''),d:s.d,m:m}});
+ drawRes();
+ st.textContent=S.length?'반경 '+rad/1000+'km 안에 '+S.length+'곳을 찾았어요. 노란 점은 이용한 적 있는 사업소예요. 목록의 「이 장소 선택」을 누르면 입력창에 채워져요.':'이 반경에서는 등록된 충전소가 없어요. 반경을 넓히거나 이름으로 찾아보세요.'}
 $('mgo').onclick=findCs;
+async function searchPlace(){const q=$('mq').value.trim();if(!q){toast('찾을 장소나 충전소 이름을 입력해 주세요.');return}
+ const st=$('mst');st.textContent='장소를 찾는 중...';
+ try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=ko&limit=10&q='+encodeURIComponent(q));
+  if(!r.ok)throw new Error('http '+r.status);
+  const J=await r.json();
+  if(!Array.isArray(J)||!J.length){st.textContent='「'+q+'」로 찾은 장소가 없어요. 다른 이름으로 찾아보세요.';return}
+  initMap(+J[0].lat,+J[0].lon,14);ML.clearLayers();
+  if(MLOC)L.circleMarker([MLOC.la,MLOC.lo],{radius:8,color:'#fff',weight:2,fillColor:'#2563eb',fillOpacity:1}).addTo(ML).bindPopup('내 위치');
+  MRES=J.map(o=>{const y=+o.lat,x=+o.lon,dn=String(o.display_name||''),parts=dn.split(',').map(s=>s.trim()),n0=o.name||parts[0]||q,sb=parts.slice(1,3).join(', '),d=MLOC?hv(MLOC.la,MLOC.lo,y,x):null;
+   const m=L.circleMarker([y,x],{radius:8,color:'#fff',weight:2,fillColor:'#7c5cff',fillOpacity:1}).addTo(ML).bindPopup('<b>'+esc(n0)+'</b>'+(sb?'<br>'+esc(sb):''));
+   return{y:y,x:x,n:n0,sb:sb,op:'',addr:parts[1]||'',d:d,m:m}});
+  drawRes();MP.setView([MRES[0].y,MRES[0].x],14);
+  st.textContent='「'+q+'」 검색 결과 '+MRES.length+'곳이에요. 「이 장소 선택」을 누르면 입력창에 채워져요.'}
+ catch(e){st.textContent='장소 검색을 불러오지 못했어요. 인터넷 연결을 확인하거나 「내 주변 찾기」를 써 보세요.'}}
+$('mqs').onclick=searchPlace;$('mq').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();searchPlace()}};
 try{$('nd').value=localStorage.getItem('ev2n')||5}catch(e){}$('nd').oninput=()=>{try{localStorage.setItem('ev2n',$('nd').value)}catch(e){}rRec()};
 const H0='날짜,구분,금액,단가,충전량,총주행거리,장소,사업소,전SOC,후SOC,부하,할인,시작,종료';
 const csvOut=()=>[H0,...R.map(r=>[r.d,r.c,r.amt!=null?r.amt:cost(r),r.p||'',r.w||'',r.od!=null?r.od:'',String(r.pl||'').replace(/[,\n]/g,' '),String(r.br||'').replace(/[,\n]/g,' '),r.b||'',r.a||'',r.l||'경',r.ds||0,r.t0||'',r.t1||''].join(','))].join('\n')+'\n';
@@ -258,12 +306,14 @@ function doImport(t){const rows=parseCSV(t);if(!rows.length){msg('가져올 기�
  R=rows;save();calc();YM=R[R.length-1].d.slice(0,7);SEL=null;render();show('rec');msg(rows.length+'건 가져왔어요.')}
 $('im').onclick=()=>doImport($('cv').value);$('imfb').onclick=()=>$('imf').click();
 $('imf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{doImport(await f.text())}catch(x){msg('파일을 읽지 못했어요.')}e.target.value=''};
-const mo=o=>$('ov').hidden=!o;$('mb').onclick=()=>mo(1);$('mx').onclick=()=>mo(0);$('ov').onclick=e=>{if(e.target==$('ov'))mo(0)};
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{mo(0);show(b.dataset.v)});
-const VER='2.3.6',FB='https://open.kakao.com/o/s6w7M40i';
+const mo=o=>{if(o){if($('ov').hidden){$('ov').hidden=false;pushOv('menu',()=>$('ov').hidden=true)}}else if(!$('ov').hidden){$('ov').hidden=true;dropL('menu');goBack()}};
+$('mb').onclick=()=>mo(1);$('mx').onclick=()=>mo(0);$('ov').onclick=e=>{if(e.target==$('ov'))mo(0)};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(!$('ov').hidden){$('ov').hidden=true;dropL('menu');show(v,{silent:1});replaceH(v)}else show(v)});
+const VER='2.3.7',FB='https://open.kakao.com/o/s6w7M40i';
 $('vr').textContent='v'+VER;$('hn').value=HOME;
 $('hn').onchange=()=>{const nv=$('hn').value.trim(),old=HOME;HOME=nv;try{localStorage.setItem('ev4home',nv)}catch(e){}R.forEach(r=>{if(nv&&(r.pl=='우리집'||(old&&r.pl==old)))r.pl=nv});save();render()};
-function modal(t,b,btn,fn){$('ut').textContent=t;$('ub').textContent=b;$('uo').textContent=btn||'확인';$('uo').onclick=()=>{$('um').hidden=true;fn&&fn()};$('um').hidden=false}
+function modal(t,b,btn,fn){$('ut').textContent=t;$('ub').textContent=b;$('uo').textContent=btn||'확인';UOF=fn||null;$('um').hidden=false;pushOv('modal',()=>{$('um').hidden=true})}
+$('uo').onclick=()=>{const f=UOF;UOF=null;if(!$('um').hidden){$('um').hidden=true;dropL('modal');goBack()}f&&f()};
 async function chkUp(manual){try{const j=await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
  if(j.v&&j.v!=VER){modal('새 버전이 있어요 (v'+j.v+')',(j.notes||'')+'\n\n업데이트하면 앱이 새로고침돼요. 기록은 그대로예요.','지금 업데이트',async()=>{try{for(const k of await caches.keys())await caches.delete(k);const rg=await navigator.serviceWorker.getRegistration();if(rg)await rg.unregister()}catch(e){}location.reload()});return}
  let seen=null;try{seen=localStorage.getItem('ev4ver')}catch(e){}
@@ -278,7 +328,7 @@ $('sth').onchange=()=>{ST.th=$('sth').value;applyTh();saveST()};$('sdc').onchang
 $('skw').onchange=()=>{ST.kw=+$('skw').value||7;saveST();rBill()};$('sbr').onchange=()=>{ST.br=+$('sbr').value||2390;saveST();rBill()};
 $('sra').onchange=()=>{ST.ra=$('sra').value;$('mrad').value=ST.ra;saveST()};
 const pmo=ym=>{const[y,m]=ym.split('-').map(Number),d=new Date(y,m-2,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)},sumC=a=>a.reduce((s,r)=>s+cost(r),0),sumW=a=>a.reduce((s,r)=>s+(r.w||0),0);
-const itm=r=>'<div class="it" data-id="'+r.id+'"><div class="ic">⚡</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':'충전량 입력 필요')+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+lossTag(r)+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+n(cost(r))+'원</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>';
+const itm=r=>'<div class="it" data-id="'+r.id+'"><div class="ic">⚡</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+(r.tmp?'<i class="tpb">임시저장</i>':'')+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':'충전량 입력 필요')+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+lossTag(r)+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+n(cost(r))+'원</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>';
 function rCar(){const T=TD(),ym=T.slice(0,7),cur=R.filter(r=>r.d.slice(0,7)==ym),p0=R.filter(r=>r.d.slice(0,7)==pmo(ym)),a=sumC(cur),b=sumC(p0),pct=b?Math.round((a-b)/b*1000)/10:null;
  const E=R.filter(r=>r.eff),ek=E.reduce((s,r)=>s+r.w,0),ef=ek?E.reduce((s,r)=>s+r.seg,0)/ek:0,rv=[...R].reverse(),last=rv.find(r=>r.w||r.amt!=null),lo=rv.find(r=>r.od!=null),la=rv.find(r=>r.a&&r.od!=null);
  const odo=Math.max(ST.odo||0,lo?lo.od:0)||null;let soc=null,rng=0;
@@ -341,11 +391,21 @@ function csCard(){return SS?'<div class="card cs"><b>🔋 충전 중</b><div cla
  :'<div class="card cs"><b>⚡ 충전 시작·종료</b><div class="k" style="margin:4px 0 10px">시작 시각과 충전 전·후 배터리로 충전량을 계산해 드려요.</div><div class="fr" style="border:0;padding:0"><label>충전 전 잔량<input id="csb" inputmode="numeric" placeholder="모름">%</label></div><button class="btn" data-q="start">▶ 충전 시작</button></div>'}
 function startCharge(o){if(SS&&!o.force){toast('이미 충전 중이에요 (시작 '+hm(SS.t)+')');return}
  SS={t:tms(o.t),b:o.b||null,pl:o.pl||'',br:o.br||'',c:o.c||''};saveSS();rCar();toast('충전 시작 '+hm(SS.t)+(SS.b?' · 충전 전 '+SS.b+'%':''))}
-function stopCharge(o){if(!SS){const t1=tms(o.t);commit(mkDraft({d:dstr(t1),t0:'',t1:hm(t1),a:o.a||null,amt:o.amt||0,w:o.w||0,pl:o.pl||'',br:o.br||'',c:o.c||''}),false);toast('진행 중인 충전 기록이 없어 종료 시각만 채웠어요. 시작 시각과 충전량을 확인해 주세요.');return}
+function saveTmp(d){const ex=R.find(r=>r.tmp&&r.d==d.d&&(r.t0||'')==(d.t0||'')&&(r.t1||'')==(d.t1||''));
+ const r={id:ex?ex.id:uid(),d:d.d,c:d.c||ST.dc,pl:d.pl||'',br:d.br||'',l:'경',ds:0,b:d.b||null,a:d.a||null,tmp:1};
+ if(d.amt)r.amt=d.amt;if(d.w)r.w=d.w;if(d.p)r.p=Math.round(d.p*10)/10;if(d.od)r.od=d.od;if(d.t0)r.t0=d.t0;if(d.t1)r.t1=d.t1;
+ if(ex)R=R.map(x=>x.id==r.id?r:x);else R.push(r);
+ if(d.merge)R=R.filter(x=>x.id!=d.merge);
+ save();return r}
+function tmpOpen(d,msg){const r=saveTmp(d);YM=r.d.slice(0,7);SEL=null;render();show('car');openSh(r.id);toast(msg)}
+function stopCharge(o){
+ if(!SS){const t1=tms(o.t);tmpOpen(mkDraft({d:dstr(t1),t0:'',t1:hm(t1),a:o.a||null,amt:o.amt||0,w:o.w||0,pl:o.pl||'',br:o.br||'',c:o.c||''}),'충전 종료 시각을 임시저장했어요. 시작 시각과 금액을 확인해 주세요.');return}
  const t0=SS.t;let t1=tms(o.t);if(t1<t0)t1+=864e5;const d={d:dstr(t0),t0:hm(t0),t1:hm(t1),b:SS.b,a:o.a||null,od:o.od||0,amt:o.amt||0,w:o.w||0,pl:o.pl||SS.pl,br:o.br||SS.br,c:o.c||SS.c};
  const pm=R.find(r=>r.pay&&!r.t0&&r.d==d.d&&Math.abs(tmn(r.pay)-tmn(d.t0))<=180);
  if(pm){d.merge=pm.id;d.amt=d.amt||pm.amt;d.br=d.br||pm.br;d.pl=d.pl||pm.pl;d.c=d.c||pm.c;if(pm.p&&!d.p)d.p=pm.p;if(pm.w&&!d.w&&!(d.b&&d.a))d.w=pm.w}
- SS=null;saveSS();rCar();commit(mkDraft(d),o.auto)}
+ SS=null;saveSS();const dr=mkDraft(d);
+ if(o.auto&&dr.amt){rCar();commit(dr,true);return}
+ tmpOpen(dr,'충전 완료 · 임시저장했어요. 금액을 확인해 주세요.')}
 function mkDraft(o){const d={...o},L=[...R].reverse().find(x=>(o.br&&x.br==o.br)||(o.pl&&x.pl==o.pl)||(!o.br&&!o.pl&&(x.pl||x.br)));
  d.pl=d.pl||(L?L.pl:'');d.br=d.br||(L?L.br:'');d.c=d.c||(L?L.c:ST.dc);d.p=d.p||(L&&L.p?L.p:0);
  if(!d.w&&d.b&&d.a&&d.a>d.b)d.w=Math.round((d.a-d.b)/100*ST.cap*100)/100;
@@ -356,7 +416,7 @@ function commit(d,auto){
   R.push(r);if(d.merge)R=R.filter(x=>x.id!=d.merge);save();YM=d.d.slice(0,7);SEL=null;render();show('car');toast('충전 기록 저장 · '+n(d.amt)+'원'+(d.w?' · '+n(d.w,1)+'kWh':''),()=>{R=R.filter(x=>x.id!=r.id);save();render()});return}
  show('car');openSh();aiFill(d);MG=d.merge||null;toast(d.merge?'결제 내역 '+n(d.amt)+'원과 합쳐서 채웠어요. 확인 후 기록하기를 눌러 주세요.':d.w?'충전량을 계산했어요. 금액과 내용을 확인하고 기록하기를 눌러 주세요.':'내용을 확인하고 기록하기를 눌러 주세요.')}
 setInterval(()=>{const e=$('cse');if(e&&SS)e.textContent=dur(Math.max(0,Math.round((Date.now()-SS.t)/6e4)))},30000);
-render();show('car');chkUp();
+render();show('car',{silent:1});try{history.replaceState({hd:0,v:'car'},'',location.pathname+location.search)}catch(e){}HD=0;chkUp();
 /* ── 자동 연동: BYD 앱 알림 → MacroDroid → 이 앱 URL ─────────────────────
    ?act=start|stop|rec|pay|ai&...  또는  #act=...  (물음표·샵 둘 다 인식)
    act 없이 알림 문구만 넘어오면(title/text/sms/msg/body) 그 문구에서 판독 */
@@ -382,7 +442,7 @@ function runCmd(now){const qs=cmdQ(),Q=new URLSearchParams(qs),G=k=>Q.get(k);
  else if(act=='pay'&&raw)autoPay(raw);
  else if(act=='ai'&&G('q')){show('car');openSh();$('ai').value=G('q');aiRun(G('q'))}
  else toast('알림을 알아보지 못했어요: '+msg.slice(0,70)+' — 매크로가 보낸 문구를 「설정 › 알림 연동」에서 확인해 주세요.');
- try{history.replaceState(null,'',location.pathname)}catch(e){}
+ try{history.replaceState({hd:HD,v:V},'',location.pathname)}catch(e){}
  renderLog()}
 runCmd(Date.now());
 window.addEventListener('hashchange',()=>runCmd(Date.now()));
