@@ -266,7 +266,7 @@ $('qsa').oninput=$('qsp').oninput=qsCalc;
 $('qsv').onclick=qsSave;
 $('qsx').onclick=$('qsn').onclick=()=>{closeQuick();goBack()};
 $('qsd').onclick=()=>{const id=QID;QID=null;$('qsF').hidden=true;dropL('quick');SL=1;SHV=V;openSh(id)};
-let TT=null;function toast(m,undo){$('tm').textContent=m;$('tu').hidden=!undo;$('tu').onclick=()=>{undo&&undo();$('tw').hidden=true};$('tw').hidden=false;clearTimeout(TT);TT=setTimeout(()=>$('tw').hidden=true,7000)}
+let TT=null;function toast(m,undo){$('tm').textContent=m;$('tu').hidden=!undo;$('tu').onclick=()=>{$('tw').hidden=true;undo&&undo()};$('tw').hidden=false;clearTimeout(TT);TT=setTimeout(()=>$('tw').hidden=true,7000)}
 function parsePay(t){const o={};t=t.replace(/\s+/g,' ');
  const am=[...t.matchAll(/([\d,]{3,})\s?원/g)].filter(m=>!/(누적|잔액|잔여|한도|포인트)\s*$/.test(t.slice(Math.max(0,m.index-6),m.index)));if(am[0])o.amt=+am[0][1].replace(/,/g,'');
  const m=t.match(/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})/)||t.match(/(\d{1,2})월\s?(\d{1,2})일/),now=new Date();let y=now.getFullYear();
@@ -346,13 +346,14 @@ $('imf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{doImport(
 /* ── JSON 전체 백업·복원 (기록+설정 한 파일) ─────────────────────── */
 const BKJ='충전기록_백업_',BKPRE='충전기록_복원전_';
 const bakMeta=()=>{try{return JSON.parse(localStorage.getItem('ev4bak')||'null')}catch(e){return null}};
+const fmtAt=v=>{const d=new Date(v);return isNaN(d)?String(v):d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
 let PS='확인 중';
 function jsonObj(){let se=null;try{se=JSON.parse(localStorage.getItem('ev4sess')||'null')}catch(e){se=SS}let nd='5';try{nd=localStorage.getItem('ev2n')||String(+$('nd').value||5)}catch(e){}
  return{schemaVersion:1,exportedAt:new Date().toISOString(),appVersion:VER,data:{ev4:R,ev4set:ST,ev4home:HOME,ev4sess:se,ev2n:nd}}}
 const jsonTxt=()=>JSON.stringify(jsonObj(),null,1);
 const jSave=(name,txt)=>{const f=new File([txt],name,{type:'application/json'}),u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
 const jmsg=t=>{const e=$('jms');if(e)e.textContent=t;toast(t)};
-function bakInfo(){const e=$('bkl');if(!e)return;const m=bakMeta();e.textContent=m&&m.at?'마지막 백업: '+String(m.at).slice(0,10)+' '+String(m.at).slice(11,16):'아직 백업한 적이 없어요.'}
+function bakInfo(){const e=$('bkl');if(!e)return;const m=bakMeta();e.textContent=m&&m.at?'마지막 백업: '+fmtAt(m.at):'아직 백업한 적이 없어요.'}
 function markBak(){try{localStorage.setItem('ev4bak',JSON.stringify({at:new Date().toISOString(),n:R.length}))}catch(e){}render();bakInfo()}
 function bakNeed(){if(!R.length)return null;const m=bakMeta();
  if(!m||!m.at)return '아직 한 번도 백업하지 않았어요';
