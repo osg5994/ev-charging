@@ -1,14 +1,15 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>전기차 충전관리</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e1316">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101514">
 <link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
-:root{--bg:#f4f6f5;--card:#fff;--tx:#14201b;--mu:#6a7a72;--ac:#0f9d6b;--ln:#e1e8e4;--ex:#e0801f;--ch:#e8eeeb}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1316;--card:#1a2025;--tx:#e8eef0;--mu:#8b99a1;--ac:#2fd093;--ln:#2a343b;--ex:#f0a050;--ch:#202c35}}
-:root[data-th="light"]{color-scheme:light;--bg:#f4f6f5;--card:#fff;--tx:#14201b;--mu:#6a7a72;--ac:#0f9d6b;--ln:#e1e8e4;--ex:#e0801f;--ch:#e8eeeb}:root[data-th="dark"]{color-scheme:dark;--bg:#0e1316;--card:#1a2025;--tx:#e8eef0;--mu:#8b99a1;--ac:#2fd093;--ln:#2a343b;--ex:#f0a050;--ch:#202c35}
+:root{--bg:#f5f7f6;--card:#fff;--tx:#18211e;--mu:#6c7b77;--ac:#43897b;--ac2:#2f6f63;--onac:#fff;--ln:#e3eae7;--ex:#5f8f86;--ch:#e9f1ef;--act:rgba(67,137,123,.12);--acb:rgba(67,137,123,.38)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101514;--card:#181f1e;--tx:#e8eeec;--mu:#8b9a96;--ac:#7fc5b5;--ac2:#a6d6ca;--onac:#10201c;--ln:#283431;--ex:#9bbfb7;--ch:#1f2b29;--act:rgba(127,197,181,.14);--acb:rgba(127,197,181,.4)}}
+:root[data-th="light"]{color-scheme:light;--bg:#f5f7f6;--card:#fff;--tx:#18211e;--mu:#6c7b77;--ac:#43897b;--ac2:#2f6f63;--onac:#fff;--ln:#e3eae7;--ex:#5f8f86;--ch:#e9f1ef;--act:rgba(67,137,123,.12);--acb:rgba(67,137,123,.38)}:root[data-th="dark"]{color-scheme:dark;--bg:#101514;--card:#181f1e;--tx:#e8eeec;--mu:#8b9a96;--ac:#7fc5b5;--ac2:#a6d6ca;--onac:#10201c;--ln:#283431;--ex:#9bbfb7;--ch:#1f2b29;--act:rgba(127,197,181,.14);--acb:rgba(127,197,181,.4)}
 *{box-sizing:border-box}[hidden]{display:none!important}
+.sv{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}.sv.sm{width:16px;height:16px;display:inline-block;vertical-align:-3px}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding-top:env(safe-area-inset-top,0px)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 input,select,textarea{font:inherit;color:var(--tx);background:transparent;border:0;outline:0;width:100%}
@@ -16,40 +17,40 @@ input,select,textarea{font:inherit;color:var(--tx);background:transparent;border
 #tb h1{font-size:18px;margin:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #tb .ib{font-size:22px;padding:2px 6px;line-height:1.2}
 .tbr{display:flex;align-items:center;justify-content:flex-end;gap:2px;min-width:0}
-.fbb{display:flex;flex-direction:column;align-items:center;gap:1px;flex:none;background:var(--ch);color:var(--ac);border-radius:13px;padding:3px 8px;line-height:1.15;font-size:11px;font-weight:700;white-space:nowrap}.fbb b{font-size:17px;font-weight:400;line-height:1.1}.ib{font-size:24px;padding:2px 10px;line-height:1.2}
+.fbb{display:flex;flex-direction:column;align-items:center;gap:1px;flex:none;background:var(--ch);color:var(--ac);border-radius:13px;padding:3px 8px;line-height:1.15;font-size:11px;font-weight:700;white-space:nowrap}.fbb b{font-size:17px;font-weight:400;line-height:1.1}.fbb .sv{width:17px;height:17px}.ib{font-size:24px;padding:2px 10px;line-height:1.2;display:flex;align-items:center;justify-content:center}
 main{max-width:640px;margin:0 auto;padding:0 14px 120px}
 .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
 h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.v{font-size:20px;font-weight:700}.v small{font-size:12px;font-weight:400;color:var(--mu)}
 #mh{display:flex;align-items:center;gap:6px;font-size:18px}#mh button{font-size:22px;color:var(--mu);padding:0 6px}#mh span{margin-left:auto;font-size:14px;color:var(--mu)}
 #ms{color:var(--mu);font-size:13px;margin:6px 0 10px}
-.cg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:4px}.cg i{font-style:normal;font-size:12px;color:var(--mu)}.w0{color:#e5655c!important}.w6{color:#5b8def!important}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:4px}.cg i{font-style:normal;font-size:12px;color:var(--mu)}.w0{color:var(--ac)!important}.w6{color:var(--ac)!important;opacity:.65}
 .d{font-weight:500;padding:4px 0;border-radius:10px;cursor:pointer;display:block}.d em{display:block;font-style:normal;font-size:11px;color:var(--ac);min-height:16px;font-weight:700}.fu{color:var(--mu);opacity:.5}.td{outline:1px solid var(--ac)}.sl{background:var(--ch)}
 .lg{font-size:12px;color:var(--mu);margin-top:8px}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ac);margin-right:5px}
 #lh{display:flex;justify-content:space-between;margin:14px 2px 8px;font-weight:700}#lh span{font-size:16px}
 .it{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--ln);cursor:pointer}.it:first-child{border-top:0}
-.ic{width:48px;height:48px;border-radius:14px;background:rgba(15,157,107,.18);color:var(--ac);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.ic{width:48px;height:48px;border-radius:14px;background:var(--act);color:var(--ac);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 .im{min-width:0;flex:1}.im b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.im span{display:block;font-size:12px;color:var(--mu)}.im u{text-decoration:none;font-size:13px;color:var(--ac);font-weight:600}.im u.wn{color:var(--ex)}
 .ir{text-align:right;white-space:nowrap}.ir b{display:block;font-size:16px}.ir span{font-size:12px;color:var(--mu)}
 .row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--ln)}.row:first-of-type{border-top:0}
-.btn{display:block;width:100%;padding:12px;border-radius:12px;background:var(--ac);color:#fff;font-weight:700;text-align:center;margin-top:10px}
+.btn{display:block;width:100%;padding:12px;border-radius:12px;background:var(--ac);color:var(--onac);font-weight:700;text-align:center;margin-top:10px}
 .in{width:100%;padding:10px;border:1px solid var(--ln);border-radius:10px}
 #bn{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;display:grid;grid-template-columns:1fr 1fr 74px 1fr 1fr;align-items:end;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:6}
-#bn button{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mu);gap:2px}#bn button b{font-size:20px;font-weight:400}#bn .on{color:var(--tx);font-weight:700}
-#fab{width:68px;height:68px;border-radius:50%;background:var(--tx)!important;color:var(--bg)!important;margin:-30px auto 0;justify-content:center;font-size:10px!important;font-weight:700}#fab b{font-size:22px!important;color:var(--bg)!important}
+#bn button{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mu);gap:2px}#bn button b{font-size:20px;font-weight:400;display:flex}#bn button b .sv{width:23px;height:23px}#bn .on{color:var(--tx);font-weight:700}
+#fab{width:68px;height:68px;border-radius:50%;background:var(--ac)!important;color:var(--onac)!important;margin:-30px auto 0;justify-content:center;font-size:10px!important;font-weight:700}#fab b{font-size:22px!important;color:var(--onac)!important}#fab b .sv{width:25px;height:25px}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50}#dr{width:78%;max-width:320px;height:100%;background:var(--card);padding:calc(env(safe-area-inset-top,0px) + 14px) 10px 16px;overflow:auto}
 .mt{display:flex;justify-content:space-between;align-items:center;padding:0 6px 10px;font-weight:700}.mi{padding:14px 12px;border-radius:10px;cursor:pointer}.mi:active{background:var(--bg)}
 #sh{position:fixed;inset:0;background:var(--bg);z-index:60;overflow:auto;padding:env(safe-area-inset-top,0px) 14px calc(90px + env(safe-area-inset-bottom,0px))}
-.sb{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:18px;font-weight:700}.sb button{font-size:22px}#sd{margin-left:auto;font-size:14px;color:#e5655c}
-.q{text-align:center;color:#5b8def;margin:14px 0 4px;font-weight:600}.am{display:flex;justify-content:center;align-items:baseline;gap:6px}.am input{width:190px;text-align:center;font-size:48px;font-weight:800;border-bottom:3px solid #5b8def}.am span{font-size:22px;color:var(--mu)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}.chips button{padding:9px 16px;border-radius:99px;background:var(--ch);font-weight:600;font-size:14px}.chips .on{background:var(--ac);color:#fff}
+.sb{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:18px;font-weight:700}.sb button{font-size:22px}#sd{margin-left:auto;font-size:14px;color:var(--ac)}
+.q{text-align:center;color:var(--ac);margin:14px 0 4px;font-weight:600}.am{display:flex;justify-content:center;align-items:baseline;gap:6px}.am input{width:190px;text-align:center;font-size:48px;font-weight:800;border-bottom:3px solid var(--ac)}.am span{font-size:22px;color:var(--mu)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}.chips button{padding:9px 16px;border-radius:99px;background:var(--ch);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:5px}.chips .on{background:var(--ac);color:var(--onac)}
 .bx{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:4px 16px}.fr{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--ln)}.fr:first-child{border-top:0}.fr label{display:flex;align-items:center;gap:8px;flex:1;white-space:nowrap;color:var(--mu);font-size:14px}.fr input,.fr select{text-align:right;font-size:16px;min-width:0}
 .hn{font-size:12px;color:var(--ac);padding:0 0 8px}
 .los{font-size:13px;margin:4px 0 2px;color:var(--mu)}.los b{color:var(--ac);font-size:14px}.los.warn{color:var(--ex)}.los.warn b{color:var(--ex)}
 #fsv{display:block;width:100%;background:var(--tx);color:var(--bg);padding:16px;border-radius:18px;font-weight:800;font-size:16px;margin:12px 0}
 #tw{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 52px);background:var(--tx);color:var(--bg);padding:12px 14px;border-radius:12px;z-index:70;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.22)}#tw button{font-weight:800;color:var(--ac);pointer-events:auto;flex:none}
-#bkb1{flex:none;background:var(--ac);color:#fff;border-radius:10px;padding:9px 11px;font-weight:700;font-size:12px;white-space:nowrap}
-.bkb{display:flex;gap:10px;align-items:center;border:1px solid rgba(15,157,107,.45);background:rgba(15,157,107,.08);border-radius:14px;padding:11px 12px;margin-bottom:10px}
+#bkb1{flex:none;background:var(--ac);color:var(--onac);border-radius:10px;padding:9px 11px;font-weight:700;font-size:12px;white-space:nowrap}
+.bkb{display:flex;gap:10px;align-items:center;border:1px solid var(--acb);background:var(--act);border-radius:14px;padding:11px 12px;margin-bottom:10px}.bkb b{display:flex;align-items:center;gap:5px}
 .bkb b{display:block;font-size:13px}.bkb .k{font-size:11px}
 #qsF{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:85;display:flex;align-items:flex-end}#qs{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:20px 20px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 #qs .mt{padding:0 0 8px}#qs .fr{padding:14px 0}#qs .fr label{font-size:15px;color:var(--tx);font-weight:600}#qs .fr input{font-size:22px;font-weight:700;text-align:right}
@@ -57,29 +58,29 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 .mbk{display:block;width:100%;text-align:center;padding:11px;border-radius:12px;background:var(--ch);color:var(--ac);font-weight:700;font-size:14px;margin-bottom:10px}
 .mqs{display:flex;gap:8px;align-items:center;padding:2px 0 10px}.mqs input{flex:1;min-width:0;border:1px solid var(--ln);border-radius:99px;padding:10px 14px;text-align:left}.mqs button{color:var(--ac);font-weight:700;white-space:nowrap;padding:6px 4px}
 .pick{color:var(--ac);font-weight:700;font-size:12px;white-space:nowrap;padding:7px 9px;border-radius:9px;background:var(--ch);flex:none}
-.tpb{font-style:normal;background:rgba(224,128,31,.18);color:var(--ex);border-radius:99px;padding:1px 7px;font-size:11px;font-weight:700;margin-right:4px;cursor:pointer}.tpb::after{content:' ›'}
-#stn{font-size:12px;color:var(--ex);background:rgba(224,128,31,.12);border-radius:10px;padding:8px 10px;margin:0 0 10px;line-height:1.5}
+.tpb{font-style:normal;background:var(--act);color:var(--ac);border-radius:99px;padding:1px 7px;font-size:11px;font-weight:700;margin-right:4px;cursor:pointer}.tpb::after{content:' ›'}.tpb.cnl{background:var(--ch);color:var(--mu)}
+#stn{font-size:12px;color:var(--tx);background:var(--act);border-radius:10px;padding:8px 10px;margin:0 0 10px;line-height:1.5}
 .hero .cn{font-size:22px}.hr2{display:flex;justify-content:space-between;align-items:center;margin:14px 0}.big{font-size:38px;font-weight:800;line-height:1.1}.big small{font-size:16px;font-weight:600;margin-left:3px}
-.bd{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:13px}.bd.up{background:rgba(224,128,31,.2);color:var(--ex)}.bd.dn{background:rgba(15,157,107,.2);color:var(--ac)}
+.bd{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:13px}.bd.up{background:var(--act);color:var(--ac2)}.bd.dn{background:var(--ch);color:var(--mu)}
 .gz{text-align:center;position:relative}.gz b{position:absolute;left:0;right:0;top:34px;font-size:22px}.gz .k{display:block;margin-top:-2px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hero .g3{border-top:1px solid var(--ln);padding-top:12px}.g3 b{font-size:16px}
-.qa button{background:var(--card);border-radius:14px;padding:16px 4px;font-weight:600;font-size:14px;margin-bottom:12px}
+.qa button{background:var(--card);border-radius:14px;padding:14px 4px;font-weight:600;font-size:13px;margin-bottom:12px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--tx)}.qa .sv{color:var(--ac)}
 #lh2{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 8px;font-weight:700}#lh2 button{color:var(--mu);font-size:13px;font-weight:400}
 .seg{display:flex;background:var(--ch);border-radius:99px;padding:4px;width:max-content;margin:0 auto}.seg button{padding:8px 22px;border-radius:99px;font-weight:600;color:var(--mu)}.seg .on{background:var(--card);color:var(--tx)}
 .pl,.pu{display:flex;align-items:center;gap:10px;padding:10px 4px}.pl{cursor:pointer}.pm{flex:1;min-width:0}.pm b{display:block;font-size:17px}.pm span{font-size:12px;color:var(--mu)}.cv{color:var(--mu);font-size:20px}
-.pu{border-top:1px solid var(--ln)}.pu b{flex:1}.pu button{color:#5b8def;font-weight:700}.ped{border-top:1px solid var(--ln);padding-top:4px}
+.pu{border-top:1px solid var(--ln)}.pu b{flex:1}.pu button{color:var(--ac);font-weight:700}.ped{border-top:1px solid var(--ln);padding-top:4px}
 .rw{display:flex;align-items:center;gap:8px;padding:14px 4px;border-top:1px solid var(--ln);cursor:pointer}.rw:first-child{border-top:0}.rw span{flex:1;color:var(--mu)}.rw i{font-style:normal;color:var(--mu)}.rb{padding:0 4px 8px}
-.ai{background:rgba(124,92,255,.13);border:1px solid rgba(124,92,255,.3)}.ah{margin-bottom:10px}.ah span{font-size:12px;color:var(--mu)}
-.air{display:flex;gap:8px;align-items:center}.air input{background:rgba(124,92,255,.15);border-radius:99px;padding:12px 16px;flex:1}.air button{width:44px;height:44px;border-radius:50%;background:var(--ch);flex:none}#mic{background:#2f6df6!important;color:#fff}#mic.on{background:#e5655c!important}
+.ai{background:var(--ch);border:1px solid var(--acb)}.ah{margin-bottom:10px}.ah span{font-size:12px;color:var(--mu)}
+.air{display:flex;gap:8px;align-items:center}.air input{background:var(--act);border-radius:99px;padding:12px 16px;flex:1}.air button{width:44px;height:44px;border-radius:50%;background:var(--ch);flex:none;display:flex;align-items:center;justify-content:center}#mic{background:var(--ac)!important;color:var(--onac)!important}#mic.on{background:var(--ac2)!important}
 .chips .dash{border:1px dashed var(--mu);background:none}.chp{display:inline-flex;align-items:center;background:var(--ch);border-radius:99px}.chp button{background:none!important;padding:9px 6px 9px 14px}.chp b{padding:0 12px 0 4px;color:var(--mu);cursor:pointer}
 .lnk{display:block;width:100%;text-align:center;color:var(--mu);padding:10px;font-size:13px}.ans{margin-top:10px;background:var(--card);border-radius:12px;padding:12px;font-size:14px}.ctr{text-align:center}
 </style></head><body>
-<header id="tb"><span></span><h1 id="tt">전기차 충전관리</h1><div class="tbr"><button id="fbt" class="fbb" aria-label="오류·건의(피드백) 보내기" title="오류·건의 보내기"><b>💬</b><span>피드백</span></button><button class="ib" id="mb" aria-label="메뉴">⚙</button></div></header>
+<header id="tb"><span></span><h1 id="tt">전기차 충전관리</h1><div class="tbr"><button id="fbt" class="fbb" aria-label="오류·건의(피드백) 보내기" title="오류·건의 보내기"><b><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></b><span>피드백</span></button><button class="ib" id="mb" aria-label="메뉴"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button></div></header>
 <main>
 <section id="v-car"><div id="cb"></div></section>
 <section id="v-rec"><div id="al"></div><div class="card"><div id="mh"></div><div id="ms"></div><div id="cal"></div></div><div id="lh"></div><div class="card" id="ls"></div></section>
 <section id="v-rep" hidden><div class="g2" id="rs"></div><div class="card" style="margin-top:12px"><h2>월별 충전요금 (원)</h2><div id="rb" style="overflow-x:auto"></div></div><div class="card"><h2>전비 추이 (km/kWh)</h2><div id="re"></div><div class="k" id="rse"></div></div><div class="card"><h2>사업소별 비교</h2><div id="rbr"></div></div></section>
-<section id="v-map" hidden><div class="card"><button class="mbk" id="mback">← 입력창으로 돌아가기</button><div class="mqs"><input id="mq" placeholder="장소·충전소 이름으로 찾기"><button id="mqs" aria-label="장소 검색">🔍 찾기</button></div><div class="g2"><select id="mrad" class="in"><option value="1">반경 1km</option><option value="3" selected>반경 3km</option><option value="5">반경 5km</option></select><button class="btn" id="mgo" style="margin:0">내 주변 찾기</button></div><div id="map"></div><div class="k" id="mst" style="margin-top:8px"></div><div id="mls"></div><div class="g2" style="margin-top:8px"><a class="lk" href="https://map.kakao.com/link/search/전기차충전소" target="_blank" rel="noopener">카카오맵에서 보기</a><a class="lk" href="https://m.map.naver.com/search2/search.naver?query=전기차충전소" target="_blank" rel="noopener">네이버지도에서 보기</a></div><div class="k" style="margin-top:8px">충전소 정보는 OpenStreetMap 기준이라 일부 빠졌을 수 있어요. 실시간 사용 가능 여부는 지도앱에서 확인하세요.</div></div></section>
+<section id="v-map" hidden><div class="card"><button class="mbk" id="mback">← 입력창으로 돌아가기</button><div class="mqs"><input id="mq" placeholder="장소·충전소 이름으로 찾기"><button id="mqs" aria-label="장소 검색" style="display:inline-flex;align-items:center;gap:3px"><svg class="sv sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="M20 20l-4.4-4.4"/></svg>찾기</button></div><div class="g2"><select id="mrad" class="in"><option value="1">반경 1km</option><option value="3" selected>반경 3km</option><option value="5">반경 5km</option></select><button class="btn" id="mgo" style="margin:0">내 주변 찾기</button></div><div id="map"></div><div class="k" id="mst" style="margin-top:8px"></div><div id="mls"></div><div class="g2" style="margin-top:8px"><a class="lk" href="https://map.kakao.com/link/search/전기차충전소" target="_blank" rel="noopener">카카오맵에서 보기</a><a class="lk" href="https://m.map.naver.com/search2/search.naver?query=전기차충전소" target="_blank" rel="noopener">네이버지도에서 보기</a></div><div class="k" style="margin-top:8px">충전소 정보는 OpenStreetMap 기준이라 일부 빠졌을 수 있어요. 실시간 사용 가능 여부는 지도앱에서 확인하세요.</div></div></section>
 <section id="v-bill" hidden><div class="card"><h2>월 전기요금 계산 (집 충전)</h2><select id="bm" class="in"></select><div id="bl"></div><div class="k">설정의 계약전력·한전 계시별 요금 기준 예상치예요. 실제 고지서와 다를 수 있어요.</div></div></section>
 <section id="v-card" hidden><div class="card"><h2>카드 결제 문자로 기록</h2><div class="k">카드 승인 문자를 붙여넣거나, 문자 앱에서 이 앱으로 공유하면 자동으로 기록돼요. 사업소를 이전에 이용했다면 단가와 충전량도 자동 계산돼요.</div><textarea id="sm" rows="4" class="in" style="margin-top:10px" placeholder="[Web발신] ○○카드 승인 12,340원 일시불 12/07 14:22 파워큐브"></textarea><button class="btn" id="sp">기록 추가</button></div></section>
 <section id="v-set" hidden>
@@ -95,13 +96,13 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 <div class="card"><h2>표 내보내기 (CSV)</h2><div class="k">기록을 표 형식으로 저장하거나 공유해요. 엑셀에서도 열려요.</div><button class="btn" id="exf">CSV 파일로 저장</button><button class="btn" id="exs" style="background:var(--ch);color:var(--tx)">공유하기 (카톡·드라이브)</button><button class="btn" id="ex" style="background:var(--ch);color:var(--tx)">텍스트로 복사</button></div>
 <div class="card"><h2>표 가져오기 (CSV)</h2><div class="k">CSV 파일을 고르거나, 복사한 텍스트를 붙여넣으세요. 현재 기록은 가져온 내용으로 바뀌어요.</div><input type="file" id="imf" accept=".csv,.txt,text/csv,text/plain" hidden><button class="btn" id="imfb" style="background:var(--ex)">CSV 파일 선택</button><textarea id="cv" rows="5" class="in" style="margin-top:10px;font:12px monospace" placeholder="또는 여기에 CSV 텍스트 붙여넣기"></textarea><button class="btn" id="im" style="background:var(--ex)">붙여넣은 내용 가져오기</button><div class="k" id="ms2" style="margin-top:6px"></div></div></section>
 </main>
-<nav id="bn"><button data-v="car"><b>🚗</b>내 차</button><button data-v="rep"><b>📊</b>리포트</button><button id="fab" aria-label="AI 기록"><b>✨</b>AI 기록</button><button data-v="map"><b>📍</b>충전소</button><button data-v="rec"><b>🧾</b>기록</button></nav>
+<nav id="bn"><button data-v="car"><b><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l1.9-5.1A2 2 0 0 1 7.8 7.5h8.4a2 2 0 0 1 1.9 1.4L20 14v4H4z"/><path d="M4 14h16"/><circle cx="7.5" cy="15.5" r=".8"/><circle cx="16.5" cy="15.5" r=".8"/></svg></b>내 차</button><button data-v="rep"><b><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16V6"/></svg></b>리포트</button><button id="fab" aria-label="AI 기록"><b><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.7 4.6L17 9.3l-4.3 1.7L11 15.6 9.3 11 5 9.3l4.3-1.7z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></svg></b>AI 기록</button><button data-v="map"><b><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></b>충전소</button><button data-v="rec"><b><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></b>기록</button></nav>
 <div id="ov" hidden><nav id="dr"><div class="mt"><span>메뉴</span><button class="ib" id="mx" aria-label="닫기">✕</button></div><div class="mi" data-v="car">내 차 (홈)</div><div class="mi" data-v="rec">기록 (달력·목록)</div><div class="mi" data-v="rep">리포트 · 전비 통계</div><div class="mi" data-v="map">가까운 충전소</div><div class="mi" data-v="bill">월 전기요금 계산</div><div class="mi" data-v="card">카드 결제 가져오기</div><div class="mi" data-v="set">설정</div><div class="mi" data-v="bak">백업 · 복원</div></nav></div>
 <div id="sh" hidden><div class="sb"><button id="sx" aria-label="닫기">✕</button><span id="st">기록</span><button id="sd" hidden>삭제</button></div>
 <div id="stn" hidden></div>
-<div class="card" id="pc"><div class="pl" id="plr"><span style="font-size:26px">📍</span><div class="pm"><b id="pn"></b><span id="pk"></span></div><span class="cv">›</span></div>
+<div class="card" id="pc"><div class="pl" id="plr"><span style="color:var(--ac)"><svg class="sv" style="width:26px;height:26px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span><div class="pm"><b id="pn"></b><span id="pk"></span></div><span class="cv">›</span></div>
 <div class="pu"><span class="k">단가</span><b id="pp"></b><button id="pch">바꾸기</button></div>
-<div class="ped" id="pe" hidden><div class="fr"><label>장소<input id="fl" placeholder="이름"></label><button id="ff" style="color:var(--ac);font-weight:700">🔍 찾기</button></div><div class="fr"><label>사업소<input id="fb" list="brl" placeholder="선택"></label><label>단가<input id="fp" inputmode="decimal" placeholder="원/kWh"></label></div><div class="chips" id="fc"><button data-c="집">🏠 집 충전</button><button data-c="급속">⚡ 급속</button><button data-c="완속">🔌 완속</button></div><div class="fr" id="fld"><label>부하종류<select id="fl2"><option>경</option><option>중</option><option>최</option></select></label></div></div></div>
+<div class="ped" id="pe" hidden><div class="fr"><label>장소<input id="fl" placeholder="이름"></label><button id="ff" style="color:var(--ac);font-weight:700;display:inline-flex;align-items:center;gap:3px"><svg class="sv sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="M20 20l-4.4-4.4"/></svg>찾기</button></div><div class="fr"><label>사업소<input id="fb" list="brl" placeholder="선택"></label><label>단가<input id="fp" inputmode="decimal" placeholder="원/kWh"></label></div><div class="chips" id="fc"><button data-c="집"><svg class="sv sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/></svg>집 충전</button><button data-c="급속"><svg class="sv sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l9-12h-6z"/></svg>급속</button><button data-c="완속"><svg class="sv sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5.5M15 3v5.5"/><path d="M7 8.5h10V12a5 5 0 0 1-10 0z"/><path d="M12 17v4"/></svg>완속</button></div><div class="fr" id="fld"><label>부하종류<select id="fl2"><option>경</option><option>중</option><option>최</option></select></label></div></div></div>
 <div class="card"><div class="seg"><button id="mdK">kWh로</button><button id="mdA" class="on">금액으로</button></div><div class="q" id="qq">얼마 충전했나요?</div>
 <div class="am" id="wa"><input id="fa" inputmode="numeric" placeholder="0"><span>원</span></div><div class="am" id="wk" hidden><input id="fw" inputmode="decimal" placeholder="0"><span>kWh</span></div>
 <div class="k ctr" id="sub"></div><div class="los ctr" id="los" hidden></div><div class="chips" id="cq"></div></div>
@@ -111,7 +112,7 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 <div class="rw" data-r="r4"><span>날짜</span><b id="s4">오늘</b><i>›</i></div><div class="rb" id="r4" hidden><div class="fr"><label>날짜<input id="fd" type="date"></label></div></div>
 <div class="rw" data-r="r5"><span>충전 시간</span><b id="s5">넣기</b><i>›</i></div><div class="rb" id="r5" hidden><div class="fr"><label>시작<input id="ft0" type="time"></label><label>종료<input id="ft1" type="time"></label></div></div></div>
 <button id="fsv">기록하기</button>
-<div class="card ai" id="aic"><div class="ah">✨ <b>AI 기록·질문</b> <span>말·글로 기록하고 지출을 물어보세요</span></div><div class="air"><input id="ai" placeholder="물어보거나 한 문장으로 기록"><button id="aig" aria-label="보내기">↵</button><button id="mic" aria-label="음성 입력">🎤</button></div><div class="chips" id="aich" style="justify-content:flex-start"></div><div id="aia"></div></div></div>
+<div class="card ai" id="aic"><div class="ah" style="display:flex;align-items:center;gap:5px"><svg class="sv sm" style="color:var(--ac)" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.7 4.6L17 9.3l-4.3 1.7L11 15.6 9.3 11 5 9.3l4.3-1.7z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></svg><b>AI 기록·질문</b><span>말·글로 기록하고 지출을 물어보세요</span></div><div class="air"><input id="ai" placeholder="물어보거나 한 문장으로 기록"><button id="aig" aria-label="보내기"><svg class="sv sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5"/></svg></button><button id="mic" aria-label="음성 입력"><svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button></div><div class="chips" id="aich" style="justify-content:flex-start"></div><div id="aia"></div></div></div>
 <datalist id="brl"></datalist>
 <div id="qsF" hidden><div id="qs"><div class="mt"><span>임시저장 마무리</span><button class="ib" id="qsx" aria-label="닫기">✕</button></div><div class="k" id="qsi" style="margin:0 0 8px"></div><div class="bx"><div class="fr"><label>결제액<input id="qsa" inputmode="numeric" placeholder="0">원</label></div><div class="fr"><label>단가<input id="qsp" inputmode="decimal" placeholder="0">원/kWh</label></div></div><div class="k" id="qsr" style="margin:8px 0 0"></div><button class="btn" id="qsv">저장하고 완료</button><div class="g2" style="margin-top:8px"><button class="btn" id="qsd" style="background:var(--ch);color:var(--tx);margin:0">상세 수정</button><button class="btn" id="qsn" style="background:var(--ch);color:var(--tx);margin:0">닫기</button></div></div></div>
 <div id="um" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:flex;align-items:center;justify-content:center;padding:24px"><div class="card" style="max-width:360px;width:100%;margin:0"><h2 id="ut"></h2><div id="ub" style="white-space:pre-wrap;font-size:14px"></div><button class="btn" id="uo">확인</button></div></div>
@@ -119,6 +120,8 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 <script>
 const $=i=>document.getElementById(i),n=(x,d=0)=>(+x||0).toLocaleString('ko-KR',{maximumFractionDigits:d}),pad=x=>String(x).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+/* ── 단일 선형 SVG 아이콘 ── */
+const IC={car:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l1.9-5.1A2 2 0 0 1 7.8 7.5h8.4a2 2 0 0 1 1.9 1.4L20 14v4H4z"/><path d="M4 14h16"/><circle cx="7.5" cy="15.5" r=".8"/><circle cx="16.5" cy="15.5" r=".8"/></svg>',chart:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16V6"/></svg>',spark:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.7 4.6L17 9.3l-4.3 1.7L11 15.6 9.3 11 5 9.3l4.3-1.7z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></svg>',pin:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>',rec:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',bolt:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l9-12h-6z"/></svg>',bell:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.8 2H4.2z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',chat:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg>',gear:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',search:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="M20 20l-4.4-4.4"/></svg>',home:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/></svg>',plug:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5.5M15 3v5.5"/><path d="M7 8.5h10V12a5 5 0 0 1-10 0z"/><path d="M12 17v4"/></svg>',mic:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>',box:'<svg class="sv sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4z"/><path d="M3 4h18v4H3zM10 12h4"/></svg>',batt:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M7 11v3M10.5 11v3"/></svg>',route:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg>',clip:'<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6M9 15h4"/></svg>',send:'<svg class="sv sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5"/></svg>'};
 const iso=s=>new Date(Date.UTC(1899,11,30)+s*864e5).toISOString().slice(0,10),TD=()=>{const t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
 function mig(O){O=O.slice().sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);let o=0;return O.map(r=>{const e={id:uid(),d:r.d,c:r.t=='H'?'집':'급속',pl:r.pl||'',br:r.br||'',l:r.l||'경',ds:r.ds||0,b:r.b||null,a:r.a||null};if(r.pend)e.amt=r.amt;else{o+=r.km||0;Object.assign(e,{p:r.p,w:r.w,amt:r.amt!=null?r.amt:Math.round(r.w*r.p),od:o})}return e})}
 let R=null;try{R=JSON.parse(localStorage.getItem('ev4'))}catch(e){}
@@ -159,9 +162,9 @@ function rRec(){
  $('cal').innerHTML=h+'</div><div class="lg"><i></i>충전</div>';
  const L=(SEL?rs.filter(r=>r.d==SEL):rs).slice().reverse();
  $('lh').innerHTML='<div>'+M+'월 · '+L.length+'건'+(SEL?' ('+SEL.slice(5).replace('-','/')+')':'')+'</div><span>'+n(L.reduce((s,r)=>s+cost(r),0))+'원</span>';
- $('ls').innerHTML=L.map(r=>'<div class="it" data-id="'+r.id+'"><div class="ic">⚡</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+(r.tmp?'<i class="tpb">임시저장</i>':'')+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':'충전량 입력 필요')+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+lossTag(r)+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+n(cost(r))+'원</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>').join('')||'<div class="k">기록이 없어요</div>';
+ $('ls').innerHTML=L.map(r=>'<div class="it" data-id="'+r.id+'"><div class="ic">'+IC.bolt+'</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+(r.tmp?'<i class="tpb'+(r.cnl?' cnl':'')+'">'+(r.cnl?'결제 취소됨':'임시저장')+'</i>':'')+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':(r.tmp&&r.cnl?'재결제 대기':'충전량 입력 필요'))+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+lossTag(r)+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+(r.tmp&&r.cnl&&r.amt==null?'취소됨':n(cost(r))+'원')+'</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>').join('')||'<div class="k">기록이 없어요</div>';
  const last=[...R].reverse().find(r=>r.w),nd=+$('nd').value||5,dy=last?Math.floor((Date.now()-new Date(last.d))/864e5):0;
- $('al').innerHTML=bakBanner()+(last&&dy>=nd?'<div class="card" style="border:1px solid var(--ex)">🔔 마지막 충전 후 '+dy+'일 지났어요</div>':'');
+ $('al').innerHTML=bakBanner()+(last&&dy>=nd?'<div class="card" style="border:1px solid var(--ex);display:flex;align-items:center;gap:8px;color:var(--ex)">'+IC.bell+'마지막 충전 후 '+dy+'일 지났어요</div>':'');
 }
 const shm=d=>{const[y,m]=YM.split('-').map(Number),t=new Date(y,m-1+d,1);YM=t.getFullYear()+'-'+pad(t.getMonth()+1);SEL=null;rRec()};
 $('mh').onclick=e=>{if(e.target.id=='pm')shm(-1);if(e.target.id=='nm')shm(1)};
@@ -219,8 +222,8 @@ $('fb').onchange=()=>{if(!num('fp')&&$('fb').value){const r=[...R].reverse().fin
 $('plr').onclick=$('pch').onclick=()=>$('pe').hidden=!$('pe').hidden;
 $('sh').onclick=e=>{const w=e.target.closest('.rw');if(w){const b=$(w.dataset.r);b.hidden=!b.hidden}};
 function openSh(id){const r=id?R.find(x=>x.id==id):null;EID=r?r.id:null;const L=!r&&[...R].reverse().find(x=>x.pl||x.br);
- $('st').textContent=r?(r.tmp?'충전 완료 확인':'기록 수정'):'기록';$('sd').hidden=!r;$('aic').hidden=!!r;RC=L?1:0;
- const sne=$('stn');if(sne){if(r&&r.tmp){sne.textContent='충전이 끝나 임시저장해 두었어요. 금액·단가를 확인하고 「기록하기」를 누르면 정식 기록이 돼요. 그냥 닫아도 기록은 남아 있어요.';sne.hidden=false}else{sne.hidden=true;sne.textContent=''}}
+ $('st').textContent=r?(r.tmp?(r.cnl?'결제 취소됨':'충전 완료 확인'):'기록 수정'):'기록';$('sd').hidden=!r;$('aic').hidden=!!r;RC=L?1:0;
+ const sne=$('stn');if(sne){if(r&&r.tmp){sne.textContent=r.cnl?'결제가 취소된 기록이에요. 재결제 문자가 오면 자동으로 채워지고, 금액을 직접 입력해 마무리해도 돼요.':'충전이 끝나 임시저장해 두었어요. 금액·단가를 확인하고 「기록하기」를 누르면 정식 기록이 돼요. 그냥 닫아도 기록은 남아 있어요.';sne.hidden=false}else{sne.hidden=true;sne.textContent=''}}
  $('fa').value=r&&r.amt!=null?r.amt:'';$('fw').value=r&&r.w?r.w:'';const pp=r?r.p:((L&&L.p)||(([...R].reverse().find(x=>x.p)||{}).p)||0);$('fp').value=pp?Math.round(pp*10)/10:'';
  $('fo').value=r&&r.od!=null?r.od:'';$('fl').value=r?r.pl:(L?L.pl:'');$('fb').value=r?r.br:(L?L.br:'');$('fd').value=r?r.d:TD();
  $('fs1').value=r&&r.b?r.b:'';$('fs2').value=r&&r.a?r.a:'';$('fl2').value=r?r.l||'경':(L?L.l||'경':'경');
@@ -233,13 +236,14 @@ function goMap(){if($('sh').hidden){show('map');return}MAPRET=1;SHV=V;$('sh').hi
 function mapToSheet(push){const v=SHV||'car';show(v,{silent:1});
  if(push)pushH(v,'sheet');else replaceH(v,'sheet');
  $('sh').hidden=false;SL=1;MAPRET=0;openLayer('sheet',shutSheet);upd()}
-function updMapBar(){const b=$('mback');if(b)b.textContent=MAPRET?'← 입력창으로 돌아가기':'✏️ 충전 기록 입력하기'}
+function updMapBar(){const b=$('mback');if(b)b.textContent=MAPRET?'← 입력창으로 돌아가기':'충전 기록 입력하기'}
 $('mback').onclick=()=>{MAPRET?mapToSheet():openSh()};
 $('sx').onclick=closeSh;$('fab').onclick=()=>openSh();$('ff').onclick=()=>goMap();
 $('sd').onclick=()=>{if(!$('sd').dataset.c){$('sd').dataset.c=1;$('sd').textContent='정말 삭제?';setTimeout(()=>{$('sd').dataset.c='';$('sd').textContent='삭제'},2500);return}
  $('sd').dataset.c='';$('sd').textContent='삭제';R=R.filter(x=>x.id!=EID);save();closeSh();render()};
 $('fsv').onclick=()=>{let a=num('fa');const w=num('fw'),p=num('fp'),o=num('fo'),d=$('fd').value;if(!a&&w&&p)a=Math.round(w*p);if(!a||!d){toast('금액(또는 충전량과 단가)과 날짜를 입력해 주세요.');return}
- const r={id:EID||uid(),d,c:CC,pl:$('fl').value.trim(),br:$('fb').value.trim(),l:$('fl2').value,ds:DS,b:num('fs1')||null,a:num('fs2')||null,amt:a};
+ const r={id:EID||uid(),d,c:CC,pl:$('fl').value.trim(),br:$('fb').value.trim(),l:$('fl2').value,ds:DS,b:num('fs1')||null,a:num('fs2')||null,amt:a,man:1};
+ const ex0=EID?R.find(x=>x.id==EID):null;if(ex0&&ex0.pay)r.pay=ex0.pay;
  if(w)r.w=w;if(p)r.p=Math.round(p*10)/10;else if(w)r.p=Math.round(a/w*10)/10;if(o)r.od=o;if($('ft0').value)r.t0=$('ft0').value;if($('ft1').value)r.t1=$('ft1').value;
  if(EID)R=R.map(x=>x.id==EID?r:x);else R.push(r);if(MG)R=R.filter(x=>x.id!=MG);save();closeSh();render();toast('기록했어요.')};
 /* ── 임시저장 마무리 빠른 입력: 결제액·단가만 받고 바로 완료 처리 ── */
@@ -260,7 +264,7 @@ function qsSave(){const r=R.find(x=>x.id==QID);if(!r)return;
  if(!a&&!p){toast('결제액을 입력해 주세요.');return}
  if(a)r.amt=a;else delete r.amt;
  if(p){r.p=Math.round(p*10)/10;if(a)r.w=Math.round(a/p*100)/100}else if(a&&r.w)r.p=Math.round(a/r.w*10)/10;
- delete r.tmp;save();calc();render();closeQuick();goBack();
+ delete r.tmp;delete r.cnl;r.man=1;save();calc();render();closeQuick();goBack();
  toast('임시저장을 마무리했어요 · '+n(r.amt)+'원'+(r.w?' · '+n(r.w,1)+'kWh':''))}
 $('qsa').oninput=$('qsp').oninput=qsCalc;
 $('qsv').onclick=qsSave;
@@ -268,18 +272,100 @@ $('qsx').onclick=$('qsn').onclick=()=>{closeQuick();goBack()};
 $('qsd').onclick=()=>{const id=QID;QID=null;$('qsF').hidden=true;dropL('quick');SL=1;SHV=V;openSh(id)};
 let TT=null;function toast(m,undo){$('tm').textContent=m;$('tu').hidden=!undo;$('tu').onclick=()=>{$('tw').hidden=true;undo&&undo()};$('tw').hidden=false;clearTimeout(TT);TT=setTimeout(()=>$('tw').hidden=true,7000)}
 function parsePay(t){const o={};t=t.replace(/\s+/g,' ');
+ o.cancel=/취소/.test(t);o.partial=/부분\s*취소|차액\s*취소|일부\s*취소/.test(t);o.re=/재\s*결\s*제|재\s*승\s*인|차액\s*결\s*제|추가\s*결\s*제/.test(t);
  const am=[...t.matchAll(/([\d,]{3,})\s?원/g)].filter(m=>!/(누적|잔액|잔여|한도|포인트)\s*$/.test(t.slice(Math.max(0,m.index-6),m.index)));if(am[0])o.amt=+am[0][1].replace(/,/g,'');
- const m=t.match(/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})/)||t.match(/(\d{1,2})월\s?(\d{1,2})일/),now=new Date();let y=now.getFullYear();
- if(m){const mo=+m[1],da=+m[2];if(new Date(y,mo-1,da)>new Date(now.getTime()+864e5*31))y--;o.d=y+'-'+pad(mo)+'-'+pad(da);if(m[4])o.tm=pad(+m[3])+':'+m[4]}else o.d=TD();
+ const now=new Date();let y=now.getFullYear();
+ let m=t.match(/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})/);
+ if(m){const mo=+m[1],da=+m[2];if(new Date(y,mo-1,da)>new Date(now.getTime()+864e5*31))y--;o.d=y+'-'+pad(mo)+'-'+pad(da);o.tm=pad(+m[3])+':'+m[4]}
+ else{m=t.match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
+  if(m){o.d=m[1]+'-'+pad(+m[2])+'-'+pad(+m[3]);if(m[4]!=null&&m[4]!=='')o.tm=pad(+m[4])+':'+m[5]}
+  else{m=t.match(/(\d{1,2})월\s?(\d{1,2})일(?:\s+(\d{1,2}):(\d{2}))?/);
+   if(m){const mo=+m[1],da=+m[2];if(new Date(y,mo-1,da)>new Date(now.getTime()+864e5*31))y--;o.d=y+'-'+pad(mo)+'-'+pad(da);if(m[4]!=null&&m[3]!=null)o.tm=pad(+m[3])+':'+m[4]}
+   else o.d=TD();}}
  let mm=t.match(/(?:일시불|\d+개월)\)?\s*(?!고객명|승인시각|승인일시|누적|잔여|잔액|한도|\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2}|[가-힣]\*[가-힣]*님)(.+?)(?=\s*(?:고객명|승인시각|승인일시|누적|잔여|잔액|한도|총|\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2}|[가-힣]\*[가-힣]*님)|$)/);
  if(!mm||!mm[1].trim())mm=t.match(/\d{1,2}:\d{2}\s+(?!누적|잔여|잔액|한도)(.+?)(?=\s+(?:누적|잔여|잔액|한도|총)|\s*\d[\d,]*원|$)/);
  o.pl=mm?mm[1].replace(/^(일시불|\d+개월)\s*/,'').replace(/(주식회사|\(주\)|㈜)\s*/g,'').replace(/[\d,]+\s*원.*$/,'').trim():'';
  const K=[...new Set(['파워큐브','볼트업','TS','한전','워터','에버온','환경부','SK일렉링크','채비','차지비','에바','대영채비',...R.map(r=>r.br).filter(Boolean)])];o.br=K.find(k=>t.toLowerCase().includes(k.toLowerCase()))||'';return o}
+/* ── 결제 문자 매칭 도우미: 날짜·시간 근접도 계산 ── */
+const DN=s=>{const a=String(s||'').split('-').map(Number);return Date.UTC(a[0]||1970,(a[1]||1)-1,a[2]||1)};
+const recTimes=r=>{const b=DN(r.d);let t0=null,t1=null;const ok=x=>/^\d{1,2}:\d{2}$/.test(x||'');
+ if(ok(r.t0))t0=b+tmn(r.t0)*6e4;
+ if(ok(r.t1)){t1=b+tmn(r.t1)*6e4;if(t0!=null&&t1<t0)t1+=864e5}
+ return{t0:t0,t1:t1}};
+const recAnchors=r=>{const x=recTimes(r),a=[];if(x.t0!=null)a.push(x.t0);if(x.t1!=null)a.push(x.t1);
+ if(/^\d{1,2}:\d{2}$/.test(r.pay||''))a.push(DN(r.d)+tmn(r.pay)*6e4);
+ if(/^\d{1,2}:\d{2}$/.test(r.ct||''))a.push(DN(r.d)+tmn(r.ct)*6e4);
+ return a};
+const payAt=o=>o.tm?DN(o.d)+tmn(o.tm)*6e4:null;
+const W_MG=4*3600e3; /* 같은 충전으로 보는 결제 시각·충전 시간대 차이(4시간) */
+const payDist=(r,P)=>{if(P==null)return null;const a=recAnchors(r);return a.length?Math.min(...a.map(x=>Math.abs(P-x))):null};
+const brOk=(r,o)=>!(o.br&&r.br&&String(o.br).toLowerCase()!=String(r.br).toLowerCase());
+function payNear(o){const P=payAt(o),list=[];
+ R.forEach((r,i)=>{if(!brOk(r,o))return;const same=r.d===o.d,d=payDist(r,P);
+  if(!same&&(d==null||d>W_MG))return;
+  list.push({r:r,i:i,raw:d,same:same,key:d!=null?d:(same?W_MG*1.5:Infinity)});});
+ list.sort((a,b)=>a.key-b.key||b.i-a.i);return list}
+function pickTmp(o){const P=payAt(o),list=[];
+ R.forEach((r,i)=>{if(!r.tmp||r.man)return;if(!brOk(r,o))return;const same=r.d===o.d,d=payDist(r,P);
+  if(!same&&(d==null||d>W_MG))return;
+  if(same&&d!=null&&d>W_MG)return;
+  const key=(o.re&&!r.cnl?W_MG:0)+(d!=null?d:W_MG*1.5);
+  list.push({r:r,i:i,key:key});});
+ list.sort((a,b)=>a.key-b.key||b.i-a.i);return list[0]||null}
+function fillFromPay(r,o){
+ r.amt=o.amt;
+ let p=+r.p||0;
+ if(!p){const pr=[...R].reverse().find(x=>x.p&&o.br&&x.br==o.br&&x.id!=r.id)||[...R].reverse().find(x=>x.p&&x.id!=r.id);p=(pr&&pr.p)||0}
+ if(p){r.p=Math.round(p*10)/10;r.w=Math.round(o.amt/p*100)/100}
+ else if(r.w&&r.b!=null&&r.a!=null){r.p=Math.round(o.amt/r.w*10)/10}
+ if(o.tm)r.pay=o.tm;
+ delete r.tmp;delete r.cnl;return r}
 function autoPay(t){const o=parsePay(t);if(!o.amt){toast('금액을 찾지 못했어요. 문자 내용을 확인해 주세요.');return false}
- if(R.some(r=>r.d==o.d&&r.amt==o.amt)){toast('이미 같은 날짜·금액의 기록이 있어요.');return false}
+ if(o.cancel)return cancelPay(o,t);
+ /* 1) 늦게 온 결제 문자: 같은 날짜(자정 전후 포함)·충전 시간대가 가까운 임시저장(tmp:1) 기록에 자동 병합 */
+ const tc=pickTmp(o);
+ if(tc){const r=tc.r,prev=JSON.parse(JSON.stringify(r)),wasCnl=!!prev.cnl;
+  fillFromPay(r,o);save();YM=r.d.slice(0,7);SEL=null;render();show('rec');
+  toast((wasCnl?'재결제 문자를 반영했어요 · ':'임시저장과 자동으로 합쳤어요 · ')+o.d.slice(5).replace('-','/')+' '+n(r.amt)+'원'+(r.w?' (약 '+n(r.w,1)+'kWh)':''),()=>{R=R.map(x=>x.id==r.id?prev:x);save();render()});return true}
+ /* 2) 재결제·정산 문자(취소 없이 바로 온 경우): 직전 결제 기록을 최종 결제액으로 교체 */
+ const cand=payNear(o).filter(x=>!x.r.tmp&&!x.r.man&&x.r.amt!=null&&x.r.amt!==o.amt&&(x.raw==null||x.raw<=W_MG));
+ const rep=o.re?cand[0]:cand.find(x=>x.r.t0==null&&x.r.t1==null&&!x.r.b&&!x.r.a&&x.r.pay&&payAt(o)!=null&&payAt(o)>DN(x.r.d)+tmn(x.r.pay)*6e4&&x.r.amt>o.amt);
+ if(rep){const r=rep.r,prev=JSON.parse(JSON.stringify(r));
+  if(r.orig==null)r.orig=r.amt;r.settle=1;fillFromPay(r,o);save();calc();render();show('rec');
+  toast('재결제(최종 결제) 반영 · '+n(prev.amt)+'원 → '+n(r.amt)+'원',()=>{R=R.map(x=>x.id==r.id?prev:x);save();render()});return true}
+ /* 3) 같은 날짜·금액 중복 */
+ if(R.some(r=>r.d===o.d&&r.amt===o.amt&&!r.tmp)){toast('이미 같은 날짜·금액의 기록이 있어요.');return false}
+ /* 4) 수동 입력 보호: 사용자가 직접 금액을 입력·확정한 가까운 기록은 자동 결제가 덮어쓰지 않음 */
+ const man=payNear(o).find(x=>x.r.man&&!x.r.tmp&&(x.raw==null||x.raw<=W_MG));
+ if(man){toast('수동으로 입력한 기록('+n(man.r.amt)+'원)이 있어 자동 결제로 덮어쓰지 않았어요.');return false}
+ /* 5) 새 기록 */
  const pr=[...R].reverse().find(r=>r.p&&o.br&&r.br==o.br),r={id:uid(),d:o.d,c:pr?pr.c:'급속',pl:(pr&&pr.pl)||o.pl,br:o.br,l:'경',ds:0,amt:o.amt,pay:o.tm||''};
  if(pr){r.p=pr.p;r.w=Math.round(o.amt/pr.p*100)/100}
  R.push(r);save();YM=o.d.slice(0,7);SEL=null;render();show('rec');toast(o.d.slice(5).replace('-','/')+' '+n(o.amt)+'원 자동 기록됨'+(r.w?' (약 '+n(r.w,1)+'kWh)':''),()=>{R=R.filter(x=>x.id!=r.id);save();render()});return true}
+function cancelPay(o,t){
+ const near=payNear(o),active=near.filter(x=>!(x.r.tmp&&x.r.cnl));
+ /* 1) 전액 취소: 같은 날짜·같은 금액(여러 건이면 시간 차이가 가장 작은 기록) */
+ const eq=active.filter(x=>x.r.amt!=null&&x.r.amt===o.amt);
+ if(eq.length){const r=eq[0].r,prev=JSON.parse(JSON.stringify(r)),wasTmp=!!r.tmp;
+  r.cna=o.amt;if(r.orig==null)r.orig=o.amt;
+  delete r.amt;delete r.w;r.tmp=1;r.cnl=1;if(o.tm)r.ct=o.tm;
+  save();calc();render();show('rec');toast((wasTmp?'결제액을 비웠어요 · ':'결제 취소를 반영해 임시저장으로 되돌렸어요 · ')+n(o.amt)+'원 취소'+(o.tm?' ('+o.tm+')':''),()=>{R=R.map(x=>x.id==r.id?prev:x);save();render()});return true}
+ /* 2) 이미 반영된 취소인지(재결제·부분취소와 순서가 뒤바뀐 지연 취소)·중복 취소 */
+ const done=near.find(x=>{const r=x.r;if(r.amt==null)return false;
+  if(r.cna!=null&&r.cna===o.amt)return true;
+  if(r.orig!=null&&(r.orig===o.amt||Math.round(r.orig-(r.amt||0))===o.amt))return true;
+  return false});
+ if(done){toast('이미 반영된 취소예요 ('+n(o.amt)+'원) · 기록은 그대로 두었어요.');return false}
+ /* 3) 부분취소·차액취소: 금액이 더 큰 기록에서 차감해 최종 실결제액만 남김 */
+ const big=active.filter(x=>x.r.amt!=null&&x.r.amt>o.amt);
+ if(big.length){const r=big[0].r,prev=JSON.parse(JSON.stringify(r)),old=r.amt;
+  if(r.orig==null)r.orig=old;
+  r.amt=old-o.amt;
+  if(r.amt<=0){delete r.amt;delete r.w;r.tmp=1;r.cnl=1;r.cna=old}
+  else{if(r.p)r.w=Math.round(r.amt/r.p*100)/100;else if(r.w)r.p=Math.round(r.amt/r.w*10)/10;r.pc=1}
+  save();calc();render();show('rec');toast('부분취소 반영 · '+n(old)+'원 → '+n(r.amt||0)+'원 ('+n(o.amt)+'원 취소)',()=>{R=R.map(x=>x.id==r.id?prev:x);save();render()});return true}
+ /* 4) 맞는 기록이 없으면 새 기록을 추가하거나 중복 차단하지 않음 */
+ toast('취소 '+n(o.amt)+'원과 맞는 기록을 찾지 못했어요 · 새 기록은 추가하지 않았어요.');return false}
 $('sp').onclick=()=>{if($('sm').value.trim()&&autoPay($('sm').value))$('sm').value=''};
 let MP=null,ML=null,MRES=[],MLOC=null;const hv=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
 const myAvg=t=>{const q=t.toLowerCase(),m=R.filter(r=>r.p&&r.br&&r.br.length>1&&q.includes(r.br.toLowerCase()));return m.length?[m.reduce((s,r)=>s+r.p,0)/m.length,m.length]:null};
@@ -294,13 +380,13 @@ function pickPlace(i){const o=MRES[i];if(!o)return;
 async function findCs(){const st=$('mst');if(typeof L=='undefined'){st.textContent='지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';return}
  st.textContent='내 위치를 확인하는 중...';let pos;try{pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:true,timeout:15000}))}catch(e){st.textContent='위치 권한을 허용해 주세요. 브라우저 설정에서 이 사이트의 위치를 허용하면 돼요.';return}
  const la=pos.coords.latitude,lo=pos.coords.longitude,rad=+$('mrad').value*1000;MLOC={la:la,lo:lo};
- initMap(la,lo,14);ML.clearLayers();MP.setView([la,lo],rad>3000?13:14);L.circleMarker([la,lo],{radius:8,color:'#fff',weight:2,fillColor:'#2563eb',fillOpacity:1}).addTo(ML).bindPopup('내 위치');
+ initMap(la,lo,14);ML.clearLayers();MP.setView([la,lo],rad>3000?13:14);L.circleMarker([la,lo],{radius:8,color:'#fff',weight:2,fillColor:'#2f6f63',fillOpacity:1}).addTo(ML).bindPopup('내 위치');
  st.textContent='주변 충전소를 찾는 중...';const q='[out:json][timeout:20];nwr["amenity"="charging_station"](around:'+rad+','+la+','+lo+');out center 80;';let J=null;
  for(const u of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){try{const r=await fetch(u+'?data='+encodeURIComponent(q));if(r.ok){J=await r.json();break}}catch(e){}}
  if(!J){st.textContent='충전소 정보를 불러오지 못했어요. 잠시 뒤 다시 시도하거나 아래 지도앱 버튼을 이용하세요.';return}
  const nm=s=>s.t.name||s.t.operator||s.t.network||'충전소';
  const S=J.elements.map(e=>{const t=e.tags||{},y=e.lat!=null?e.lat:e.center&&e.center.lat,x=e.lon!=null?e.lon:e.center&&e.center.lon;return y!=null&&x!=null?{y:y,x:x,t:t,d:hv(la,lo,y,x)}:null}).filter(Boolean).sort((a,b)=>a.d-b.d).slice(0,60);
- MRES=S.map(s=>{const t=s.t,a=myAvg((t.operator||'')+(t.network||'')+(t.brand||'')+(t.name||'')),m=L.circleMarker([s.y,s.x],{radius:7,color:'#fff',weight:2,fillColor:a?'#facc15':'#0f9d6b',fillOpacity:1}).addTo(ML);
+ MRES=S.map(s=>{const t=s.t,a=myAvg((t.operator||'')+(t.network||'')+(t.brand||'')+(t.name||'')),m=L.circleMarker([s.y,s.x],{radius:7,color:'#fff',weight:2,fillColor:a?'#2f6f63':'#43897b',fillOpacity:1}).addTo(ML);
   m.bindPopup('<b>'+esc(nm(s))+'</b><br>'+esc(t.operator||t.network||'')+(t.capacity?' · '+esc(t.capacity)+'대':'')+'<br>'+n(s.d,1)+'km'+(a?'<br>내 평균 '+n(a[0],1)+'원/kWh ('+a[1]+'회)':''));
   return{y:s.y,x:s.x,n:nm(s),sb:(t.operator||t.network||'')+(a?' · 내 평균 '+n(a[0],1)+'원/kWh':''),op:(t.operator||t.network||''),addr:(t['addr:street']||t['addr:district']||t['addr:city']||''),d:s.d,m:m}});
  drawRes();
@@ -313,10 +399,10 @@ async function searchPlace(){const q=$('mq').value.trim();if(!q){toast('찾을 �
   const J=await r.json();
   if(!Array.isArray(J)||!J.length){st.textContent='「'+q+'」로 찾은 장소가 없어요. 다른 이름으로 찾아보거나, 충전소는 「내 주변 찾기」로 반경 안에서 찾아보세요.';return}
   initMap(+J[0].lat,+J[0].lon,14);ML.clearLayers();
-  if(MLOC)L.circleMarker([MLOC.la,MLOC.lo],{radius:8,color:'#fff',weight:2,fillColor:'#2563eb',fillOpacity:1}).addTo(ML).bindPopup('내 위치');
+  if(MLOC)L.circleMarker([MLOC.la,MLOC.lo],{radius:8,color:'#fff',weight:2,fillColor:'#2f6f63',fillOpacity:1}).addTo(ML).bindPopup('내 위치');
   MRES=J.map(o=>{const y=+o.lat,x=+o.lon,dn=String(o.display_name||''),parts=dn.split(',').map(s=>s.trim()),n0=o.name||parts[0]||q;
    const ad=parts.slice(1).find(p=>/(동|읍|면)$/.test(p))||parts.find(p=>/구$/.test(p))||parts[1]||'',gu=parts.find(p=>/구$/.test(p))||'',sb=[ad,gu].filter((p,i,a)=>p&&a.indexOf(p)==i).join(' '),d=MLOC?hv(MLOC.la,MLOC.lo,y,x):null;
-   const m=L.circleMarker([y,x],{radius:8,color:'#fff',weight:2,fillColor:'#7c5cff',fillOpacity:1}).addTo(ML).bindPopup('<b>'+esc(n0)+'</b>'+(sb?'<br>'+esc(sb):''));
+   const m=L.circleMarker([y,x],{radius:8,color:'#fff',weight:2,fillColor:'#6aa89c',fillOpacity:1}).addTo(ML).bindPopup('<b>'+esc(n0)+'</b>'+(sb?'<br>'+esc(sb):''));
    return{y:y,x:x,n:n0,sb:sb,op:'',addr:ad,d:d,m:m}});
   drawRes();MP.setView([MRES[0].y,MRES[0].x],14);
   st.textContent='「'+q+'」 검색 결과 '+MRES.length+'곳이에요. 「이 장소 선택」을 누르면 입력창에 채워져요.'}
@@ -362,7 +448,7 @@ function bakNeed(){if(!R.length)return null;const m=bakMeta();
  if(gp>=3)return '백업 뒤에 기록이 '+gp+'건 쌓였어요';
  return null}
 function bakBanner(){const w=bakNeed();if(!w)return '';
- return '<div class="bkb"><div style="flex:1;min-width:0"><b>📦 JSON 백업할 때가 됐어요</b><span class="k">'+esc(w)+' · 폰을 잃어버리면 기록도 함께 사라져요</span></div><button id="bkb1">백업하기</button></div>'}
+ return '<div class="bkb"><div style="flex:1;min-width:0"><b>'+IC.box+'JSON 백업할 때가 됐어요</b><span class="k">'+esc(w)+' · 폰을 잃어버리면 기록도 함께 사라져요</span></div><button id="bkb1">백업하기</button></div>'}
 function jsonDl(){jSave(BKJ+TD()+'.json',jsonTxt());markBak();jmsg('JSON 백업 파일을 저장했어요. 다운로드 폴더에 있어요.')}
 async function jsonSh(){const f=new File([jsonTxt()],BKJ+TD()+'.json',{type:'application/json'});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'충전기록 백업'});markBak();jmsg('백업 파일을 공유했어요.')}else jmsg('이 기기에서는 공유를 지원하지 않아요. JSON 파일로 백업을 이용해 주세요.')}
@@ -398,7 +484,7 @@ bakInfo();
 const mo=o=>{if(o){if($('ov').hidden){$('ov').hidden=false;pushOv('menu',()=>$('ov').hidden=true)}}else if(!$('ov').hidden){$('ov').hidden=true;dropL('menu');goBack()}};
 $('mb').onclick=()=>mo(1);$('mx').onclick=()=>mo(0);$('ov').onclick=e=>{if(e.target==$('ov'))mo(0)};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(!$('ov').hidden){$('ov').hidden=true;dropL('menu');show(v,{silent:1});replaceH(v)}else show(v)});
-const VER='2.3.8',FB='https://open.kakao.com/o/s6w7M40i';
+const VER='2.3.9',FB='https://open.kakao.com/o/s6w7M40i';
 $('vr').textContent='v'+VER;$('hn').value=HOME;
 $('hn').onchange=()=>{const nv=$('hn').value.trim(),old=HOME;HOME=nv;try{localStorage.setItem('ev4home',nv)}catch(e){}R.forEach(r=>{if(nv&&(r.pl=='우리집'||(old&&r.pl==old)))r.pl=nv});save();render()};
 function modal(t,b,btn,fn){$('ut').textContent=t;$('ub').textContent=b;$('uo').textContent=btn||'확인';UOF=fn||null;$('um').hidden=false;pushOv('modal',()=>{$('um').hidden=true})}
@@ -417,7 +503,7 @@ $('sth').onchange=()=>{ST.th=$('sth').value;applyTh();saveST()};$('sdc').onchang
 $('skw').onchange=()=>{ST.kw=+$('skw').value||7;saveST();rBill()};$('sbr').onchange=()=>{ST.br=+$('sbr').value||2390;saveST();rBill()};
 $('sra').onchange=()=>{ST.ra=$('sra').value;$('mrad').value=ST.ra;saveST()};
 const pmo=ym=>{const[y,m]=ym.split('-').map(Number),d=new Date(y,m-2,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)},sumC=a=>a.reduce((s,r)=>s+cost(r),0),sumW=a=>a.reduce((s,r)=>s+(r.w||0),0);
-const itm=r=>'<div class="it" data-id="'+r.id+'"><div class="ic">⚡</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+(r.tmp?'<i class="tpb">임시저장</i>':'')+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':'충전량 입력 필요')+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+lossTag(r)+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+n(cost(r))+'원</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>';
+const itm=r=>'<div class="it" data-id="'+r.id+'"><div class="ic">'+IC.bolt+'</div><div class="im"><b>'+esc(r.pl||r.br||'충전')+'</b><span>'+(r.tmp?'<i class="tpb'+(r.cnl?' cnl':'')+'">'+(r.cnl?'결제 취소됨':'임시저장')+'</i>':'')+r.d.slice(5).replace('-','/')+' · '+esc(r.br||r.c)+' · '+(r.w?'약 '+n(r.w,1)+'kWh':(r.tmp&&r.cnl?'재결제 대기':'충전량 입력 필요'))+(r.t0?' · '+r.t0+(r.t1?'~'+r.t1:''):'')+lossTag(r)+'</span>'+(r.seg?'<u>구간 '+n(r.seg)+'km'+(r.eff?' · '+n(r.eff,1)+'km/kWh':'')+'</u>':r.od==null?'<u class="wn">주행거리 입력 필요</u>':'')+'</div><div class="ir"><b>'+(r.tmp&&r.cnl&&r.amt==null?'취소됨':n(cost(r))+'원')+'</b><span>'+(r.od!=null?n(r.od)+' km':'')+'</span></div></div>';
 function rCar(){const T=TD(),ym=T.slice(0,7),cur=R.filter(r=>r.d.slice(0,7)==ym),p0=R.filter(r=>r.d.slice(0,7)==pmo(ym)),a=sumC(cur),b=sumC(p0),pct=b?Math.round((a-b)/b*1000)/10:null;
  const E=R.filter(r=>r.eff),ek=E.reduce((s,r)=>s+r.w,0),ef=ek?E.reduce((s,r)=>s+r.seg,0)/ek:0,rv=[...R].reverse(),last=rv.find(r=>r.w||r.amt!=null),lo=rv.find(r=>r.od!=null),la=rv.find(r=>r.a&&r.od!=null);
  const odo=Math.max(ST.odo||0,lo?lo.od:0)||null;let soc=null,rng=0;
@@ -426,8 +512,8 @@ function rCar(){const T=TD(),ym=T.slice(0,7),cur=R.filter(r=>r.d.slice(0,7)==ym)
  const days=last?Math.floor((new Date(T)-new Date(last.d))/864e5):null,ds=[...new Set(R.filter(r=>r.w||r.amt!=null).map(r=>r.d))].slice(-10);let itv='-';if(ds.length>1)itv=Math.max(1,Math.round((new Date(ds[ds.length-1])-new Date(ds[0]))/864e5/(ds.length-1)))+'일마다';
  const nd=+$('nd').value||5;
  $('cb').innerHTML=bakBanner()+'<div class="card hero"><b class="cn">'+esc(ST.cn)+'</b><div class="k">전기차</div><div class="hr2"><div><div class="k">'+(+ym.slice(5))+'월 지출 · '+n(sumW(cur),1)+'kWh</div><div class="big">'+n(a)+'<small>원</small></div>'+(pct!=null?'<span class="bd '+(pct>0?'up':'dn')+'">'+(pct>0?'+':'')+pct+'%</span> <span class="k">지난달보다</span>':'')+'</div>'+gauge+'</div><div class="g3"><div><div class="k">누적 주행</div><b id="odo">'+(odo!=null?n(odo)+' km':'입력')+' ✎</b></div><div><div class="k">마지막 충전</div><b>'+(days==null?'-':days==0?'오늘':days+'일 전')+'</b></div><div><div class="k">평소</div><b>'+itv+'</b></div></div></div>'
- +(days!=null&&days>=nd?'<div class="card" style="border:1px solid var(--ex)">🔔 마지막 충전 후 '+days+'일 지났어요</div>':'')
- +csCard()+'<div class="g3 qa"><button data-q="add">⚡ 충전 기록</button><button data-q="odo">🧭 주행거리</button><button data-q="paste">📋 붙여넣기</button></div>'
+ +(days!=null&&days>=nd?'<div class="card" style="border:1px solid var(--ex);display:flex;align-items:center;gap:8px;color:var(--ex)" id="alr">'+IC.bell+'<b style="font-weight:600;font-size:13px">마지막 충전 후 '+days+'일 지났어요</b></div>':'')
+ +csCard()+'<div class="g3 qa"><button data-q="add">'+IC.bolt+'<span>충전 기록</span></button><button data-q="odo">'+IC.route+'<span>주행거리</span></button><button data-q="paste">'+IC.clip+'<span>붙여넣기</span></button></div>'
  +'<div id="lh2"><b>최근 충전</b><button data-q="all">전체 보기 ›</button></div><div class="card">'+(rv.slice(0,3).map(itm).join('')||'<div class="k">아직 기록이 없어요. 가운데 AI 기록 버튼으로 시작해 보세요.</div>')+'</div>'}
 function setOdo(){const lo=[...R].reverse().find(x=>x.od!=null),v=prompt('현재 누적 주행거리(km)를 입력하세요',ST.odo||(lo?lo.od:''));if(v==null)return;const x=parseFloat(String(v).replace(/,/g,''));if(!x||x<0)return;ST.odo=x;saveST();rCar();toast('누적 주행거리를 '+n(x)+'km로 저장했어요.')}
 $('cb').onclick=e=>{if(e.target.closest('#bkb1'))return jsonDl();if(e.target.closest('.tpb')&&e.target.closest('.it'))return openQuick(e.target.closest('.it').dataset.id);const t=e.target.closest('[data-q],.it,#odo');if(!t)return;if(t.classList.contains('it'))return openSh(t.dataset.id);const q=t.dataset.q||'odo';if(q=='add')openSh();else if(q=='start')startCharge({b:gv('csb')});else if(q=='stop')stopCharge({a:gv('csa')});else if(q=='cancel'){if(confirm('진행 중인 충전을 취소할까요?')){SS=null;saveSS();rCar()}}else if(q=='odo')setOdo();else if(q=='paste')show('card');else if(q=='all')show('rec')};
@@ -476,8 +562,8 @@ let SS=null;try{SS=JSON.parse(localStorage.getItem('ev4sess')||'null')}catch(e){
 const saveSS=()=>{try{if(SS)localStorage.setItem('ev4sess',JSON.stringify(SS));else localStorage.removeItem('ev4sess')}catch(e){}};
 const hm=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())},dstr=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())},dur=m=>m>=60?Math.floor(m/60)+'시간 '+(m%60)+'분':m+'분',gv=id=>{const e=$(id);return e&&e.value?+e.value:null};
 const tmn=t=>{const[h,m]=String(t).split(':').map(Number);return h*60+m},tms=t=>{const f=String(t||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})$/);if(f)return new Date(+f[1],+f[2]-1,+f[3],+f[4],+f[5]).getTime();if(!t||!/^\d{1,2}:\d{2}$/.test(t))return Date.now();const[h,m]=t.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);return d.getTime()};
-function csCard(){return SS?'<div class="card cs"><b>🔋 충전 중</b><div class="k" style="margin:4px 0 10px">시작 '+hm(SS.t)+' · 경과 <span id="cse">'+dur(Math.max(0,Math.round((Date.now()-SS.t)/6e4)))+'</span>'+(SS.b?' · 충전 전 '+SS.b+'%':'')+'</div><div class="fr" style="border:0;padding:0"><label>충전 후 잔량<input id="csa" inputmode="numeric" placeholder="모름">%</label></div><button class="btn" data-q="stop">■ 충전 종료</button><button class="lnk" data-q="cancel">취소</button></div>'
- :'<div class="card cs"><b>⚡ 충전 시작·종료</b><div class="k" style="margin:4px 0 10px">시작 시각과 충전 전·후 배터리로 충전량을 계산해 드려요.</div><div class="fr" style="border:0;padding:0"><label>충전 전 잔량<input id="csb" inputmode="numeric" placeholder="모름">%</label></div><button class="btn" data-q="start">▶ 충전 시작</button></div>'}
+function csCard(){return SS?'<div class="card cs"><b style="display:flex;align-items:center;gap:6px">'+IC.batt+'충전 중</b><div class="k" style="margin:4px 0 10px">시작 '+hm(SS.t)+' · 경과 <span id="cse">'+dur(Math.max(0,Math.round((Date.now()-SS.t)/6e4)))+'</span>'+(SS.b?' · 충전 전 '+SS.b+'%':'')+'</div><div class="fr" style="border:0;padding:0"><label>충전 후 잔량<input id="csa" inputmode="numeric" placeholder="모름">%</label></div><button class="btn" data-q="stop">■ 충전 종료</button><button class="lnk" data-q="cancel">취소</button></div>'
+ :'<div class="card cs"><b style="display:flex;align-items:center;gap:6px">'+IC.bolt+'충전 시작·종료</b><div class="k" style="margin:4px 0 10px">시작 시각과 충전 전·후 배터리로 충전량을 계산해 드려요.</div><div class="fr" style="border:0;padding:0"><label>충전 전 잔량<input id="csb" inputmode="numeric" placeholder="모름">%</label></div><button class="btn" data-q="start">▶ 충전 시작</button></div>'}
 function startCharge(o){if(SS&&!o.force){toast('이미 충전 중이에요 (시작 '+hm(SS.t)+')');return}
  SS={t:tms(o.t),b:o.b||null,pl:o.pl||'',br:o.br||'',c:o.c||''};saveSS();rCar();toast('충전 시작 '+hm(SS.t)+(SS.b?' · 충전 전 '+SS.b+'%':''))}
 function saveTmp(d){const ex=R.find(r=>r.tmp&&r.d==d.d&&(r.t0||'')==(d.t0||'')&&(r.t1||'')==(d.t1||''));
