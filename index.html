@@ -107,7 +107,7 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 <div class="am" id="wa"><input id="fa" inputmode="numeric" placeholder="0"><span>원</span></div><div class="am" id="wk" hidden><input id="fw" inputmode="decimal" placeholder="0"><span>kWh</span></div>
 <div class="k ctr" id="sub"></div><div class="los ctr" id="los" hidden></div><div class="chips" id="cq"></div></div>
 <div class="card"><div class="rw" data-r="r1"><span>충전 전·후</span><b id="s1">넣기</b><i>›</i></div><div class="rb" id="r1" hidden><div class="fr"><label>충전 전<input id="fs1" inputmode="numeric" placeholder="모름">%</label><label>충전 후<input id="fs2" inputmode="numeric" placeholder="모름">%</label></div></div>
-<div class="rw" data-r="r2"><span>주행거리</span><b id="s2">넣기</b><i>›</i></div><div class="rb" id="r2" hidden><div class="fr"><label>총주행거리<input id="fo" inputmode="numeric" placeholder="km">km</label></div><div class="hn" id="fh"></div></div>
+<div class="rw" data-r="r2"><span>주행거리</span><b id="s2">넣기</b><i>›</i></div><div class="rb" id="r2" hidden><div class="fr"><label>총주행거리<input id="fo" inputmode="numeric" placeholder="0">km</label></div><div class="hn" id="fh"></div></div>
 <div class="rw" data-r="r3"><span>할인</span><b id="s3">없음</b><i>›</i></div><div class="rb" id="r3" hidden><div class="chips" style="justify-content:flex-start"><button id="cd">50% 할인 적용 (봄·가을 주말 11~14시)</button></div></div>
 <div class="rw" data-r="r4"><span>날짜</span><b id="s4">오늘</b><i>›</i></div><div class="rb" id="r4" hidden><div class="fr"><label>날짜<input id="fd" type="date"></label></div></div>
 <div class="rw" data-r="r5"><span>충전 시간</span><b id="s5">넣기</b><i>›</i></div><div class="rb" id="r5" hidden><div class="fr"><label>시작<input id="ft0" type="time"></label><label>종료<input id="ft1" type="time"></label></div></div></div>
@@ -481,7 +481,7 @@ bakInfo();
 const mo=o=>{if(o){if($('ov').hidden){$('ov').hidden=false;pushOv('menu',()=>$('ov').hidden=true)}}else if(!$('ov').hidden){$('ov').hidden=true;dropL('menu');goBack()}};
 $('mb').onclick=()=>mo(1);$('mx').onclick=()=>mo(0);$('ov').onclick=e=>{if(e.target==$('ov'))mo(0)};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(!$('ov').hidden){$('ov').hidden=true;dropL('menu');show(v,{silent:1});replaceH(v)}else show(v)});
-const VER='2.3.9',FB='https://open.kakao.com/o/s6w7M40i';
+const VER='2.3.10',FB='https://open.kakao.com/o/s6w7M40i';
 $('vr').textContent='v'+VER;$('hn').value=HOME;
 $('hn').onchange=()=>{const nv=$('hn').value.trim(),old=HOME;HOME=nv;try{localStorage.setItem('ev4home',nv)}catch(e){}R.forEach(r=>{if(nv&&(r.pl=='우리집'||(old&&r.pl==old)))r.pl=nv});save();render()};
 function modal(t,b,btn,fn){$('ut').textContent=t;$('ub').textContent=b;$('uo').textContent=btn||'확인';UOF=fn||null;$('um').hidden=false;pushOv('modal',()=>{$('um').hidden=true})}
