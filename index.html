@@ -441,7 +441,7 @@ function drawNear(){
  if(!MNEAR.length)h='반경 '+radKm()+'km 안에 충전소가 없어요. 반경을 넓혀 보세요.';
  else{const at=MLOADAT?pad(MLOADAT.getHours())+':'+pad(MLOADAT.getMinutes()):'';
   h='반경 '+radKm()+'km · '+(MRES.length===MNEAR.length?MNEAR.length+'곳':MNEAR.length+'곳 중 '+MRES.length+'곳 표시')+(at?' · '+at+' 기준':'');
-  if(MFALL)h='위치 권한이 없어 기본 위치(다대동)로 찾았어요 · '+h;}
+  if(MFALL)h='내 위치를 확인하지 못해 기본 위치(다대동) 기준으로 찾았어요 · '+h;}
  $('mst').textContent=h;
 }
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
@@ -455,7 +455,7 @@ $('mls').onclick=e=>{const cp=e.target.closest('[data-cp]');if(cp){const o=MRES[
 function pickPlace(i){const o=MRES[i];if(!o)return;
  if(MAPRET)mapToSheet();else openSh();
  const nm=cln(o.n||o.name)||'충전소',ad=cln(o.addr),val=ad&&nm.indexOf(ad)<0?nm+' ('+ad+')':nm;
- $('fl').value=val;RC=0;if(o.op&&!$('fb').value.trim())$('fb').value=o.op;upd();toast('입력창에 채웠어요 · '+val)}
+ $('fl').value=val;RC=0;if(o.op)$('fb').value=o.op;upd();toast('입력창에 채웠어요 · '+val)}
 function getPos(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no(new Error('no_geo'));navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:false,timeout:9000,maximumAge:60000})})}
 async function findCs(reuse){
  if(MLOAD)return;
