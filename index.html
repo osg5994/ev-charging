@@ -333,7 +333,7 @@ function parsePay(t){const o={};t=t.replace(/\s+/g,' ');
  let mm=t.match(/(?:일시불|\d+개월)\)?\s*(?!고객명|승인시각|승인일시|누적|잔여|잔액|한도|\d{1,2}\/\d{1,2}(?:\s*\([일월화수목금토]\))?\s+\d{1,2}:\d{2}|[가-힣]\*[가-힣]*님)(.+?)(?=\s*(?:고객명|승인시각|승인일시|누적|잔여|잔액|한도|총|\d{1,2}\/\d{1,2}(?:\s*\([일월화수목금토]\))?\s+\d{1,2}:\d{2}|[가-힣]\*[가-힣]*님)|$)/);
  if(!mm||!mm[1].trim())mm=t.match(/\d{1,2}:\d{2}\s+(?!누적|잔여|잔액|한도)(.+?)(?=\s+(?:누적|잔여|잔액|한도|총)|\s*\d[\d,]*원|$)/);
  o.pl=mm?mm[1].replace(/^(일시불|\d+개월)\s*/,'').replace(/(주식회사|\(주\)|㈜)\s*/g,'').replace(/[\d,]+\s*원.*$/,'').trim():'';
- const K=[...new Set(['파워큐브','볼트업','TS','한전','워터','에버온','환경부','SK일렉링크','채비','차지비','에바','대영채비',...R.map(r=>r.br).filter(Boolean)])];o.br=K.find(k=>t.toLowerCase().includes(k.toLowerCase()))||'';if(!o.br&&/브라이트에너지/.test(t))o.br='워터';return o}
+ const K=[...new Set(['파워큐브','볼트업','TS','한전','워터','에버온','환경부','SK일렉링크','채비','차지비','에바','대영채비',...R.map(r=>r.br).filter(Boolean)])];o.br=K.find(k=>t.toLowerCase().includes(k.toLowerCase()))||'';if(!o.br&&/브라이트에너지/.test(t))o.br='워터';if(!o.br&&/한국자동차환경|EV이음/i.test(t))o.br='환경부';return o}
 /* ── 결제 문자 매칭 도우미: 날짜·시간 근접도 계산 ── */
 const DN=s=>{const a=String(s||'').split('-').map(Number);return Date.UTC(a[0]||1970,(a[1]||1)-1,a[2]||1)};
 const recTimes=r=>{const b=DN(r.d);let t0=null,t1=null;const ok=x=>/^\d{1,2}:\d{2}$/.test(x||'');
@@ -699,7 +699,7 @@ bakInfo();
 const mo=o=>{if(o){if($('ov').hidden){$('ov').hidden=false;pushOv('menu',()=>$('ov').hidden=true)}}else if(!$('ov').hidden){$('ov').hidden=true;dropL('menu');goBack()}};
 $('mb').onclick=()=>mo(1);$('mx').onclick=()=>mo(0);$('ov').onclick=e=>{if(e.target==$('ov'))mo(0)};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(!$('ov').hidden){$('ov').hidden=true;dropL('menu');show(v,{silent:1});replaceH(v)}else show(v)});
-const VER='2.4.3',FB='https://open.kakao.com/o/s6w7M40i';
+const VER='2.4.4',FB='https://open.kakao.com/o/s6w7M40i';
 $('vr').textContent='v'+VER;$('hn').value=HOME;
 $('hn').onchange=()=>{const nv=$('hn').value.trim(),old=HOME;HOME=nv;try{localStorage.setItem('ev4home',nv)}catch(e){}R.forEach(r=>{if(nv&&(r.pl=='우리집'||(old&&r.pl==old)))r.pl=nv});save();render()};
 function modal(t,b,btn,fn){$('ut').textContent=t;$('ub').textContent=b;$('uo').textContent=btn||'확인';UOF=fn||null;$('um').hidden=false;pushOv('modal',()=>{$('um').hidden=true})}
