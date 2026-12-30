@@ -25,7 +25,8 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 #mh{display:flex;align-items:center;gap:6px;font-size:18px}#mh button{font-size:22px;color:var(--mu);padding:0 6px}#mh span{margin-left:auto;font-size:14px;color:var(--mu)}
 #ms{color:var(--mu);font-size:13px;margin:6px 0 10px}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:4px}.cg i{font-style:normal;font-size:12px;color:var(--mu)}.w0{color:var(--ac)!important}.w6{color:var(--ac)!important;opacity:.65}
-.d{font-weight:500;padding:4px 0;border-radius:10px;cursor:pointer;display:block}.d em{display:block;font-style:normal;font-size:11px;color:var(--ac);min-height:16px;font-weight:700}.fu{color:var(--mu);opacity:.5}.td{outline:1px solid var(--ac)}.sl{background:var(--ch)}
+.d{font-weight:500;padding:3px 0 4px;border-radius:10px;cursor:pointer;display:block;min-width:0;line-height:1.2}.d em{display:flex;flex-direction:column;align-items:center;gap:2px;font-style:normal;min-height:17px;margin-top:3px;font-weight:700}.ob{display:block;max-width:100%;font-style:normal;font-size:11px;line-height:1.3;font-weight:700;padding:1px 4px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px;font-variant-numeric:tabular-nums;box-sizing:border-box}.ob.more{background:#7b8a87;color:#fff}.ob.tmp,.ob.cnl{background:transparent;border:1px dashed var(--mu);color:var(--mu)}.ob.cnl{border-style:solid;text-decoration:line-through;opacity:.75}.ob.tmpc{outline:1px dashed #fff;outline-offset:-3px}.fu{color:var(--mu);opacity:.5}.td{outline:1px solid var(--ac)}.sl{background:var(--ch)}
+#msb{margin:-4px 0 10px}.opb{display:flex;height:7px;border-radius:99px;overflow:hidden;background:var(--ch);gap:1px}.opb i{display:block;height:100%;min-width:3px}.opl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12px;line-height:1.45;color:var(--mu)}.opl span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.opl i{width:8px;height:8px;border-radius:50%;flex:none}.opl b{color:var(--tx);font-weight:600}
 .lg{font-size:12px;color:var(--mu);margin-top:8px}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ac);margin-right:5px}
 #lh{display:flex;justify-content:space-between;margin:14px 2px 8px;font-weight:700}#lh span{font-size:16px}
 .it{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--ln);cursor:pointer}.it:first-child{border-top:0}
@@ -114,7 +115,7 @@ h2{font-size:15px;margin:0 0 10px}.k{color:var(--mu);font-size:12px}
 <header id="tb"><span></span><h1 id="tt">전기차 충전관리</h1><div class="tbr"><button id="fbt" class="fbb" aria-label="오류·건의(피드백) 보내기" title="오류·건의 보내기"><b><svg class="sv" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></b><span>피드백</span></button><button class="ib" id="mb" aria-label="메뉴"><svg class="sv" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="15" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg></button></div></header>
 <main>
 <section id="v-car"><div id="cb"></div></section>
-<section id="v-rec"><div id="al"></div><div class="card"><div id="mh"></div><div id="ms"></div><div id="cal"></div></div><div id="lh"></div><div class="card" id="ls"></div></section>
+<section id="v-rec"><div id="al"></div><div class="card"><div id="mh"></div><div id="ms"></div><div id="msb" hidden></div><div id="cal"></div></div><div id="lh"></div><div class="card" id="ls"></div></section>
 <section id="v-rep" hidden><div class="g2" id="rs"></div><div class="card" style="margin-top:12px"><h2>월별 충전요금 (원)</h2><div id="rb" style="overflow-x:auto"></div></div><div class="card"><h2>전비 추이 (km/kWh)</h2><div id="re"></div><div class="k" id="rse"></div></div><div class="card"><h2>사업소별 비교</h2><div id="rbr"></div></div></section>
 <section id="v-map" hidden><div class="card"><button class="mbk" id="mback">← 입력창으로 돌아가기</button><div class="mqs"><input id="mq" placeholder="장소·충전소 이름으로 찾기"><button id="mqs" aria-label="장소 검색" style="display:inline-flex;align-items:center;gap:3px"><svg class="sv sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="M20 20l-4.4-4.4"/></svg>찾기</button></div><div class="mctl"><select id="mrad" class="in" aria-label="검색 반경"><option value="1">1km</option><option value="2" selected>2km</option><option value="3">3km</option><option value="5">5km</option></select><button class="btn" id="mgo">내 주변 찾기</button><button class="btn" id="mmapgo" aria-label="지도 위치 주변 찾기">이 위치 찾기</button></div><div class="mchips" id="mchips" role="group" aria-label="검색한 위치 후보" hidden></div><div class="mf" id="mfilt" role="group" aria-label="충전소 필터" hidden><button data-f="all" class="on" aria-pressed="true">전체</button><button data-f="fast" aria-pressed="false">급속만</button><button data-f="ok" aria-pressed="false">지금 가능</button><button data-f="open" aria-pressed="false">외부인 가능</button></div><div id="map"></div><div class="mrow"><div class="k" id="mst">「내 주변 찾기」를 누르거나 지도를 탭·이동해 「이 위치 찾기」를 누르면 실시간 충전소를 찾아요.</div><div class="mrr"><button id="mret" hidden>다시 시도</button><button class="mrf" id="mrf" aria-label="새로고침" title="새로고침"><svg class="sv sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/></svg>새로고침</button></div></div><div id="mls"></div><div class="k" style="margin-top:8px">한국환경공단 전기차 충전소 실시간 정보 기준이에요. 실제 상태와 다를 수 있으니 방문 전 한 번 더 확인하세요.</div></div></section>
 <section id="v-bill" hidden><div class="card"><h2>월 전기요금 계산 (집 충전)</h2><select id="bm" class="in"></select><div id="bl"></div><div class="k">설정의 계약전력·한전 계시별 요금 기준 예상치예요. 실제 고지서와 다를 수 있어요.</div></div></section>
@@ -185,16 +186,22 @@ function show(v,o){o=o||{};const pv=V;V=v;if(v!=='map'&&!o.silent)MAPRET=0;Objec
  if(o.silent)return;
  if(o.replace)replaceH(v);else if(v!==pv)pushH(v)}
 function render(){calc();rCar();rRec();rRep();rBill();$('brl').innerHTML=[...new Set(['볼트업','파워큐브','TS','한전','워터',...R.map(r=>r.br).filter(Boolean)])].map(x=>'<option value="'+esc(x)+'">').join('')}
+const OPC={'파워큐브':'#e07b39','워터':'#2a9db5','볼트업':'#e5b822','환경부':'#3f9162','채비':'#cf5c78','한전':'#4a7bc7','차지비':'#7f64b5','에버온':'#6d8f58','SK일렉링크':'#586ba4'},OPD='#7b8a87';
+const opKey=br=>{const s=String(br||'').trim();if(!s)return '';if(OPC[s])return s;return Object.keys(OPC).find(k=>s.includes(k))||''},opColor=k=>OPC[k]||OPD,opText=k=>k=='볼트업'?'#2e2300':'#fff';
+const calB=r=>{if(r.tmp&&r.cnl&&r.amt==null)return '<span class="ob cnl" title="결제 취소됨">취소</span>';if(r.tmp&&r.amt==null)return '<span class="ob tmp" title="임시저장">임시</span>';const k=opKey(r.br),a=cost(r);return '<span class="ob'+(r.tmp?' tmpc':'')+'" style="background:'+opColor(k)+';color:'+opText(k)+'" title="'+esc((k||'기타')+' '+n(a)+'원')+'">'+n(a)+'</span>'};
 function rRec(){
  const[Y,M]=YM.split('-').map(Number),rs=R.filter(r=>r.d.slice(0,7)==YM),tot=rs.reduce((s,r)=>s+cost(r),0),days=new Set(rs.map(r=>r.d)).size;
  const sg=rs.filter(r=>r.seg),km=sg.reduce((s,r)=>s+r.seg,0),E=sg.filter(r=>r.eff),ek=E.reduce((s,r)=>s+r.w,0),es=E.reduce((s,r)=>s+r.seg,0),kw=rs.reduce((s,r)=>s+(r.w||0),0);
  $('mh').innerHTML='<button id="pm">‹</button><b>'+Y+'년 '+M+'월</b><button id="nm">›</button><span>'+days+'일 기록 · '+n(tot)+'원</span>';
  const LL=rs.filter(r=>r.lk>0.04),lkW=LL.reduce((s,r)=>s+r.w,0),lkK=LL.reduce((s,r)=>s+r.lk,0);
  $('ms').textContent='충전 '+n(kw,1)+'kWh · '+n(km)+'km 주행'+(ek?' · '+n(es/ek,2)+'km/kWh':'')+(lkW?' · 손실 '+n(lkK,1)+'kWh('+n(lkK/lkW*100,1)+'%)':'');
- const f=new Date(Y,M-1,1).getDay(),dim=new Date(Y,M,0).getDate(),by={};rs.forEach(r=>by[r.d]=(by[r.d]||0)+cost(r));
+ const og={};rs.forEach(r=>{const c=cost(r);if(c>0){const k=opKey(r.br)||'기타';og[k]=(og[k]||0)+c}});
+ const oa=Object.entries(og).sort((a,b)=>b[1]-a[1]),ot=oa.reduce((s,x)=>s+x[1],0);
+ $('msb').hidden=!ot;$('msb').innerHTML=ot?'<div class="opb">'+oa.map(([k,c])=>'<i style="background:'+opColor(k)+';width:'+(c/ot*100).toFixed(2)+'%"></i>').join('')+'</div><div class="opl">'+oa.map(([k,c])=>'<span><i style="background:'+opColor(k)+'"></i>'+esc(k)+' <b>'+n(c)+'원</b></span>').join('')+'</div>':'';
+ const f=new Date(Y,M-1,1).getDay(),dim=new Date(Y,M,0).getDate(),by={};rs.forEach(r=>{(by[r.d]=by[r.d]||[]).push(r)});
  let h='<div class="cg">'+['일','월','화','수','목','금','토'].map((x,i)=>'<i class="w'+i+'">'+x+'</i>').join('');
  for(let i=0;i<f;i++)h+='<i></i>';
- for(let d=1;d<=dim;d++){const k=Y+'-'+pad(M)+'-'+pad(d),a=by[k];h+='<b class="d'+(k>TD()?' fu':'')+(k==SEL?' sl':'')+(k==TD()?' td':'')+'" data-k="'+k+'">'+d+'<em>'+(a?(a>=1e4?n(a/1e4,1)+'만':n(a/1e3,1)+'천'):'')+'</em></b>'}
+ for(let d=1;d<=dim;d++){const k=Y+'-'+pad(M)+'-'+pad(d),ds=by[k]||[];let bh='';ds.slice(0,2).forEach(r=>{bh+=calB(r)});if(ds.length>2)bh+='<span class="ob more" title="'+(ds.length-2)+'건 더">+'+(ds.length-2)+'</span>';h+='<b class="d'+(k>TD()?' fu':'')+(k==SEL?' sl':'')+(k==TD()?' td':'')+'" data-k="'+k+'">'+d+'<em>'+(bh||'')+'</em></b>'}
  $('cal').innerHTML=h+'</div><div class="lg"><i></i>충전</div>';
  const L=(SEL?rs.filter(r=>r.d==SEL):rs).slice().reverse();
  $('lh').innerHTML='<div>'+M+'월 · '+L.length+'건'+(SEL?' ('+SEL.slice(5).replace('-','/')+')':'')+'</div><span>'+n(L.reduce((s,r)=>s+cost(r),0))+'원</span>';
@@ -699,7 +706,7 @@ bakInfo();
 const mo=o=>{if(o){if($('ov').hidden){$('ov').hidden=false;pushOv('menu',()=>$('ov').hidden=true)}}else if(!$('ov').hidden){$('ov').hidden=true;dropL('menu');goBack()}};
 $('mb').onclick=()=>mo(1);$('mx').onclick=()=>mo(0);$('ov').onclick=e=>{if(e.target==$('ov'))mo(0)};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(!$('ov').hidden){$('ov').hidden=true;dropL('menu');show(v,{silent:1});replaceH(v)}else show(v)});
-const VER='2.4.4',FB='https://open.kakao.com/o/s6w7M40i';
+const VER='2.4.5',FB='https://open.kakao.com/o/s6w7M40i';
 $('vr').textContent='v'+VER;$('hn').value=HOME;
 $('hn').onchange=()=>{const nv=$('hn').value.trim(),old=HOME;HOME=nv;try{localStorage.setItem('ev4home',nv)}catch(e){}R.forEach(r=>{if(nv&&(r.pl=='우리집'||(old&&r.pl==old)))r.pl=nv});save();render()};
 function modal(t,b,btn,fn){$('ut').textContent=t;$('ub').textContent=b;$('uo').textContent=btn||'확인';UOF=fn||null;$('um').hidden=false;pushOv('modal',()=>{$('um').hidden=true})}
